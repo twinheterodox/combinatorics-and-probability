@@ -1,0 +1,180 @@
+\section{Covering every placement of the lighter labels}\label{sec:positions}
+
+Suppose a unit at \(z-g\) on the first die helps fill the total \(z\in F+G\).
+The same unit pairs with every \(g'\in G\), contributing \(b_{g'}\) at
+\(z+g'-g\). A unit on the second die gives the analogous shifts by \(F-F\).
+This leads to the finite set of totals
+\begin{equation}\label{eq:positions}
+             \mathcal R=(F+G)+\bigl((F-F)\cup(G-G)\bigr).
+\end{equation}
+For example, the two endpoints of \(F\) in the split \(2+5\) give only
+one positive difference, whatever their distance. The difficulty is that a
+shifted total might coincide with a different total in \(F+G\), acquiring
+an extra product in \eqref{eq:row}. We describe two ways to account for
+every such coincidence.
+
+\subsection{The tests on weights and positions}
+
+Let \(r=|F|\) and \(s=|G|\). There are \(r+s-2\) position parameters,
+since both sets start at zero. They are strictly ordered within each die
+and \(p\ne q\). For example \(F=\{0,p\}\) and \(G=\{0,v,w,q\}\) in the
+split \(2+4\), where \(p>0\) and \(0<v<w<q\). Every total in
+\(\mathcal R\) and every possible unit partner there is a linear form in
+these parameters. We allow real values for the parameters throughout,
+so every choice of integer positions is included. Reversing both dice
+preserves the spans and permits \(a_0\le a_p\). In the split \(3+3\)
+we may also exchange the dice to arrange \(p<q\).
+
+At each total being tested, give each possible unit partner on its own
+die a Boolean indicator. Reuse the indicator whenever the position is the
+same, and give it value zero at every forbidden position in
+\eqref{eq:forbid}. Units capable of contributing at a total in \(F+G\)
+lie in \(U_0=(F+G)-G\) or \(V_0=(F+G)-F\), on their respective dice.
+Other unit positions can still contribute at the shifted totals.
+No bound on the number of unit labels is imposed.
+
+With the indicators fixed, the only nonlinear quantities left in
+\eqref{eq:row} are the products. Use a variable \(h_{fg}\) for \(a_f b_g\).
+Every actual product satisfies the linear inequalities
+\begin{equation}\label{eq:relax}
+       \max(0,a_f+b_g-1)<h_{fg}<\min(a_f,b_g).
+\end{equation}
+The lower bounds follow from positivity of \(a_fb_g\) and of
+\((1-a_f)(1-b_g)\). Within one row or column of the product matrix,
+multiplication preserves the order of the other weights, including ties.
+The endpoint relations give
+\[
+ h_{00},h_{pq}\le\tfrac14,\qquad h_{0q}-h_{p0}=a_0-a_p .
+\]
+For the larger positional proof of \(2+5\) we also use the size of a
+difference. If \(b_{g'}>b_g\), then
+\(0<h_{fg'}-h_{fg}<b_{g'}-b_g\), and likewise on exchanging the factors.
+All these conditions are necessary. Inconsistency already under these
+conditions rules out the true product weights.
+
+There is one more way in which an assignment at one total constrains
+another. In the seven-label calculations, suppose the indicators select
+both \(u\in U_0\) and \(v\in V_0\). The unit pair fills \(u+v\) entirely.
+Thus \(u+v\) cannot equal \(f+g\) for any \(f,g\). It also cannot equal
+\(u'+g\) or \(f+v'\) if the indicated unit \(u'\) or \(v'\) is selected.
+These exclusions require only equality of positions and positivity of the
+weights.
+
+\subsection{Why exceptional spacings cannot escape a finite check}
+
+Start with the whole real parameter space. At later steps work in a
+subspace \(L\) specified by homogeneous rational linear equations on the
+positions. Identify positions on a given die, and totals, whenever their
+linear forms agree identically on \(L\). On a selected list of totals
+\(z\) impose \eqref{eq:row} with each product replaced by \(h_{fg}\),
+requiring \(T(z)=0\) or \(1\). Include in its product sum precisely
+the pairs for which \(z=f+g\) holds identically on \(L\).
+
+For the split \(2+4\) above, the row at \(z=p\) contains \(h_{p0}\)
+from the pair \((p,0)\). On the subspace \(p=v\), the pair \((0,v)\)
+adds \(h_{0v}\) to the same row. If two candidate positions for a unit
+coincide, both indicators take the same value, 1 if a unit occupies that
+position and 0 otherwise. Each mixed term already has an indicator in its row.
+
+\begin{lemma}\label{lem:cover}
+If this system has no solution, every actual pair of dice in \(L\)
+must satisfy at least one additional equality \(z=f+g\), for a selected
+total \(z\), which is not an identity on \(L\).
+\end{lemma}
+\begin{proof}
+Suppose there is no such additional equality at the actual positions.
+Assign each formal unit indicator its actual truth value and each
+\(h_{fg}\) its actual product. When two different formal unit positions
+coincide after substitution, they receive the same truth value. A new
+coincidence with a forbidden position simply gives value zero.
+Each mixed sum in \eqref{eq:row} runs once over the distinct fractional
+labels of one die, so these assignments count each actual pair once.
+By hypothesis the fractional pairs in each selected total are exactly
+the ones already included. Even if two selected totals coincide, the
+equations for both therefore hold. The exclusions involving two units
+use identities on \(L\) and continue to hold at the chosen positions.
+This supplies a solution to the system, a contradiction.
+\end{proof}
+
+For each additional equality, restrict to \(L\cap\{z=f+g\}\) if it meets
+the permitted order and unequal-span conditions. It has smaller dimension.
+A certificate records the resulting subspaces and, for each, a sufficient
+list of totals. Coverage can be verified directly. From each listed
+subspace remove the exceptional hyperplanes \(z=f+g\) for its selected
+totals. The geometric check asks whether an admissible placement lies
+outside the union of all the remaining sets. In each of the four cases
+below that system has no solution. Thus even dice with arbitrarily
+distant labels lie in a region covered by a weight contradiction.
+
+\begin{proposition}\label{prop:positions}
+The four splits \(2+4,\ 3+3,\ 2+5,\ 3+4\) are impossible.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+Applying Lemma~\ref{lem:cover} gives the following finite lists.
+The third column counts distinct linear forms in \(\mathcal R\) before
+any specialization. The last column gives the maximum number of total
+equations needed at any one subspace.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+Split & Parameters & Formal totals & Subspaces & Max.\ totals used\\
+\midrule
+\(2+4\)&4&64&109&12\\
+\(3+3\)&4&63&62&11\\
+\(2+5\)&5&120&1,306&21\\
+\(3+4\)&5&120&368&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying files give the equations defining each subspace and its
+selected totals. The checks described in Section~\ref{sec:verification}
+verify coverage and a contradiction in the weights at each entry.
+Lemma~\ref{lem:cover} then excludes all four splits. We next describe
+a second, shorter certificate for \(2+5\).
+\end{proof}
+
+\subsection{The single distance in the split \texorpdfstring{\(2+5\)}{2+5}}
+
+Write \(F=\{0,p\}\) and \(G=\{0,g_1,g_2,g_3,q\}\).
+The ten fractional pairs give totals in \(G\cup(p+G)\). Two give the
+same total exactly when two elements of \(G\) differ by \(p\).
+Draw a directed edge from \(g\) to \(g+p\) whenever both occur.
+Each connected component is a chain, and once its indices are known
+its positions are fixed up to translation. The possible components
+therefore form set partitions of five ordered indices. Of the 52
+partitions, 41 permit the strict order, \(p\ne q\), and the absence
+of any unlisted edge. Grouped by zero through four edges, their counts
+are \(1,9,20,10,1\).
+
+The four-edge case can be excluded immediately. Here
+\(G=\{0,p,2p,3p,4p\}\). At total \(p\) the possible unit partners on
+the first die are \(p,0,-p,-2p,-3p\), all forbidden by \eqref{eq:forbid}.
+On the second die they are \(0,p\), both fractional. Write
+\(a=a_0,\ c=a_p\). The only two contributions sum to
+\[
+                       a b_p+c(1-a)< a+(1-a)=1,
+\]
+too little for an attainable total.
+
+In every chain pattern, the fractional pairs at each base total
+\(z\in F+G\) are known exactly. Impose \(T(z)=1\) there. A unit chosen
+at such a total also contributes at its shifted totals, and at each of
+these its contributions together with those of the other chosen units
+cannot exceed 1. For a shifted total \(w\) formally distinct from every
+base total, list its seven possible mixed-pair indicators. Either \(w\)
+lies outside \(F+G\), in which case its mixed contributions sum to zero
+or one, or it coincides with a base total \(z\), in which case all seven
+indicators agree with those at \(z\). Allow the latter choice for every
+equality \(w=z\) compatible with the chain origins. Testing each such
+equality separately enlarges the set of possibilities and preserves
+every true pair of dice.
+
+For the pattern without edges one further set of inequalities is
+helpful. With \(a\le c\), multiplication by \(a,\ c-a,\ 1-c\) preserves
+all comparisons among the five opposite weights, including comparisons
+with zero and one, whenever the multiplier is positive. At \(b_g\)
+these three products are \(h_{0g},\ h_{pg}-h_{0g},\ b_g-h_{pg}\).
+They give linear tests on the same variables. The certificate verifies
+the partition and coincidence tests and proves the resulting weight
+system inconsistent in each of the 41 patterns. Section~\ref{sec:verification}
+gives the replay for this smaller proof.

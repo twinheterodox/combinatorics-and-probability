@@ -1,0 +1,49 @@
+Sources for the 7 December 2026 manuscript
+
+Marc Krasner and Britt Ranulac, Sur une propriété des polynômes de la
+division du cercle, Comptes rendus 204 (1937), 397–399.
+https://archive.org/details/ComptesRendusAcademieDesSciences0204/page/n397/mode/1up
+The scanned pages give Lévy's question, the lemma for nonnegative factors
+of 1+x+...+x^(N-1), and the unique-decomposition interpretation.
+
+D. Raikov, Sur une propriété des polynômes de la division du cercle,
+Matematicheskii Sbornik N.S. 2(44), no. 2 (1937), 379–382.
+https://www.mathnet.ru/eng/sm5576
+Historical background. The conclusion on p. 381 and the French summary on
+p. 382 treat prime interval length. The manuscript cites Krasner and
+Ranulac for the full interval statement.
+
+Luca Ghidelli, Progress on the unfair 0-1-polynomials conjecture using
+linear recurrences and numerical analysis, 20 September 2022.
+https://arxiv.org/abs/2209.09843v1
+Sections 1.1–1.2 give the probabilistic and polynomial formulations, the
+historical attribution to Letac, and the three-term factor with exponents
+0, 2 and 5.
+
+Kevin G. Hare, Computational Progress on the Unfair 0-1 Polynomial
+Conjecture, Experimental Mathematics, first published 15 July 2025.
+https://doi.org/10.1080/10586458.2025.2527786
+https://arxiv.org/abs/2307.07363v1
+The author's 2023 text supplies the reciprocal symmetry (Theorem 1.1) and
+the computational context for coefficient restrictions. The publisher
+record identifies the journal version. The bounded-degree search is
+independent of the calculations supplied here.
+
+Alessandro Baravelli, The unfair 0–1 polynomial conjecture for trinomial
+factors, Hexagon:2611.00674v2 (2026).
+https://hexagonmath.org/abs/2611.00674v2
+Theorem 1 states the result for a factor with exactly three nonzero terms,
+with no bound on the other factor's degree or number of terms. Used to
+distinguish a bound on support size from a bound on lighter labels.
+
+Yi Yu, Green's Problem 28: At Least Six Below-Maximum Atoms in Any
+Counterexample, 2 December 2026.
+https://doi.org/10.5281/zenodo.24741281
+Theorem 1 proves fairness through five below-maximum atoms in total.
+
+Yi Yu, Green's Problem 28: The (1,5) Case and Restrictions on Fractional
+Coefficients, 3 December 2026.
+https://doi.org/10.5281/zenodo.24767613
+Theorem 1 adds the (1,5) exclusion. Section 4 supplies the endpoint
+exclusions, the sum-one subset condition and the interior equations
+used to start the single-label argument in this paper.

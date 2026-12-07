@@ -1,0 +1,42 @@
+Review scope for the 7 December 2026 manuscript
+
+The manuscript and its companion calculations were developed jointly in
+three Codex sessions. Two collaborating reviewers read the assembled
+manuscript, with complementary assignments, and independently replayed the
+compact verification. These were AI mathematical and exposition reviews.
+
+The first review covered the normalization, both endpoint exclusions, the
+five-by-six example, the repeated-weight proof, and the coefficient-field
+appendix, including the positional argument in its last subsection.
+The first reviewer also reproduced the original assembled PDF from source.
+
+The second review checked the positional specialization argument, both
+ways of treating the two-and-five split, the equations credited to Yu,
+the singular and nonsingular one-label cases, the shared-label
+contradiction, and the deductions of both headline theorems. This review
+also checked the division of the 625 proof objects into 45 geometry
+proofs and 580 weight proofs and the count of 6,874 matrix classes.
+
+All six default calculations passed from a fresh project copy and
+dependency environment. The two one-label programs regenerate their
+enumerations with exact polynomial arithmetic. The compact positional
+proofs check the reconstructed statements and their archived proof
+objects. A separate clean replay of the longer two-and-five argument
+regenerated the position-coverage test and all 1,306 weight systems.
+SMTInterpol verified complete coverage and every contradiction with
+internal proof checking enabled.
+
+A subsequent independent audit of the December 7 draft checked both main
+theorems, the five-by-six corollary and the coefficient-field bounds. It
+replayed the 625 archived proofs and the 1,306 weight systems of the second
+two-and-five proof. Separate programs reproduced the coverage of admissible
+spacings and both one-label enumerations, including the 19 singular
+assignments and the exclusion of all 185 endpoint choices. These programs
+used FLINT for integer determinants and polynomial factorization.
+
+A final exposition audit read all thirteen pages of version 1.0.0. It
+checked the examples at 12 and -8900 against the preceding mathematical
+audit and confirmed that all 20 verification files matched the audited copies.
+
+The link from uniform dice to these finite problems is a written
+mathematical argument. The software verifies the finite problems.

@@ -1,0 +1,268 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage[letterpaper,hmargin=1.05in,top=.83in,bottom=.85in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{14568C}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\newcommand{\papertitle}{Any counterexample to Letac's dice conjecture\texorpdfstring{\\}{ }%
+  has at least eight labels of submaximal probability}
+\hypersetup{pdftitle={\papertitle},
+ pdfauthor={twinheterodox},pdfsubject={Uniform sums of independent integer-valued random variables}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tool}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-2.25em}\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{\small December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Letac conjectured that if the sum of two independent dice with finite
+integer supports is uniform on its support, both dice must be fair.
+We prove that any counterexample needs at least eight labels whose
+probability is below the maximum on their own die, improving Yu's lower
+bound of six \cite[Theorem~1]{yu-first}.
+In particular, with five labels on one die and six on the other, uniform
+sums are possible exactly when all thirty pairs give distinct totals, and
+then only with fair dice. If one die in a counterexample has just one
+below-maximum label, the other must have at least eight of its own.
+The computer-assisted proof allows arbitrarily many labels of maximum
+probability and arbitrary spacings between labels.
+\end{abstract}
+
+\section{Can loading fix a collision?}
+Give one die five distinct integer labels and a second die six. Roll them
+independently. If the thirty pairs give thirty different totals, fair dice
+make every attainable total equally likely. Suppose instead that two pairs
+give the same total. Could we restore uniformity by changing the label
+probabilities? Take \(A=\{0,5,7,8,9\}\) and \(B=\{0,5,7,8,10,11\}\).
+The four pairs of extreme labels give \(0,9,11,20\), each in just one way.
+Two pairs of interior labels give the same total, \(5+7=7+5=12\).
+We prove that no choice of positive probabilities makes all sixteen
+attainable totals equally likely. The same conclusion holds for any five
+and six labels as soon as two pairs give the same total.
+
+Here a die is a random variable \(X\) with finite support in \(\Z\).
+Its \emph{labels} are the integers of positive probability, and it is
+\emph{fair} if those probabilities are all equal. Letac's conjecture says that
+if the sum of two independent dice is uniform on its support, then both dice
+must be fair. Krasner and Ranulac proved this in 1937 when the attainable sums
+fill an interval \cite[pp.~397--399]{kr}. The general question, which allows
+gaps among the totals, dates to Letac around 1969 according to
+Ghidelli \cite[\S1]{ghidelli}.
+
+Call a label of \(X\) \emph{lighter} if its probability is strictly less
+than the greatest probability on \(X\), and let \(h_X\) count these labels.
+The comparison is made separately on each die. Yu proved the conjecture
+when \(h_X+h_Y\le5\) \cite[Theorem~1]{yu-first} and subsequently excluded
+the split \(\{h_X,h_Y\}=\{1,5\}\) \cite[Theorem~1]{yu}.
+
+\begin{theorem}\label{thm:seven}
+Let \(X,Y\) be independent dice whose sum is uniform on its support.
+If \(h_X+h_Y\le7\), both dice must be fair. Thus any counterexample to Letac's
+conjecture requires at least eight lighter labels across the two dice.
+\end{theorem}
+
+\begin{theorem}\label{thm:one}
+Under the same hypotheses on \(X,Y\) and their sum, if \(h_X=1\), then
+\(h_Y\ge8\). The same holds with the dice interchanged.
+\end{theorem}
+
+Neither count limits the number of labels of maximum probability. Another
+way to impose sparsity is to bound the size of one support. For example,
+the trinomial theorem of Baravelli \cite[Theorem~1]{baravelli} proves fairness
+when one die has just three labels, with no restriction on the other.
+Theorem~\ref{thm:one} allows a die with one lighter label to have
+arbitrarily many other labels.
+
+\begin{corollary}\label{cor:support}
+Fix nonempty finite integer sets \(A,B\) with \(|A|+|B|\le11\).
+There are independent dice with these supports and uniform attainable sums
+if and only if the map \((x,y)\mapsto x+y\) on \(A\times B\) is injective.
+In that case the two uniform marginal distributions are the unique choice.
+\end{corollary}
+\begin{proof}
+The least attainable total has precisely one representation. If a label
+on the first die were more probable than its least label, pairing it with
+the least label on the second would already exceed the probability of
+the least total. Thus each least label has maximum probability on its own
+die. Replacing both labels by their negatives proves the same for the greatest
+labels. Two nonconstant dice therefore have at least four maximum-probability
+labels between them, leaving at most seven lighter ones.
+Theorem~\ref{thm:seven} forces both dice to be fair. A constant die simply
+translates the other, so that case gives the same conclusion.
+
+With both dice fair, each pair has probability \(1/(|A||B|)\).
+A repeated total is then more likely than the least total.
+Conversely, injectivity gives every attainable total exactly one pair and
+hence the same probability. Taking \(|A|=5,\ |B|=6\) proves the assertion
+in the opening paragraph.
+\end{proof}
+
+The point of counting lighter labels is that a single weight is felt at
+many totals. If a particular label must help supply the missing probability
+at one total, its pairings at the other totals are already prescribed.
+Section~\ref{sec:weights} exhibits twelve local equations that admit exact
+weights and shows by hand why those weights cannot extend to dice.
+Section~\ref{sec:positions} turns the same observation into a finite proof
+for arbitrary spacings. Section~\ref{sec:one} treats a single lighter label
+and completes the proofs of both theorems.
+
+\section{Weights at neighboring totals}\label{sec:weights}
+\subsection{What is left to fill a total}
+Translate the smallest label on each die to zero. Divide the probabilities
+on each die by its probability at zero, and denote the resulting sequences
+by \(A_i,B_j\), extending both by zero outside their supports. The least
+total has one representation. Independence and uniformity say exactly that
+\begin{equation}\label{eq:conv}
+ C_k=\sum_{i+j=k} A_iB_j\ \in\{0,1\},\qquad A_0=B_0=1 .
+\end{equation}
+Every entry lies in \([0,1]\) by pairing it with the opposite entry at zero.
+Both last entries are~1 since their product is~1. We call an entry equal
+to~1 a \emph{unit} and an entry strictly between 0 and 1 \emph{fractional}.
+Fractional entries correspond exactly to lighter labels. In polynomial
+terms, \(A(x)B(x)=\sum C_k x^k\) is monic with coefficients 0 or 1.
+This is the usual equivalent formulation of the conjecture
+\cite[\S1]{ghidelli}.
+
+We recall Yu's endpoint observations \cite[\S4, eq.~(1)]{yu}.
+At the first index \(t\) with a fractional entry in either sequence,
+the contributions to \(C_t\) other than \(A_t+B_t\) are integers.
+Consequently both entries at \(t\) are fractional and \(A_t+B_t=1\).
+In particular either both dice are fair or both have lighter labels.
+Reverse both sequences. The last fractional entries are complementary as
+well and lie at equal distances from the last indices of their own sequences.
+
+It helps to write the first fractional position as zero on each die.
+In these new coordinates let \(F,G\) be the fractional positions, with
+weights \(a_f,b_g\), and \(U,V\) the respective unit positions. Write
+\(p=\max F,\ q=\max G\). If \(m,n\) were the two largest original indices,
+then \(p-q=m-n\). In a loaded pair \(m\ne n\), since at a common positive
+index \(m=n\) the two distinct endpoint pairs would both contribute 1.
+Thus \(p\ne q\). In these coordinates the endpoint exclusions read
+\begin{equation}\label{eq:forbid}
+ U\cap\bigl(F\cup G\cup(p-q+G)\bigr)=\varnothing,\qquad
+ V\cap\bigl(G\cup F\cup(q-p+F)\bigr)=\varnothing .
+\end{equation}
+Indeed, a unit and a fractional entry on the same die cannot occupy
+the same position. A unit of the first die at \(g\in G\) would fill the
+original total \(t+g\) with the zero-index unit of the second, while the
+opposite pair already contributes \(B_{t+g}>0\). At the upper end, a
+first-die unit at centered position \(p-q+g\), paired with \(B_n\), would
+fill the same original total \(t+(p-q+g)+n=t+g+m\) where \(A_mB_{t+g}>0\).
+Exchanging the dice gives the other formula.
+
+At a centered total \(z\), corresponding to the original total \(2t+z\),
+the contributions with at least one fractional partner add to
+\begin{equation}\label{eq:row}
+ T(z)=
+ \sum_{\substack{f\in F,\,g\in G\\f+g=z}}a_fb_g
+ +\sum_{g\in G}\one_U(z-g)b_g+\sum_{f\in F}\one_V(z-f)a_f .
+\end{equation}
+If \(T(z)>0\), a pair of units cannot occur at \(z\), since that pair
+alone contributes 1. It follows that \(T(z)\in\{0,1\}\) at every total.
+In particular \(T(z)=1\) on \(F+G=\{f+g:f\in F,\,g\in G\}\).
+
+\subsection{A case one can follow by hand}
+Suppose that all fractional weights on a given die are the same. The
+following result reaches beyond Theorem~\ref{thm:seven} in the case of
+four lighter labels on each die.
+\begin{proposition}\label{prop:constant}
+If two loaded dice with uniform attainable sums each have a common
+probability for all their lighter labels, one of the dice has at least
+five lighter labels. In particular the split \(4+4\) is impossible
+under this hypothesis.
+\end{proposition}
+
+To see why totals outside \(F+G\) matter, first take
+\[
+ F=\{0,1,10\},\qquad G=\{0,100,1000,10000\},\qquad
+ a=(\sqrt5-1)/2,\quad b=1-a.
+\]
+Give every entry in \(F\) weight \(a\) and every entry in \(G\) weight \(b\).
+Each of the twelve totals \(f+g\) has just one fractional pair. All twelve
+equations there can be filled in the same way, since \(ab+2b=1\).
+At \(f+g\) choose two distinct \(g'\in G\setminus\{g\}\) and put units at
+\(f+g-g'\) on the first die. When \(f=0\) omit \(g'=0\), and when \(f=10\)
+omit \(g'=10000\). This leaves at least two choices in every row.
+For instance, at \(1+1000=1001\), units at 1001 and 901 pair with
+0 and 100 on the second die. These give the two terms of weight \(b\).
+The nonzero ordered differences in \(G-G\) are distinct. This fact and
+the three distinct residues of \(F\) modulo 100 show that the chosen
+positions satisfy \eqref{eq:forbid} and occur in just one of the twelve
+rows each. No unit of the second die is needed there.
+
+Now consider the rows at \(100\) and \(1000\). Both have \(f=0\), so
+\(g'=0\) and \(g'=g\) are excluded. Each row must use \(g'=10000\),
+placing units at \(100-10000=-9900\) and \(1000-10000=-9000\) on the
+first die. Pair them with \(1000\) and \(100\), respectively, on the
+second die. Both pairs give the same total,
+\[
+                   -9900+1000=-9000+100=-8900 .
+\]
+The two pairs contribute \(b\) each. Since \(-8900\notin F+G\), every
+further positive contribution has weight \(a\), \(b\), or \(1\), each
+at least \(b\). With \(2b<1<3b\), the remaining gap cannot be filled.
+
+\begin{proof}[Proof of Proposition~\ref{prop:constant}]
+Let \(a,b\) be the common fractional weights, so \(a+b=1\).
+At the least total of \(F+G\), a single fractional pair contributes \(ab\).
+Both kinds of mixed pair together would already contribute \(a+b\).
+One mixed pair alone is insufficient, since \(ab+a=1-b^2\) and
+\(ab+b=1-a^2\). Exchange the dice if necessary so that
+\[
+                           ab+\ell b=1,\qquad \ell\ge2 .
+\]
+Then \(b^2-(\ell+1)b+1=0\). Its root \(0<b<1\) is irrational by the
+rational root theorem. At any total with \(T(z)>0\), let \(k,i,j\) count
+the contributions of weights \(ab,a,b\), respectively. Substitution gives
+\[
+                  1=kab+ia+jb=k+i+(j-i-k\ell)b .
+\]
+Thus \(k+i=1\) and \(j=i+k\ell\). Every total in \(F+G\) has exactly one
+fractional pair and exactly \(\ell\) mixed pairs of weight \(b\).
+Conversely, two mixed pairs of weight \(b\) force their total into \(F+G\).
+
+The least total already used \(\ell\) distinct labels of \(G\) besides 0,
+so \(q>0\). At \(q\in F+G\), neither \(0\) nor \(q\) in \(G\) can partner a unit
+in \(U\), since the required partners \(q\) and 0 belong to \(G\).
+Hence \(\ell\le |G|-2\). Suppose equality holds. Every interior
+\(g\in G\) then requires \(q-g\in U\). For distinct interior \(g<h\)
+this implies \(g+h\ne q\), since \(U\cap G=\varnothing\).
+Such \(g,h\) exist because \(\ell\ge2\).
+
+At total \(g\), the positions 0 and \(g\) in \(G\) have forbidden
+partners. All other positions must participate, including \(q\). Thus
+\(g-q\in U\), and likewise \(h-q\in U\). At total \(p+g\), the partners
+of \(g\) and \(q\) would be \(p\) and \(p-q+g\), both forbidden by
+\eqref{eq:forbid}. The remaining positions include 0, forcing
+\(p+g\in U\). Similarly \(p+h\in U\).
+
+Pair \(g-q\) with \(h\) and \(h-q\) with \(g\). The two weight-\(b\)
+contributions force \(g+h-q\in F+G\), hence \(g+h\ge q\).
+Pair \(p+g\) with \(h\) and \(p+h\) with \(g\). Now
+\(p+g+h\in F+G\), hence \(g+h\le q\). This contradicts \(g+h\ne q\).
+It follows that \(|G|\ge\ell+3\ge5\).
+\end{proof}
+
+\input{paper/positions}
+\input{paper/one-label}
+\input{paper/verification}
+\appendix
+\input{paper/field-bounds}
+\input{paper/references}
+\end{document}
