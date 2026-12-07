@@ -12,11 +12,11 @@ In particular, for supports of five and six labels, fair dice give uniform
 sums exactly when all thirty pairs have different totals. If any two pairs
 collide, no positive assignment of probabilities can make the sums uniform.
 
-Download the paper and verification archive
-  https://github.com/twinheterodox/letac-unfair-dice/releases/tag/v1.0.0
+Read the current paper
+  https://github.com/twinheterodox/letac-unfair-dice/blob/main/output/pdf/letac-unfair-dice.pdf
 
-Read the paper from this repository
-  output/pdf/letac-unfair-dice.pdf
+Download the verification archive used in Section 5
+  https://github.com/twinheterodox/letac-unfair-dice/releases/download/v1.0.0/letac-proofs-v1.zip
 
 Build from the editable LaTeX source
   make

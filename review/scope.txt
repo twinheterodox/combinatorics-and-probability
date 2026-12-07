@@ -34,5 +34,9 @@ spacings and both one-label enumerations, including the 19 singular
 assignments and the exclusion of all 185 endpoint choices. These programs
 used FLINT for integer determinants and polynomial factorization.
 
+A final exposition audit read all thirteen pages of version 1.0.0. It
+checked the examples at 12 and -8900 against the preceding mathematical
+audit and confirmed that all 20 verification files matched the audited copies.
+
 The link from uniform dice to these finite problems is a written
 mathematical argument. The software verifies the finite problems.
