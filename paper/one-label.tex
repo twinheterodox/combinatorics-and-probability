@@ -1,0 +1,151 @@
+\section{When one die has a single lighter label}\label{sec:one}
+
+With only one fractional weight on the first die, we can work mostly
+with the weights themselves. Return to the original coordinates of
+\eqref{eq:conv}, in which the least position on each die is zero.
+Write \(a=A_t\) for the sole fractional coefficient of the first
+die. Both endpoint fractional weights of the other die equal \(b=1-a\).
+Its lower fractional endpoint is at \(t\). Denote its interior fractional
+positions by \(f_1,\ldots,f_k\), with weights \(d_i=B_{f_i}\).
+The splits \(1+6\) and \(1+7\) correspond to \(k=4\) and \(k=5\).
+
+All these fractional weights are irrational algebraic integers.
+Indeed the two generating polynomials are monic factors of the monic
+integer polynomial \(AB\). Their coefficients are signed elementary
+symmetric functions of roots of \(AB\), hence algebraic integers.
+A rational algebraic integer cannot lie strictly between 0 and 1.
+This observation is used in earlier work on the factorization problem
+\cite{hare,yu}.
+
+\subsection{Which weights can fill a total?}
+
+At total \(t+f_i\), the product \(ad_i\) accounts for part of the unit
+mass. The rest must come from fractional entries on the second die
+paired with units on the first. Its lower fractional endpoint cannot
+help, since the partner would be \(A_{f_i}\), forbidden by \(B_{f_i}>0\)
+and the two constant terms. The upper fractional endpoint lies at
+\(w=t+n-m\), where \(m,n\) are the two largest original indices.
+Its partner would be \(f_i+m-n\), excluded by the reversed argument
+in \eqref{eq:forbid}. The label \(f_i\) itself is already paired with \(a\).
+At \(2t\) the analogous endpoint product is \(a(1-a)\). Consequently
+there are nonempty subsets \(M_i\subseteq\{1,\ldots,k\}\setminus\{i\}\)
+and \(K\subseteq\{1,\ldots,k\}\) satisfying
+\begin{equation}\label{eq:subsets}
+      a d_i+\sum_{j\in M_i}d_j=1,\qquad
+      \sum_{j\in K}d_j=1-a+a^2 .
+\end{equation}
+These are Yu's endpoint and interior equations \cite[eq.~(4)]{yu}.
+Yu also showed that some subset of the fractional labels of the second
+die has weights summing to 1 \cite[pp.~3--4]{yu}. Counting the two endpoints
+as distinct labels, we obtain
+\begin{equation}\label{eq:one-subset}
+        \sum_{j\in J}d_j+\lambda(1-a)=1
+        \quad\text{for some }J\subseteq\{1,\ldots,k\},
+                    \quad\lambda\in\{0,1,2\}.
+\end{equation}
+For \(k=4\), these requirements suffice. For \(k=5\) the same label
+can be used in two of the equations in \eqref{eq:subsets}. This
+forces a more specific subset in \eqref{eq:one-subset}.
+
+\begin{lemma}\label{lem:shared}
+If \(K\cap M_i\ne\varnothing\), there is a subset of fractional labels
+on the second die whose weights sum to~1 and which contains both the
+lower fractional endpoint and the label \(f_i\).
+\end{lemma}
+\begin{proof}
+Choose \(j\in K\cap M_i\). The partners of \(f_j\) used at \(t+f_i\)
+and \(2t\) are units at \(u=t+f_i-f_j\) and \(v=2t-f_j\), respectively.
+Since \(u+t=v+f_i\), this new total receives \(A_uB_t=b\) and
+\(A_vB_{f_i}=d_i\) from distinct labels. If \(u=0\), the additional
+term \(A_tB_0=a\) would give \(a+b+d_i>1\). Thus \(u>0\).
+At total \(u\), \(A_uB_0=1\) forces \(B_u=0\) from the distinct
+term \(A_0B_u\). Hence \(A_tB_u=0\) at total \(t+u\), excluding
+the only possible contributor using the fractional entry of the first
+die. A unit pair would exceed the available mass. All positive
+contributions are therefore fractional entries of the second die
+paired with units of the first. They sum to 1 and include \(b,d_i\).
+\end{proof}
+
+For an example that survives \eqref{eq:subsets} and \eqref{eq:one-subset},
+take \(a=(\sqrt5-1)/2,\ b=1-a\) again. Try two interior weights \(a\)
+and three interior weights \(b\). An \(a\)-row uses the other \(a\),
+since \(a^2+a=1\). A \(b\)-row uses the other two interior weights
+\(b\), since \(ab+2b=1\). The lower endpoint needs \(2b\). It must
+choose two of the three interior \(b\)'s, as \(b\) is irrational and
+\(a=1-b\). Certainly \(a+b=1\). Yet any such choice of two labels
+shares a label with a \(b\)-row. Lemma~\ref{lem:shared} now requires
+a sum-one subset containing two \(b\)'s. Together they weigh less
+than 1, and adding even the smallest available weight gives \(3b>1\).
+
+\subsection{The finite calculation in the single-label case}
+
+\begin{proposition}\label{prop:one}
+The splits \(1+6\) and \(1+7\) are impossible.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+Let \(M\) be the zero-diagonal matrix of zeros and ones recording row
+sets \(M_i\). The first equations of \eqref{eq:subsets} are
+\((aI+M)d=\mathbf1\), where \(\mathbf1\) is the column of ones.
+Put \(D(x)=\det(xI+M)\). Let \(N_i(x)\) be that determinant with its
+\(i\)th column replaced by \(\mathbf1\). If \(D(a)\ne0\), Cramer's
+rule gives \(d_i=N_i(a)/D(a)\). The endpoint condition in
+\eqref{eq:subsets} makes \(a\) a zero of the monic polynomial
+\begin{equation}\label{eq:poly}
+            (1-x+x^2)D(x)-\sum_{j\in K}N_j(x).
+\end{equation}
+For each choice of \(M,K\), factor \eqref{eq:poly} over \(\Q\).
+Retain its irreducible factors \(g\) of degree at least two having
+a real root in \((0,1)\), tested by Sturm's theorem. All the subset
+equalities can now be tested exactly in \(\Q[x]/(g)\). If instead
+\(D(a)=0\), consistency requires every \(N_i(a)=0\). In that case
+take the candidate factors \(g\) from the common greatest common divisor
+of \(D,N_1,\ldots,N_k\).
+
+For \(k=4\) each row has seven possibilities, giving \(7^4=2{,}401\)
+labelled matrices. In the nonsingular case 4,966 pairs \((M,g)\) meet
+the endpoint condition. Of these, 348 meet \eqref{eq:one-subset}.
+In every one \(N_i=D\bmod g\) for some \(i\), which would give \(d_i=1\).
+In the singular case the common greatest common divisor has no root in
+\((0,1)\) for any of the matrices. This excludes \(1+6\).
+
+For \(k=5\) there are \(15^5=759{,}375\) labelled matrices, or 6,874
+up to simultaneous permutation of the five indices. In the nonsingular
+case, discarding rational interior weights and testing
+\eqref{eq:one-subset} leaves 115 matrix and factor pairs. In the
+singular case four matrix and factor pairs survive the common-divisor
+test. For each, adjoin both subset equations for every possible choice
+of \(K,J,\lambda\). Row reduction gives an inconsistency or full column
+rank in every case. Thus no solutions with weights in a larger field
+are missed. After the same irrationality test and the removal of duplicate
+assignments for a given matrix, the four counts are \(2,3,5,9\), for
+a total of 19 assignments.
+
+For each of the \(115+19\) assignments, list every possible lower
+endpoint set \(K\). There are 185 choices across the list. In every
+case some \(i\) with \(K\cap M_i\ne\varnothing\) admits no sum-one
+subset containing both prescribed labels. Lemma~\ref{lem:shared} excludes
+all 185. The two exact enumerations are supplied with the paper as
+described in Section~\ref{sec:verification}. This proves the \(1+7\)
+exclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorems \ref{thm:seven} and \ref{thm:one}]
+If exactly one die has lighter labels, the first fractional index on
+that die contradicts endpoint complementarity. When both have lighter
+labels, Yu covers a total of at most five and the split \(1+5\).
+For a total of six the other possibilities are \(2+4,3+3\), both
+excluded by Proposition~\ref{prop:positions}. For a total of seven the
+possibilities are \(1+6,2+5,3+4\), excluded by
+Propositions~\ref{prop:one} and~\ref{prop:positions}. This proves
+Theorem~\ref{thm:seven}. If one die has precisely one lighter label,
+the only further case needed for Theorem~\ref{thm:one} is \(1+7\),
+also excluded by Proposition~\ref{prop:one}.
+\end{proof}
+
+The first unexcluded splits at eight lighter labels are \(2+6,\ 3+5\)
+and \(4+4\), with the repeated-weight restriction of
+Proposition~\ref{prop:constant} in the last case. If a counterexample
+has exactly twelve support labels altogether, its four extreme labels
+must be its only maxima. Its support sizes would therefore have to be
+\((4,8),\ (5,7)\), or \((6,6)\), up to exchange. Whether a
+counterexample exists remains open.

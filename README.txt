@@ -1,0 +1,38 @@
+Any counterexample to Letac's dice conjecture has at least eight labels of submaximal probability
+twinheterodox
+Prepared with Codex
+
+Roll two independent dice whose labels are arbitrary finite sets of integers.
+If all attainable sums are equally likely, any counterexample to Letac's
+conjecture needs at least eight labels that are less likely than the most
+likely label on their own die. The count is across both dice. If one die has
+just one such label, the other needs at least eight of its own.
+
+In particular, for supports of five and six labels, fair dice give uniform
+sums exactly when all thirty pairs have different totals. If any two pairs
+collide, no positive assignment of probabilities can make the sums uniform.
+
+Download the paper and verification archive
+  https://github.com/twinheterodox/letac-unfair-dice/releases/tag/v1.0.0
+
+Read the paper from this repository
+  output/pdf/letac-unfair-dice.pdf
+
+Build from the editable LaTeX source
+  make
+
+Run make in this directory with Python 3, pdfLaTeX and the packages listed in
+paper/letac-unfair-dice.tex. The sources for individual sections are in
+paper/. The appendix gives the coefficient-field results and a second
+argument describing necessary overlaps when the counts are two and four.
+
+Verify the computational proofs
+  python3 checks/verify.py --jar /path/to/smtinterpol.jar
+
+Run this command in the same directory. For dependencies, expected counts
+and the optional second proof of the two-and-five exclusion, see
+checks/README.md. Sources and historical scope are in sources/reading.txt.
+The mathematical and computational review record is in review/scope.txt.
+
+The build places letac-proofs-v1.zip beside the PDF in output/pdf/.
+Section 5 of the PDF links directly to the same archive on GitHub.

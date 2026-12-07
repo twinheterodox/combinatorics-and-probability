@@ -1,0 +1,321 @@
+\section{Coefficient fields when one die has two lighter labels}
+\label{app:field-bounds}
+
+Suppose the first die has two fractional coefficients \(a,c\).
+If \(c\) has degree four over \(\Q(a)\), for example, the other die
+needs at least eight fractional coefficients, wherever its labels are
+placed. The reason is that replacing \(c\) by a conjugate
+keeps the product polynomial fixed. The other factor must accommodate
+the extra conjugate factors, and their coefficients can be detected at
+both ends of that factor. With just four fractional coefficients in the
+other factor, \(a\) and \(c\) must even generate the same number field.
+
+Use the normalization of \eqref{eq:conv}. Thus \(A,B\) are polynomials
+with nonnegative real coefficients, both have constant and leading
+coefficient \(1\), and \(P=AB\) has coefficients in \(\{0,1\}\).
+Write \(A_t=a,\ A_u=c\) for the two fractional coefficients of \(A\),
+where \(0<t<u<m=\deg A\). Put \(n=\deg B\), \(s=m-u\), and let \(h\)
+count the fractional coefficients of \(B\). By Yu's endpoint argument
+\cite[\S4]{yu}, the first and last fractional coefficients of \(B\) are
+\(B_t=1-a\) and \(B_{n-s}=1-c\).
+
+We use two elementary arithmetic facts. First, the coefficients of each
+factor are algebraic integers. Indeed, its roots are roots of the monic
+integer polynomial \(P\), and its coefficients are signed elementary
+symmetric functions of those roots. A fractional coefficient is therefore
+irrational, since the only rational algebraic integers are integers.
+This is the integrality observation used in the normalized setting
+by Yu \cite[\S4]{yu}. Second, the field of all coefficients of both
+factors is \(K=\Q(a,c)\). All coefficients of \(A\) lie in \(K\),
+and formal division of \(P\) by \(A\) at zero puts every coefficient
+of \(B\) in \(K\).
+
+\subsection{Degrees forced by the coefficients of the other die}
+
+\begin{proposition}\label{prop:relative-field}
+If \(D=[K:\Q(a)]>1\), then \(h\ge 2D\). The same bound holds with
+\(D=[K:\Q(c)]>1\).
+\end{proposition}
+
+\begin{proof}
+Fix \(E=\Q(a)\). The degree \(D\) is the degree of the minimal
+polynomial of \(c\) over \(E\). Write \(A=W+cx^u\) with \(W\in E[x]\).
+Let \(c=c_1,c_2,\ldots,c_D\) be the conjugates of \(c\) over \(E\).
+Each \(A^{(i)}=W+c_i x^u\) divides \(P\), since \(P\) is rational and we
+can apply the embedding \(c\mapsto c_i\) to \(AB=P\).
+This divisibility holds even for a nonreal conjugate.
+Two different conjugates are coprime. Their difference is a nonzero
+multiple of \(x^u\), and both have constant term \(1\). Consequently
+\[
+               B=H\prod_{i=2}^{D} A^{(i)},\qquad H\in E[x].
+\]
+Indeed \(\prod_{i=1}^{D}A^{(i)}\) lies in \(E[x]\) by symmetry in the
+conjugates, and \(H\) is the quotient of \(P\) by this product.
+The polynomial \(H\) is monic and \(H(0)=1\).
+It must have an irrational coefficient. Each \(A^{(i)}\) has coefficient
+\(a\) at \(t\) and integer coefficients below \(t\), so if \(H\)
+were rational then \(B_t\) would be \((D-1)a\) plus a rational number.
+But \(B_t=1-a\) and \(a\) is irrational. Thus \(H\) has at least three
+nonzero coefficients, and \(n=(D-1)m+\deg H>(D-1)m\).
+
+To see where a new fractional coefficient must occur, divide at zero.
+Below degree \(u\), division by \(A\) agrees with division by \(W\).
+At degree \(u\) the term \(cx^u\) gives \(B_u=e-c\) for some \(e\in E\).
+Since \(c\notin E\), this coefficient must be fractional.
+More generally, in the \(E\)-basis \(1,c,\ldots,c^{D-1}\), the
+highest power in \(B_{ju}\) is exactly \(c^j\) for \(1\le j<D\). Indeed,
+\[
+                 B=\sum_{\ell\ge0}
+                  (-c)^\ell x^{\ell u}\frac{P}{W^{\ell+1}} .
+\]
+At \(ju\) the term \(\ell=j\) contributes \((-c)^j\), since \(P(0)=W(0)=1\).
+Every earlier term has lower degree in \(c\), and every later term has
+higher degree in \(x\). Reversing both factors, as in
+Hare's reciprocal symmetry \cite[Theorem~1.1]{hare}, places \(c\) at
+\(s=m-u\) and gives the same highest power at \(k=n-js\).
+The two lists are disjoint because \((D-1)u<n-(D-1)s\).
+In particular, the powers \(1\le j\le D-2\) account for \(2(D-2)\)
+distinct coefficients outside \(E\).
+
+There is an extra coefficient at the highest power. In the whole
+polynomial \(B\), the coefficient of the basis vector \(c^{D-1}\) is
+\[
+                        (-1)^{D-1}x^{(D-1)u}H .
+\]
+In fact, the elementary symmetric function of order \(k\) in
+\(c_2,\ldots,c_D\) is a polynomial of degree \(k\) in \(c\) with leading
+coefficient \((-1)^k\). Compare coefficients of \(z^k\) in
+\(\prod_{i=1}^{D}(1+c_i z)/(1+cz)\), whose numerator lies in \(E[z]\).
+In \(\prod_{i=2}^{D}(W+c_i x^u)\) only the term taking all \(D-1\)
+conjugates can therefore contribute to \(c^{D-1}\).
+The three or more nonzero coefficients of \(H\) give as many distinct
+coefficients of \(B\) with highest power \(c^{D-1}\). All coefficients
+counted so far are outside \(E\), hence fractional. Finally \(B_t=1-a\)
+is fractional and lies in \(E\). The count is at least
+\(2(D-2)+3+1=2D\). Reversing \(A,B\) exchanges the two endpoint
+weights and proves the assertion over \(\Q(c)\).
+\end{proof}
+
+For a rational affine relation between the two weights one can bound
+their absolute degree, even though either weight generates \(K\).
+
+\begin{proposition}\label{prop:affine-field}
+Suppose \(c=v+ra\) with \(v,r\in\Q\). If \(d=[\Q(a):\Q]\), then
+\(h\ge 2d-3\).
+\end{proposition}
+
+\begin{proof}
+Since \(c\) is irrational, \(r\ne0\). Write
+\[
+       A=W_0+aL,\qquad L=x^t+rx^u,\qquad W_0\in\Q[x].
+\]
+In \(B=\sum_{\ell\ge0}(-a)^\ell L^\ell P/W_0^{\ell+1}\), the least
+term of \(L^\ell\) is \(x^{\ell t}\). Hence for \(1\le j<d\), the
+highest power of \(a\) in \(B_{jt}\), in the basis through \(a^{d-1}\),
+is exactly \(a^j\). In the reversed factor \(c\) occurs first, and
+\(a=(c-v)/r\) is affine in \(c\). The same argument gives degree \(j\)
+in \(c\) at \(B_{n-js}\). Substituting \(c=v+ra\) preserves that degree.
+A position on both lists must therefore have the same \(j\) on each.
+It then satisfies \(j(t+s)=n\), which permits at most one common position.
+This gives \(2(d-1)-1\) distinct fractional coefficients.
+\end{proof}
+
+\subsection{Field restrictions for four fractional coefficients}
+\label{sec:four-field}
+
+Theorem~\ref{thm:seven} excludes \(h=4\) altogether. The next two
+deductions show how far the arithmetic of the coefficients alone takes
+us in this split.
+
+\begin{proposition}\label{prop:four-field}
+If \(h=4\), then \(\Q(a)=\Q(c)=K\).
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:relative-field}, the only possible nontrivial
+degree over \(E=\Q(a)\) is two. Suppose it occurs. With \(c'\) the
+other conjugate, put \(A'=W+c'x^u\). As in that proof, \(B=HA'\).
+Since \(c'=\operatorname{Tr}_{K/E}(c)-c\), the coefficient of the
+basis vector \(c\) in \(B\) is \(-x^u H\). Only three fractional
+coefficients of \(B\) are available besides \(B_t\in E\).
+Thus \(H\) has precisely three terms, its constant and leading terms
+and one irrational coefficient. The latter must occur at \(t\).
+At an earlier index \(i<t\) it would give \(B_i=A'_i+H_i\)
+irrational since \(A'_i\in\{0,1\}\). A later index would give \(B_t=A'_t=a\),
+contradicting \(B_t=1-a\). Comparing at \(t\) now gives
+\[
+         H=1+(1-2a)x^t+x^k,\qquad k>t.
+\]
+The four fractional positions in \(B\) are \(t,u,u+t,u+k\).
+
+We claim \(u=k=2t\). If \(u\ne2t\), then \(B_{2t}\), \(A'_{2t}\)
+and \(A'_{2t-k}\) are integers, including zero for an out-of-range
+index. In \(B_{2t}=A'_{2t}+(1-2a)a+A'_{2t-k}\) this would make
+\(a(1-2a)\) an integer. Its value is greater than \(-1\) and at most
+\(1/8\), and zero would require \(a=1/2\). Thus \(u=2t\).
+If \(k\ne2t\), both \(B_{k+t}\) and \(A'_{k+t}\) are integers and
+\(A'_k\in\{0,1\}\). But
+\[
+              B_{k+t}-A'_{k+t}=A'_k+(1-2A'_k)a
+\]
+is irrational. This proves the claim.
+
+Now let \(A_i=1\) with \(i\notin\{0,3t\}\). Such \(i\) also differs
+from \(t,2t\). The equality
+\(B_{i+t}=A'_{i+t}+(1-2a)+A'_{i-t}\) is impossible, since the left
+side and both coefficients of \(A'\) displayed on the right are integers.
+Thus the only unit positions are \(0,3t\), the latter being forced by
+\(m>2t\) and \(A_m=1\). In \(y=x^t\), the support of \(A\) is
+\(\{0,1,2,3\}\). Since \(B=HA'\) has degree \(5t\), its four
+fractional entries and two endpoints give support \(\{0,1,2,3,4,5\}\)
+in \(y\). Positivity and \eqref{eq:conv} force
+\(P=1+y+\cdots+y^8\). This polynomial has no real root, whereas its
+real cubic factor \(A\) does. Hence \(K=E\). Reversal gives
+\(K=\Q(c)\) as well.
+\end{proof}
+
+\begin{proposition}\label{prop:four-affine}
+Suppose \(h=4\) and \(c=v+ra\) with \(v,r\in\Q\).
+Then \(d=[\Q(a):\Q]\le3\).
+If \(d=3\), necessarily \(c=a\) and \(1+x^{u-t}\) divides \(A\).
+Writing \(M=A/(1+x^{u-t})\), the cofactor \(B\) is the product of
+the other two conjugates of \(M\) times either \(1\) or \(1+x^k\)
+for some \(k>0\).
+\end{proposition}
+
+\begin{proof}
+The degree bound follows from Proposition~\ref{prop:affine-field}.
+Suppose \(d=3\). Remove the monic \(G_0=\gcd(W_0,L)\) in \(\Q[x]\)
+from \(A=W_0+aL\). The three conjugates of \(M=A/G_0\) are pairwise
+coprime, since their pairwise differences are nonzero multiples of
+\(L/G_0\), which is coprime to \(W_0/G_0\). All divide the rational
+polynomial \(P/G_0=MB\). Therefore \(B=HM^{(2)}M^{(3)}\), where
+\(M^{(2)},M^{(3)}\) are the other two conjugates of \(M\) and
+\(H\in\Q[x]\) is monic.
+
+The coefficient of \(a^2\) in the basis \(1,a,a^2\) of \(B\) is
+\(H(L/G_0)^2\), by the elementary symmetric calculation above.
+The endpoint weights \(1-a,1-c\) have degree at most one in \(a\), so
+this nonzero polynomial has at most two terms. A monomial has no nonzero
+root, and a binomial has only simple nonzero roots in characteristic zero.
+Hence \(L/G_0\) has no nonzero root. All roots of \(1+rx^{u-t}\)
+are therefore roots of \(G_0\) and of \(P\). They are algebraic units,
+since \(P\) and its reciprocal are both monic integer polynomials.
+For any such root \(\alpha\), the rational number
+\(\alpha^{u-t}=-1/r\) is an algebraic unit, hence equals \(1\) or \(-1\).
+If \(r=-1\), the root \(1\) would force \(P(1)=0\). Thus \(r=1\).
+The rational algebraic integer \(v=c-a\) has absolute value less than
+one, giving \(c=a\).
+
+Finally \(G_0\) is coprime to \(x\) because \(W_0(0)=1\).
+The nonzero roots of \(L=x^t(1+x^{u-t})\) are simple, so
+\(G_0=1+x^{u-t}\). Now \(H(L/G_0)^2=x^{2t}H\) has at most two
+terms. Both conjugates of \(M\) in \(B\) have constant term \(1\),
+giving \(H(0)=1\).
+Monicity yields the two possibilities stated.
+\end{proof}
+
+\subsection{An endpoint overlap for four fractional coefficients}
+
+There is also a restriction on positions in the split \(2+4\). Yu's
+argument for \(2+3\) forces the single interior weight to contribute at
+two totals \cite[\S4]{yu}. With two interiors, each total can select a
+different subset. Following those selected weights to their own totals
+still forces an overlap.
+
+\begin{proposition}\label{prop:four-overlap}
+In the centered coordinates of Section~\ref{sec:weights}, suppose
+\(F=\{0,p\}\) and \(G=\{0,x_1,x_2,q\}\), where \(0<x_1<x_2<q\).
+Then
+\[
+                       p\in\{x_1,x_2,q-x_1,q-x_2\}.
+\]
+Thus some pair of fractional positions in \(G\) at distance \(p\)
+joins an endpoint to an interior position.
+\end{proposition}
+
+\begin{proof}
+Suppose all four distances in the statement differ from \(p\).
+Recall that \(p\ne q\). Write the weights in \(F\) as \(a,c\) and
+those in \(G\) as \(b=1-a,d,e,b'=1-c\), in their respective orders.
+At total \(p\), the fractional pair contributes \(cb\). The partner
+of position \(0\) in \(F\) is \(p\), which is neither a fractional
+position of \(G\) nor an allowed unit by \eqref{eq:forbid}. The partner
+\(p-q\) of the upper endpoint of \(G\) is also forbidden. The
+remainder at \(p\) must therefore come from a nonempty subset of \(d,e\)
+paired with units of the first factor. Reversing gives the same
+conclusion at \(q\). The required sums are
+\[
+                   R_p=1-c+ac,\qquad R_q=1-a+ac .
+\]
+
+Take an interior of weight \(D\) at \(i\) selected at \(p\), and call the
+other interior's position and weight \(j,L\). The unit at \(p-i\) on the
+first die rules out a unit at \(i-p\) on the second. Those two units
+would fill total zero, which already contains \(ab\). Now look at total
+\(i\). The partner of position \(0\) of \(G\) is forbidden since
+\(i\in G\). Unless \(i=p+j\), the remaining choices give
+\begin{equation}\label{eq:field-interior}
+                   1=aD+\epsilon L+\eta b',
+                   \qquad \epsilon,\eta\in\{0,1\}.
+\end{equation}
+If \(i=p+j\), there are instead two fractional pairs. The partner
+\(i-q=p-q+j\) of the upper endpoint is forbidden. Hence \(1=aD+cL\).
+Also \(p-i=-j\) is a unit of the first die, so \(ab+L\le1\) at zero.
+
+\smallskip\noindent
+\emph{Unequal endpoint weights.}
+By simultaneous reversal take \(a<c\). Then \(R_p<R_q\), so \(p\) selects
+a single weight \(D=R_p\). The other weight satisfies either \(L=R_q\)
+or \(L=R_q-R_p=c-a\). In \eqref{eq:field-interior}, \(aD<c\) forces
+\(\epsilon=1\), giving \(aD+L\in\{c,1\}\).
+If \(L=R_q\), then \(aD+L=1+a^2c>1\), and the exceptional case
+\(i=p+j\) is impossible too since \(ab+L=1+a(c-a)>1\).
+If \(L=c-a\), then \(aD+L=c-ac(1-a)<c\). The exceptional sum
+\(aD+cL\) is smaller still. This rules out \(a<c\).
+
+\smallskip\noindent
+\emph{Equal endpoint weights.}
+Now \(c=a,\ b'=b\), and \(R_p=R_q=H=1-ab\).
+If \(p=x_2-x_1\), total \(x_2\) contains two fractional pairs. Its two
+endpoint partners are forbidden, at \(x_2\) and at \(p-q+x_1\).
+Thus \(a(d+e)=1\). Since \(d+e>1>H\), both \(p\) and \(q\) select a
+singleton. If \(p\) selected \(d\) at \(x_1\), \eqref{eq:field-interior}
+would give \(ad+e\in\{a,1\}\), whereas \(ad+e=1+(1-a)e>1\).
+By reversal \(q\) cannot select \(e\) at \(x_2\). Hence \(e=d=H\),
+forcing \(aH=1/2\), impossible for an algebraic integer.
+
+We are left with eight distinct totals in \(F+G\), so
+\eqref{eq:field-interior} holds for every interior selected at \(p\).
+First suppose \(p\) selects a single weight \(D=H\).
+Then \(aD+L\in\{a,1\}\), since \(aD<a\). At the position of the
+other interior \(L\), its partner at \(0\) in \(F\) contributes \(aL\), and
+the partner of \(0\) in \(G\) is forbidden. The remaining terms give
+\[
+                     1=aL+\epsilon a+\eta b+\theta D,
+                \qquad \epsilon,\eta,\theta\in\{0,1\}.
+\]
+If \(L=a-aD=a^2b\), then \(0<aL<ab<\min(a,b)\).
+Taking \(D\) leaves a gap \(ab-aL\) smaller than either available weight.
+Omitting \(D\), either weight alone is too small and their sum is too
+large. If \(L=1-aD=b(1+a^2)\), then \(aL>ab\) rules out \(D\),
+and \(aL<a\) rules out filling the total with \(b\) alone. Thus
+\(aL=b\), so \(a^3+a=1\). The polynomial \(z^3+z-1\) is irreducible
+over \(\Q\) by the rational root test. We have \(L=a^2\) and
+\(D=1-a+a^2\). With \(N_A,N_B\) the numbers of unit coefficients,
+\[
+             P(1)=(N_A+2a)(N_B+3-3a+2a^2)\in\Z .
+\]
+Reducing by \(a^3=1-a\), the coefficients of \(a^2\) and \(a\) must
+vanish. The first gives \(2N_A-6=0\). The second then gives
+\(2(N_B+1)=9\), an impossibility.
+
+Finally, if \(p\) selects both interiors, \(d+e=H\).
+Applying \eqref{eq:field-interior} once for each selected weight
+gives \(ad+e=ae+d=a\), since both sums are less than \(H<1\).
+Hence \(d=e\) and \((1+a)(1-a+a^2)=2a\). Factoring gives
+\((a-1)(a^2+a-1)=0\), so \(d=e=a/(1+a)=1-a\).
+Both dice now have a common weight for all their respective lighter
+labels. Proposition~\ref{prop:constant} requires at least five such
+labels on one die, ruling out this last case.
+\end{proof}
