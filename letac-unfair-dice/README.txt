@@ -13,10 +13,10 @@ sums exactly when all thirty pairs have different totals. If any two pairs
 collide, no positive assignment of probabilities can make the sums uniform.
 
 Read the current paper
-  https://github.com/twinheterodox/letac-unfair-dice/blob/main/output/pdf/letac-unfair-dice.pdf
+  https://github.com/twinheterodox/combinatorics-and-probability/blob/main/letac-unfair-dice/output/pdf/letac-unfair-dice.pdf
 
 Download the verification archive used in Section 5
-  https://github.com/twinheterodox/letac-unfair-dice/releases/download/v1.0.0/letac-proofs-v1.zip
+  https://github.com/twinheterodox/combinatorics-and-probability/releases/download/letac-v1.0.0/letac-proofs-v1.zip
 
 Build from the editable LaTeX source
   make

@@ -4,7 +4,7 @@ title: "Boxes with cyclic tiling groups have one layer or size 2 × 2 × 4"
 type: software
 authors:
   - name: twinheterodox
-repository-code: "https://github.com/twinheterodox/boxed-plane-partitions"
+repository-code: "https://github.com/twinheterodox/combinatorics-and-probability"
 license: Apache-2.0
 preferred-citation:
   type: report
