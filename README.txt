@@ -36,3 +36,12 @@ The mathematical and computational review record is in review/scope.txt.
 
 The build places letac-proofs-v1.zip beside the PDF in output/pdf/.
 Section 5 of the PDF links directly to the same archive on GitHub.
+
+License
+
+Project-owned material in this repository, including the corresponding files
+in earlier public versions and downloads, is available under the Apache
+License, Version 2.0. The full text is in LICENSE. Third-party material
+retains its own terms. Existing license grants continue to apply.
+The license covers the verification programs, data and certificates in
+letac-proofs-v1.zip.
