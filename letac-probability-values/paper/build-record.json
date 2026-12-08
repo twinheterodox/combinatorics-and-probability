@@ -1,0 +1,30 @@
+{
+  "source": "paper/letac-probability-values.tex",
+  "output": "output/pdf/letac-probability-values.pdf",
+  "date": "2026-12-07",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "command": "make",
+  "source_date_epoch": 1796644800,
+  "pages": 12,
+  "pdf_author": "twinheterodox",
+  "clean_rebuild_byte_identical": true,
+  "exact_checks": {
+    "command": "make check",
+    "sympy_version": "1.14.0",
+    "result": "pass",
+    "scope": [
+      "polynomial square and norm discrepancy",
+      "complete golden-ratio predecessor lists",
+      "four complementary pairs and identities locating the three remaining product entries",
+      "separate check by complementary product gcds and degrees"
+    ]
+  },
+  "pdf_checks": {
+    "internal_link_annotations": 63,
+    "external_link_annotations": 8,
+    "all_internal_destinations_resolved": true,
+    "all_links_contain_colored_text": "#14568c",
+    "embedded_files": 0,
+    "qpdf_check_passed": true
+  }
+}

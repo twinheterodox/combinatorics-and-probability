@@ -1,0 +1,168 @@
+\section{One submaximal label}\label{sec:single}
+Assume from now through Section~\ref{sec:three} that the first die has
+just one submaximal label, at \(t\), of weight \(a\). The other die
+already has weight \(b=1-a\) at \(t\). We first find a second forced
+weight, then use the algebraic degree of \(a\) to find more.
+
+\subsection*{Two coefficients at each degree}
+Write \(A=U+ax^t\), with \(U\) marking the unit positions. If \(U\)
+consists of the two endpoints, Baravelli's trinomial
+theorem~\cite[Theorem~1]{baravelli} already forces both factors to
+have coefficients in \(\{0,1\}\). Ghidelli earlier proved this for the
+three label positions \(0,2,5\)~\cite[Theorem~1.2]{ghidelli}. Hence
+\(U\) has an interior position. Reversing both dice about their
+respective greatest labels if necessary, we may suppose the first
+positive position \(r\) of \(U\) satisfies \(0<r<t\).
+
+The unit at \(r\), paired with zero, fills total \(r\), so \(B_r=0\)
+and \(H_r=1\). At \(t+r\), that same unit pairs with \(B_t=b\).
+The term \(aB_r\) vanishes, and each unit past \(r\) pairs with an
+index below \(t\), where all weights of \(B\) are 0 or 1. A further
+unit contribution would overfill this total. The only remaining
+contribution is \(B_{t+r}\), so \(B_{t+r}=a\). Thus \(a\) and \(b\)
+both occur on the other die. They differ since \(a\ne1/2\).
+
+The same two positions \(jt\) and \(jt+r\), for successive integers
+\(j\), distinguish coefficients by their degree in \(a\). In formal
+power series at zero,
+\begin{equation}\label{eq:degree}
+ B=\frac{H}{U+ax^t}
+   =\sum_{i\ge0}(-a)^i x^{it}\frac{H}{U^{i+1}} .
+\end{equation}
+Each series \(H/U^{i+1}\) has integer coefficients since \(U(0)=1\).
+In particular every weight of \(B\) lies in \(\Z[a]\). For
+\(1\le j<d=[\Q(a):\Q]\), both \(B_{jt}\) and \(B_{jt+r}\) are
+polynomials in \(a\) of degree at most \(j\), since \(r<t\). In
+the first, the coefficient of \((-a)^j\) is 1. In the second it is
+\[
+ [x^r]H/U^{j+1}=H_r-(j+1)=-j.
+\]
+Indeed, \(x^r\) is the first positive power in \(U\), with coefficient
+1. The two polynomials have distinct nonzero leading coefficients.
+Their values are distinct and irrational by independence of the power
+basis \(1,a,\ldots,a^{d-1}\). Values belonging to different \(j\) also
+differ. All are necessarily positive submaximal weights of \(B\).
+This proves the bound \(2d-2\) in Theorem~\ref{thm:one}. In particular,
+if only three submaximal weights occur, \(a\) is quadratic.
+
+There is sometimes room before \(t\) to see \emph{three} distinct
+weights at a given degree. Suppose \(2r<t\) and \(d\ge4\). Let \(V_0(x)\)
+indicate the unit positions of \(B\) below \(t\). Below degree \(t\)
+we have \(H=UV_0\). At \(jt+2r\), the multiplier of \((-a)^j\)
+in~\eqref{eq:degree} is therefore
+\[
+ [x^{2r}]V_0 U^{-j}
+    =\binom{j+1}{2}+[x^{2r}]V_0-j[x^{2r}](U-1)V_0 .
+\]
+Indeed the first term of \(U-1\) is \(x^r\). The two coefficient
+extractions on the right are nonnegative integers whose sum is
+\([x^{2r}]H\le1\). For \(3\le j<d\) the multiplier is consequently at
+least \(\binom j2\ge3\), distinct from \(1\) and \(-j\). Counting this
+third weight for each such \(j\) gives \(\card W\ge3d-5\).
+
+\subsection*{A rule for positions}
+We will repeatedly use the fact that adding two integer steps in
+either order reaches the same position. Move the submaximal label of
+the first die to zero, and write \(D\) for the translated positions of
+its units. Keep the positions on the other die fixed. The mass at the
+translated total \(z\) is
+\begin{equation}\label{eq:incoming}
+                   a B_z + \sum_{e\in D} B_{z-e}\ \in\ \{0,1\}.
+\end{equation}
+Call \(z-e\) a predecessor of \(z\) for the step \(e\).
+At a position with \(B_z=w>0\), the predecessors must contribute
+exactly \(1-aw\). In particular they cannot include a unit.
+The steps between submaximal positions also occur in Yu's subset-sum
+argument~\cite[\S4]{yu}. Here we need a condition that puts
+\emph{every} position of a specified set on a cycle.
+
+\begin{lemma}\label{lem:cycle}
+Let \(D,Y\) be finite sets of integers, with \(Y\) nonempty. Suppose
+every position with two distinct predecessors in \(Y\) belongs to \(Y\),
+and every \(y\in Y\) has a predecessor in \(Y\). Then each \(y\) lies
+on a directed cycle of steps in \(D\) staying inside \(Y\).
+\end{lemma}
+\begin{proof}
+Following predecessors backwards from any vertex eventually repeats a
+vertex, so every vertex is reachable from a cycle. It suffices to pass
+the property of lying on a cycle across an edge \(s\to s+d\) in \(Y\).
+Start with a cycle through \(s\) and try to follow its translate by
+\(d\), beginning at \(s+d\). For an original step \(z\to z+e\), if
+\(e\ne d\), the two positions \(z+d,z+e\) force \(z+d+e\) into \(Y\).
+The translated walk can therefore take this step. If the cycle never
+uses \(d\), its whole translate closes. At the first step \(e=d\),
+the current translated vertex already equals the next original vertex.
+Follow the original cycle back to \(s\), then take the edge to \(s+d\).
+This gives a positive-length closed walk through \(s+d\), hence a
+cycle through it.
+\end{proof}
+
+Here is how a unit turns the lemma into a contradiction. Suppose a unit
+at \(v\) has a predecessor \(y\in Y\), say \(v=y+e\), where \(Y\)
+consists of submaximal positions. The lemma gives a successor \(y+f\)
+in \(Y\). Since \(v\notin Y\), \(e\ne f\). The total
+\begin{equation}\label{eq:square}
+                         v+f=(y+f)+e
+\end{equation}
+receives the whole unit from \(v\) and a positive contribution from
+\(y+f\), contrary to~\eqref{eq:incoming}.
+
+\begin{lemma}\label{lem:twofill}
+If at one position of weight \(a\) and one position of weight \(b\)
+all predecessors of positive weight have weight \(a\) or \(b\), then
+\(a^2=b\), so \(a=(\sqrt5-1)/2\).
+\end{lemma}
+\begin{proof}
+The required predecessor sums \(1-a^2\) and \(1-ab\) are each below
+one, so neither can use both \(a\) and \(b\). At the first position
+only \(b\)'s would require \(1+a\) copies. Thus \(a^2+ka=1\) for an
+integer \(k\ge1\). At the second position only \(a\)'s would give
+\(ab+k'a=1\), and eliminating \(a^2\) would make
+\((1+k+k')a=2\). Thus \(ab+\ell b=1\). Adding the two predecessor
+sums gives \(ka+\ell b=a+2b\). The numbers \(a,b=1-a\) are linearly
+independent over \(\Q\), so \(k=1\) and \(\ell=2\).
+\end{proof}
+
+If the set \(W\) of submaximal weights is just \(\{a,b\}\), this lemma
+applies. A position of weight \(b\) then receives exactly two incoming
+\(b\)'s, a position of weight \(a\) receives one \(a\), and a unit
+receives one \(b\). Outside the support of \(B\), a total filled by
+submaximal predecessors can use only one \(a\) and one \(b\), by rational
+independence. Thus two incoming \(b\)'s force a position of weight \(b\),
+and all such positions have a predecessor of that weight. Applying
+Lemma~\ref{lem:cycle} to these positions gives the impossible
+total~\eqref{eq:square} at a unit. This proves \(\card{W}\ge3\).
+
+\subsection*{How small must a probability be?}
+The same argument controls the smallest positive weight even when
+there are many distinct weights.
+\begin{proposition}\label{prop:minimum}
+With one submaximal label of weight \(a\) on the first die, the least
+weight \(m>0\) on the other satisfies
+\[
+                          m<\frac1{2+a},\qquad m<\sqrt2-1 .
+\]
+\end{proposition}
+\begin{proof}
+Put \(f(w)=1-aw\). If \((2+a)m>1\), every positive position requires
+\(0<f(w)<2m\) from its predecessors. It must receive a single weight
+\(f(w)\). The finite set of weights would therefore contain the whole
+orbit of \(1\) under \(f\). This orbit is infinite, since at each
+iteration its nonzero distance to the fixed point \(1/(1+a)\) is
+multiplied by \(a<1\).
+
+In the equality case the same argument applies until the orbit reaches
+\(m\). The weight \(2m=f(m)\) cannot be available, or the entire
+finite set would again be closed under \(f\). Hence each position of
+weight \(m\) receives two weights \(m\). Conversely, two incoming
+weights \(m\) force an \(m\)-position. Indeed \(m=1/(2+a)>1/3\), so a
+total outside the support cannot reach 1 from \(2m\) because any further
+weight exceeds the gap. Other positive positions require less than
+\(2m\). By Lemma~\ref{lem:cycle}, each \(m\)-position has an internal
+successor. Trace unique predecessors from a unit until the first
+\(m\)-position \(y\). Its successor along this trace has weight
+\(w=(1-m)/a>1-m\), while its internal successor has weight \(m\).
+Interchanging the two steps as in~\eqref{eq:square} produces a total
+of weight at least \(w+m>1\). This also excludes equality. Finally
+\(m\le a\) because \(a\) occurs on the other die, so \(m(2+m)<1\).
+\end{proof}

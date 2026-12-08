@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,hmargin=1.06in,top=.84in,bottom=.88in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{14568C}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={If two unfair dice give equally likely sums, one die must assign at least three different probabilities to its numbers},
+ pdfauthor={twinheterodox},pdfsubject={Letac's conjecture for sums of independent integer-valued dice}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-2em}If two unfair dice give equally likely sums, one die must assign\\
+at least three different probabilities to its numbers}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{\small December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Letac conjectured that if two independent dice with integer labels give every
+attainable sum the same probability, then each die must be fair.
+We prove the conjecture when each die uses at most two
+distinct positive probabilities, however many labels it has.
+Additionally, if just one label on the first die has less than maximum probability, we
+prove that equally likely sums require the second die to have at least three
+distinct probabilities below its maximum. With exactly three, we show that
+the probabilities, expressed as fractions of each die's own maximum, form
+the set \(\{1,a\}\) on the first die and \(\{1,a,a^2,a^3\}\) on the second,
+where \(a\) is the reciprocal of the golden ratio. Whether such dice exist
+remains open. We also prove the conjecture when at most two
+label pairs give each sum and there are at least as many distinct sums as
+differences.
+\end{abstract}
+
+\section{Can two probabilities compensate for a repeated sum?}
+If every attainable sum of two independent dice with integer labels is
+equally likely, must the labels on each die be equally likely too?
+Letac conjectured that both dice must be \emph{fair} in this sense.
+A die's labels form its finite \emph{support}, the integers it rolls
+with positive probability.
+
+The simplest unfair die gives some labels one probability and the rest
+another. We allow each die its own choice of at most two probabilities.
+The least sum comes from a single pair of labels. Two less likely pairs
+giving another sum might together match that single pair's probability.
+Could all attainable sums still be equally likely if two different pairs
+give the same sum?
+
+\begin{theorem}\label{thm:two}
+Let \(X,Y\) be independent dice. If \(X+Y\) is uniform on its support and
+each die has at most two distinct positive probability values, both dice
+must be fair.
+\end{theorem}
+
+Under this two-probability hypothesis, a repeated sum rules out equally
+likely totals. Indeed, Theorem~\ref{thm:two} would otherwise force
+both dice to be fair. By independence every label pair would then be
+equally likely, making a repeated sum at least twice as likely as the
+least sum, which comes from just one pair. Thus if either die is unfair,
+equally likely sums require at least three distinct probabilities on one die.
+
+Krasner and Ranulac settled the case of a full interval of attainable sums
+in 1937~\cite[pp.~397--399]{kr}. Ghidelli dates Letac's question for
+arbitrary finite integer supports to around 1969~\cite[\S1]{ghidelli}.
+A label is \emph{submaximal} if its probability is below the maximum
+on its die. Yu proved fairness for at most five submaximal labels across
+both dice~\cite[Theorem~1]{yu-first}. We raised the bound to
+seven~\cite[Theorem~1]{seven}, allowing any number at the maximum.
+With two distinct probabilities on each die, we also ruled out the case of
+four submaximal labels per die~\cite[Proposition~4]{seven}.
+Theorem~\ref{thm:two} settles this case for any number of submaximal labels.
+
+To prove Theorem~\ref{thm:two}, we count the pairs at each total according
+to which labels carry the lower probability. If the sums were equally
+likely for two unfair dice, those counts would violate the Cauchy--Schwarz
+inequality for the generating polynomials of the label positions.
+
+Now suppose the first die has one less likely label and all its other
+labels are equally likely. How many distinct probabilities must the
+second die use if all sums are equally likely?
+
+The first die is unfair and uses exactly two probabilities, so Theorem~\ref{thm:two}
+already requires at least three on the second die. We prove that it needs
+at least three \emph{below its maximum}, hence at least four in all.
+
+Divide each label's probability by the maximum on its own die and call
+this ratio its \emph{weight}.
+For example, three labels with probabilities \(2/5,2/5,1/5\) have weights
+\(1,1,1/2\). If all sums are equally likely and the second die uses exactly
+four distinct probabilities, we show that the weights must form the set
+\(\{1,a\}\) on the first die
+and \(\{1,a,a^2,a^3\}\) on the second, where \(a=1/\varphi\) and
+\(\varphi=(1+\sqrt5)/2\) is the golden ratio. Whether any choice of
+integer labels with these weights gives equally likely sums remains open.
+In general, the lower bound also depends on the algebraic degree of the
+first die's smaller weight.
+
+\begin{theorem}\label{thm:one}
+Let \(X,Y\) be independent dice. Suppose \(X+Y\) is uniform on its support and \(X\) has exactly one
+submaximal label, of weight \(a\). Let \(W\) denote the set of distinct
+submaximal weights of \(Y\). The number \(a\) is algebraic and, writing
+\(d=[\Q(a):\Q]\), we have
+\[
+                 \card{W}\ \ge\ \max\{3,\,2d-2\}.
+\]
+If \(\card{W}=3\), then \(a=(\sqrt5-1)/2\) and
+\(W=\{a,a^2,a^3\}\).
+\end{theorem}
+
+Yu proved that even after deleting the two endmost submaximal labels of
+the second die, at least two different probabilities must occur among
+its remaining submaximal labels~\cite[Theorem~1]{yu}. By our previous result, the three or more
+submaximal probabilities required by Theorem~\ref{thm:one} must occur
+among at least eight submaximal labels on the second die~\cite[Theorem~2]{seven}.
+
+We next allow arbitrary probabilities on both dice and ask what their
+labels alone can tell us. For label sets \(P,Q\), each pair
+\((p,q)\in P\times Q\) represents a sum \(p+q\) and a difference \(p-q\).
+If two distinct pairs give the same sum \(p+q=p'+q'\), swapping their
+second labels gives two representations of one difference,
+\(p-q'=p'-q\). Write \(P+Q\) and \(P-Q\) for the sets of distinct sums
+and differences.
+
+\begin{theorem}\label{thm:thin}
+Let \(P,Q\) be the supports of two independent dice. Suppose all attainable
+sums are equally likely, each has at most two representations, and at
+least one die is unfair. Then
+\[
+                         \card{P-Q}>\card{P+Q}.
+\]
+Each die has at least two distinct submaximal weights. If one has exactly
+two such weights, the other has at least four.
+\end{theorem}
+
+Under the theorem's hypotheses, the excess \(\card{P-Q}-\card{P+Q}\)
+counts exactly the integers that have three representations as a
+difference \(p-q\), as we prove in~\eqref{eq:difference}.
+Thus if each sum has at most two representations and there are at least
+as many distinct sums as differences, equally likely sums force both dice
+to be fair. These two conditions can be checked from the integer labels
+alone.
+
+\section{Two probability values on each die}\label{sec:two}
+\subsection*{The weights at the ends}
+Translate the least label on each die to zero. The mass at the least total
+is the product of their masses at zero. A more probable label on either
+die, paired with the opposite zero label, would exceed that mass. The two
+zero labels therefore have maximum weight 1. The same argument from the
+other end gives weight 1 at each greatest label. Write \(A_i,B_j\) for the
+normalized weights, using zero outside each support. Independence and
+uniformity now give the polynomial identity
+\[
+ A(x)B(x)=H(x),\qquad A(x)=\sum_i A_ix^i,\quad B(x)=\sum_j B_jx^j,
+ \quad H_n=[x^n]H\in\{0,1\}.
+\]
+In particular \(A,B\) are monic factors of a monic integer polynomial.
+Their roots are algebraic integers and so are their coefficients, by the
+elementary symmetric function formulas. Every weight strictly between
+zero and one is thus irrational~\cite[\S4]{yu}. Hare uses the
+summands at a fixed total to deduce restrictions on individual entries
+in the two factors~\cite[\S2]{hare}. We use Yu's endpoint
+observation~\cite[\S4]{yu}.
+At the first index \(t\) with a submaximal weight in either factor,
+the terms of \(H_t\) other than \(A_t+B_t\) are integers. Positivity
+forces both \(A_t,B_t\) to be submaximal and \(A_t+B_t=1\).
+In particular one fair die already forces the other to be fair.
+
+\subsection*{Counting pairs with a given total}
+Assume for contradiction that both dice in Theorem~\ref{thm:two} are
+unfair. For a set of label positions we use the same capital letter for
+its indicator polynomial \(\sum_{j}x^j\), with \(j\) running over the set.
+Write \(A=U+aF,\ B=V+bG\). Thus \(U,V\) mark weights of 1 and \(F,G\)
+mark weights \(a,b\), respectively, with \(a+b=1\). The coefficient of
+\(FG\) at a total counts the pairs at that total for which both labels
+have submaximal weight.
+
+At \(2t\) exactly one such pair contributes \(ab\). The rest must be
+copies of \(a\) or copies of \(b\), since one of each already weighs 1.
+One copy alone falls short, since \(ab+a=1-b^2\) and \(ab+b=1-a^2\).
+Interchange the dice if necessary to obtain \(ab+\ell b=1\) with an
+integer \(\ell\ge2\). The case \(\ell=2\) illustrates why the local
+equations look plausible. The weights \(a=(\sqrt5-1)/2,\ b=1-a\)
+satisfy both \(a+b=1\) and \(ab+2b=1\).
+
+At any total involving a submaximal weight, let \(k,i,j\) count the
+pairs contributing \(ab,a,b\), respectively. Substitution gives
+\[
+                 1=kab+ia+jb=k+i+(j-i-\ell k)b .
+\]
+Since \(b\) is irrational, \(k+i=1\) and \(j=i+\ell k\).
+Each such total therefore consists either of one \(a\)-pair and one
+\(b\)-pair, or of one \(ab\)-pair and \(\ell\) \(b\)-pairs. A remaining
+occupied total contains a single unit pair. We have recovered the local
+classification of~\cite[\S2.2]{seven}. In polynomial form it says
+\begin{equation}\label{eq:local}
+ UG=FV+\ell FG,\qquad
+ FG,\ FV,\ UV\text{ have coefficients in }\{0,1\}
+ \text{ and pairwise disjoint supports}.
+\end{equation}
+
+\subsection*{The global contradiction}
+Think of \(N=UG\) as the number of \(b\)-pairs at each total. Equation
+\eqref{eq:local} says that these counts take just the values 0, 1 and
+\(\ell\). To test whether actual positions can realize them, put
+\(M=FG\). Regrouping the four indicator polynomials gives
+\((UG)(FV)=(FG)(UV)\). By~\eqref{eq:local}, \(FV=N-\ell M\),
+so \(N(N-\ell M)=M(UV)\), or \(N^2=M(UV+\ell N)\).
+Write \(T=UV+\ell N\). On the unit circle \(N^2=MT\) gives
+\(\lvert N\rvert^2=\lvert M\rvert\lvert T\rvert\).
+For a polynomial \(L\), let \(\|L\|_2^2=\sum_n |[x^n]L|^2\).
+Orthogonality of the powers of \(x\) identifies this with the integral
+of \(|L|^2\) over the circle with normalized arc measure. Cauchy--Schwarz
+therefore requires
+\begin{equation}\label{eq:cs}
+                     \|N\|_2^4\le\|M\|_2^2\|T\|_2^2 .
+\end{equation}
+All three quantities are determined by the local counts. Write
+\(u,f,v,g\) for the sizes of \(U,F,V,G\), respectively. By
+\eqref{eq:local}, \(M\) has \(fg\) coefficients equal to 1, and \(N\)
+has \(fv\) coefficients equal to 1 and \(fg\) equal to \(\ell\).
+The \(uv\) unit pairs in \(UV\) occupy other totals. Hence
+\[
+ \|M\|_2^2=fg,\quad \|N\|_2^2=fv+\ell^2fg,\quad
+ \|T\|_2^2=uv+\ell^2fv+\ell^4fg.
+\]
+Evaluating~\eqref{eq:local} at \(x=1\) gives \(ug=fv+\ell fg\).
+Eliminating \(u\) now gives
+\[
+          \|N\|_2^4-\|M\|_2^2\|T\|_2^2
+                         =\ell(\ell-1)f^2vg>0 .
+\]
+This contradicts~\eqref{eq:cs} and proves Theorem~\ref{thm:two}.
+
+\input{paper/one-label}
+\input{paper/three-weights}
+\input{paper/two-representations}
+\input{paper/references}
+\end{document}

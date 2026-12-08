@@ -1,0 +1,227 @@
+\section{Why three submaximal weights force powers of the golden ratio}\label{sec:three}
+Suppose the exceptional label on the first die has weight \(a\) and
+the second die has exactly three distinct submaximal weights. We already
+know that two of them are \(a\) and \(b=1-a\). Call the third \(c\).
+We first determine \(a\). A position of weight \(a\) and one of weight
+\(b\) on the second die impose two equations on their predecessors.
+Those equations, together with the cycle obstruction of
+Section~\ref{sec:single}, force \(a^2=b\), so \(a=1/\varphi\).
+We then determine \(c\). With \(a\) fixed, the question is where two
+incoming weights \(b\) can occur without forcing the contradiction
+at a unit in~\eqref{eq:square}.
+
+\subsection*{Determining the exceptional weight \(a\)}
+Section~\ref{sec:single} shows that \(a\) is quadratic, and
+\eqref{eq:degree} gives \(c\in\Z[a]\).
+Since \(a\) is an algebraic integer and \(a+b=1\), we can write
+\[
+                           c=m a+n b,\qquad m,n\in\Z .
+\]
+Choose a position of weight \(a\) and a position of weight \(b\).
+Their combined predecessor mass is \((1-a^2)+(1-ab)=a+2b\).
+If together they use \(I,J,K\) copies of \(a,b,c\), respectively,
+independence of \(a,b\) over \(\Q\) gives
+\begin{equation}\label{eq:coordinates}
+                         I+Km=1,\qquad J+Kn=2 .
+\end{equation}
+If \(K=0\), neither chosen position receives a \(c\), so
+Lemma~\ref{lem:twofill} gives \(a=\varphi^{-1}\) directly. This
+determines \(a\) while leaving \(c\) to be found. Suppose \(K>0\).
+We use~\eqref{eq:coordinates} to restrict \(c\) and test the
+remaining possibilities at other positions.
+
+\paragraph{Suppose \(a<1/2\).}
+Here \(b>a\). In~\eqref{eq:coordinates}, \(m\le1\). If \(m=1\), the
+conditions \(c<1\) and \(c\ne a\) require \(n\le-1\), which gives \(c<0\).
+Hence \(m\le0\), and \(c>0\) forces \(n=1\) or 2. Also \(m=0\) would
+give \(c=b\) or \(c=2b>1\). Write \(c=n-La\) with \(L=n-m\ge2\).
+All three weights have nonnegative constant coordinate in the basis
+\(1,a\). Write \(a^2=T a-N\), where \(T,N\) are its integer trace
+and norm. The required sums \(1-a^2,1-ac\) have constant coordinates
+\(1+N,1-LN\). Both must be nonnegative. Since \(N\) is a nonzero
+integer, \(N=-1\). The predecessors at an \(a\)-position thus have
+constant coordinate zero, so they consist entirely of \(a\)'s.
+Consequently
+\[
+                     a^2+u a=1,\qquad u\in\Z,\quad u\ge2 .
+\]
+
+We next show that \(c=a^2\). The coordinates of \(1-ac\) are
+\((1+L,-n-uL)\). Among weights with positive constant coordinate,
+the most negative ratio of linear to constant coordinate is \(-L/n\),
+attained by \(c\). Copies of \(a\) can only increase the linear
+coordinate. Thus \(n+uL\le (1+L)L/n\). Also \(c>0\) gives
+\(L<n/a=n(u+a)<nu+1\). Together these say
+\[
+                    n^2\le L(L+1-nu),\qquad L\le nu.
+\]
+They force \(L=nu\), and hence \(c=n a^2\). For \(n=2\), let \(i,j,k\)
+count the incoming \(a,b,c\) at a \(c\)-position. The two coordinates
+give \(j+2k=2u+1\) and \(i-j-2uk=-2-2u^2\). The first gives \(k\le u\),
+but then the second gives \(i=-1+(2u-2)(k-u)<0\). We are left with
+\(c=a^2\).
+
+Let \(Y_0\) be the labels of weight \(b\) or \(c\). Each contributes
+constant coordinate 1 in the basis \(1,a\). The weight \(a\) contributes
+zero. Thus at a position of weight \(1,a,b,c\), the number of predecessors
+in \(Y_0\) is the constant coordinate of \(1-aw\) for the corresponding
+weight \(w\), respectively \(1,0,2,u+1\). Outside the support there is
+at most one such predecessor, by taking the constant coordinate of the
+total mass. Two predecessors in \(Y_0\) therefore force membership in
+\(Y_0\), and every position in \(Y_0\) has a predecessor there.
+Every unit also has one. Lemma~\ref{lem:cycle} and~\eqref{eq:square}
+give the contradiction. This excludes \(a<1/2\).
+
+\paragraph{Suppose \(a>1/2\).}
+First consider \(m\le0\). Positivity and~\eqref{eq:coordinates} allow
+only \(n=1,2\). With \(n=1\) one gets \(b\) or a nonpositive weight.
+With \(n=2\) any \(m\le-2\) is impossible, leaving \(c=2b\) or \(c=2b-a\).
+If \(c=2b\), replacing each \(c\) in the two chosen predecessor sums
+by two \(b\)'s gives the two numerical fillings of
+Lemma~\ref{lem:twofill}, hence \(a=\varphi^{-1}\). For \(c=2b-a>0\) we have
+\(a<2/3\) and \(K=1\) by~\eqref{eq:coordinates}. One selected position
+uses only \(a,b\), and its total predecessor mass is less than 1, so it
+uses only one of them. At an \(a\)-position, copies of \(b\) would require
+\(1+a\) copies, while \(0<(1-a^2)/a<3/2\) forces precisely one \(a\).
+At a \(b\)-position, \(1<(1-ab)/a<2\) rules out copies of \(a\),
+while \(1<(1-ab)/b<3\) forces two \(b\)'s. Either possible equality
+gives \(a^2=1-a\).
+
+The remaining choice is \(m=1\). Write \(c=1-Lb\) with \(L\ge2\).
+In the basis \(1,b\) all available weights have nonnegative constant
+coordinate. If \(N_b\) is the norm of \(b\), the constant coordinates
+of \(1-a^2,1-ab\) are \(N_b,1-N_b\), respectively, so \(N_b=1\).
+There is an integer \(\ell\ge2\) such that
+\[
+                b^2=(\ell+1)b-1,\qquad \ell+1=b+1/b.
+\]
+For \(\ell=2\) this gives \(a=1-b=\varphi^{-1}\). Suppose \(\ell\ge3\).
+A \(b\)-position requires \(\ell b\), with zero constant coordinate,
+so takes \(\ell\) copies of \(b\). An \(a\)-position requires
+\(1-(\ell-1)b<a\). Its constant coordinate forces one \(c\), giving
+\(L\ge\ell-1\). Since \(L<1/b=\ell+1-b\), either \(L=\ell-1\)
+or \(L=\ell\).
+
+At a \(c\)-position write \(1-ac=ia+jb+kc\). Its two coordinates give
+\[
+            i+k=L,\qquad j=1+L(1-\ell)+(L-1)k .
+\]
+If \(L=\ell-1\), even \(k=L\) gives \(j=1-L<0\). If \(L=\ell\), only
+\(k=\ell,\ i=0,\ j=1\) works, so \(c=ab\). Comparing the same two
+coordinates at all positions gives the following possible predecessor
+lists. We write, for example, \(\ell[c]+[b]\) for \(\ell\) incoming
+weights \(c\) and one \(b\).
+\[
+\begin{array}{c|ccccc}
+ B_z &1&a&b&c&0\text{ (occupied total)}\\ \hline
+ \text{predecessors}&[b]&[c]+[b]&\ell[b]&\ell[c]+[b]&
+       [1]\ \text{or }[a]+[b]\ \text{or }[c]+\ell[b]
+\end{array}
+\]
+Two incoming \(c\)'s thus force a \(c\)-position, and each \(c\)-position
+has a \(c\)-predecessor. Choose the \(c\)-predecessor of an \(a\)-position.
+By Lemma~\ref{lem:cycle} it also has a \(c\)-successor. The two steps
+lead to a common total receiving both an \(a\) and a \(c\), which occurs
+in none of the lists. This excludes \(\ell\ge3\).
+
+The rational value \(a=1/2\) is impossible. We have proved that in
+every case \(a=(\sqrt5-1)/2\). We must still determine \(c\).
+
+\subsection*{Determining the third weight}
+Now \(b=a^2\) and \(ab+2b=1\), so a \(b\)-position needs incoming
+mass \(2b\). Suppose every \(b\)-position receives two \(b\)'s
+and no other position can receive two. Lemma~\ref{lem:cycle} then
+puts each \(b\)-position on a cycle. As we show below, every unit
+has a \(b\)-predecessor. The unit and that predecessor's successor on
+the cycle would contribute to the same total as in~\eqref{eq:square},
+exceeding 1.
+The third weight \(c\) must therefore let a \(b\)-position receive
+something else or let two \(b\)'s enter another position.
+Checking these two possibilities will leave four candidates,
+\(2b,a^3,a^4,a^5\). Only \(a^3\) and \(a^4\) need the table below.
+
+To check the possible fillings, note that \(a(1+a)=1\), so
+\(a\) and all its powers are units of the ring \(\Z[a]\).
+If \(kc\) is a power of \(a\) for a positive integer \(k\), division
+by this unit shows that \(1/k\) is a rational algebraic integer, so
+\(k=1\). Likewise \(kc=2b\) implies \(k\mid2\).
+Since \(3b>1\), at most two \(b\)'s can enter any total.
+
+\begin{itemize}
+\item A unit requires predecessor mass \(b<a\). Filling it entirely
+with \(c\)'s would give \(kc=b\), impossible for \(c\ne b\).
+Exactly one \(b\) enters every unit. An \(a\)-position requires
+mass \(a<2b\).
+\item A \(b\)-position requires \(2b\). One incoming \(b\) cannot
+have its remaining gap \(b\) filled with copies of \(c\). With no
+incoming \(b\) there is at most one \(a\). If it occurs, the gap is
+\(2b-a=a^4\), forcing \(c=a^4\). Otherwise \(kc=2b\) forces \(c=2b\).
+\item Outside the support, two incoming \(b\)'s leave \(1-2b=a^3\),
+less than both \(a\) and \(b\), so \(c=a^3\).
+\item At a \(c\)-position two incoming \(b\)'s leave
+\(1-ac-2b=a(b-c)<b\). Any remaining mass must come from copies of
+\(c\). Hence \((a+k)c=a^3\), with \(k\ge1\) since \(c\ne b\).
+The algebraic integer \(a+k\) divides a unit, so its norm
+\(k^2-k-1\) equals \(1\) or \(-1\). This gives \(k=1,2\) and
+\(c=a^4,a^5\), respectively.
+\end{itemize}
+This gives the four candidates. For \(c=2b\), its own
+position requires \(1-2ab\), which lies strictly between \(b\) and
+\(\min(a,2b)\). No filling is possible. For \(c=a^5=2a-3b\), consider
+the rationally independent coordinates \(a,b\). At a unit, at an
+\(a\)- or \(b\)-position, and outside the support, the required
+predecessor sums are \(b,a,2b,a+b\), respectively (an outside total
+can also be empty). Their \(a\)-coordinate is at most one. An incoming
+\(c\) would contribute two to that coordinate, and all other possible
+inputs have nonnegative \(a\)-coordinate. Thus every translate of a
+\(c\)-position by every step in \(D\) would again be a \(c\)-position,
+which is impossible for a nonempty finite set and a nonzero step.
+
+This leaves \(c=a^3\) and \(c=a^4\). For each candidate, equating
+coordinates in the basis \(a,b\) gives every filling in the table.
+The rows that accept an incoming \(c\) tell us which weights can
+follow a \(c\)-position. We use those rows to exclude \(c=a^4\).
+
+\noindent\begin{minipage}{\linewidth}
+In the \(c=a^3\) column, a total outside the support can receive
+\(2b+c=1\). In the \(c=a^4\) column, a \(b\)-position can receive
+\(a+c\) in place of two \(b\)'s because \(c=a^4=2b-a\).
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(B_z\) & Incoming weights for \(c=a^3=a-b\) &
+            Incoming weights for \(c=a^4=2b-a\)\\
+\midrule
+\(1\) & \(b\) & \(b\)\\
+\(a\) & \(a\) or \(b+c\) & \(a\)\\
+\(b\) & \(2b\) & \(2b\) or \(a+c\)\\
+\(c\) & \(a+c\) or \(b+2c\) & \(2b+c\) or \(a+2c\)\\
+\(0\), occupied & \(1,\ a+b\) or \(2b+c\) & \(1\) or \(a+b\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+For \(c=a^4\), start at any \(c\)-position \(z\). Every successor has
+weight \(b\) or \(c\), since only these rows can take an incoming \(c\).
+Pick three distinct steps \(e_1,e_2,e_3\) in \(D\), available by the
+trinomial theorem. At \(z+e_i+e_j\), two inputs from \(\{b,c\}\)
+force weight \(b\) or \(c\) there. If it is \(b\), both inputs must
+be \(b\). At \(z+e_1+e_2+e_3\) the three pairwise sums give three
+distinct predecessors. The table allows only \(2b+c\). Two of those
+pairwise sums therefore have weight \(b\), forcing all three original
+successors \(z+e_i\) to have weight \(b\). Since any three steps
+could be chosen, every successor of every \(c\)-position has weight
+\(b\). But every \(c\)-position requires an incoming \(c\).
+This contradiction leaves only \(c=a^3\), completing the proof of
+Theorem~\ref{thm:one}.
+
+The table also gives a restriction on any placement of the remaining
+weights. Every \(b\)-position needs two distinct \(b\)-predecessors.
+At the least such position both steps must be negative, and at the
+greatest both must be positive. The first die must therefore have at
+least two unit labels on each side of its exceptional label. The
+\(a^3\)-positions also have to lie on cycles. Each has an incoming
+\(a^3\), and two incoming \(a^3\)'s force an \(a^3\)-position, so
+Lemma~\ref{lem:cycle} applies. Whether there is any finite placement
+satisfying all the rows remains open.

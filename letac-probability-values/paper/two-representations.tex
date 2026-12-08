@@ -1,0 +1,204 @@
+\section{When at most two pairs give each sum}\label{sec:thin}
+We return to arbitrary weights on both dice. Throughout this section
+assume a uniform sum, at least one unfair die, and at most two
+representations of any sum. Let \(P,Q\) be the supports. The weight of
+each pair that falls short of 1 now determines the weight of its
+partner exactly. Switching the second labels of the partners turns a
+collision of sums into a coincidence of differences.
+
+\subsection*{Why a triple difference must occur}
+Take distinct pairs \((p_i,q_i)\), \(1\le i\le h\), with a common
+difference \(p_i-q_i\), and put \(x_i=A_{p_i},\ y_i=B_{q_i}\).
+For \(i\ne j\) the two representations of \(p_i+q_j=p_j+q_i\)
+exhaust its probability, so
+\begin{equation}\label{eq:cross}
+                       x_i y_j+x_j y_i=1 .
+\end{equation}
+No product of two weights equals \(1/2\), since the product is an
+algebraic integer. The matrix with entries \(1-x_i y_j-x_j y_i\)
+is consequently diagonal with nonzero diagonal. Yet it is a sum of
+three matrices of rank at most one. Its rank is \(h\), giving
+\(h\le3\).
+
+We also need a difference that really occurs three times. Let \(f\)
+be the first submaximal label of the first die. For each \(j\in Q\),
+the pair \((f,j)\) has weight less than one and hence a unique partner
+\((p,h)\) with \(f+j=p+h\). Count those partners by their second
+label \(h\). The greatest label of \(Q\) is never used. If it were,
+then \(j<h\) would give \(p<f\), so both labels of \((p,h)\) would
+have weight 1. That pair alone would fill the total. Hence some other
+\(h\) occurs at least twice. For its two distinct partners we have
+\[
+                       f-h=p_1-j_1=p_2-j_2 .
+\]
+We call three pairs at one difference a \emph{difference triple}. This
+one includes a pair whose first weight is \(A_f\). Interchanging the dice gives a triple containing
+the first submaximal weight of the second die as well.
+
+Write \(r_+(n),r_-(n)\) for the numbers of representations by a sum
+and a difference. Swapping the two second labels gives a bijection
+between unordered pairs of representations of the same sum and of
+the same difference. Thus \(\sum_n\binom{r_+(n)}2=\sum_n\binom{r_-(n)}2\).
+On the sum side each double representation reduces the number of
+distinct totals by one from \(\card P\card Q\). A triple difference
+counts three collisions in the binomial sum but reduces the number
+of distinct differences by only two. Since no difference occurs four
+times, it follows that
+\begin{equation}\label{eq:difference}
+          \card{P-Q}-\card{P+Q}=\#\{h:r_-(h)=3\}>0 .
+\end{equation}
+This proves the assertion about support sizes in Theorem~\ref{thm:thin}.
+If either support is symmetric, the two cardinalities agree. Fairness
+for a symmetric support is known even without the restriction on
+representations~\cite[Theorem~3]{hasan}.
+
+\subsection*{How many different weights a triple needs}
+In a difference triple all three \(x_i\) are distinct. Indeed,
+\(x_1=x_2\) in the two equations with index 3 would give \(y_1=y_2\),
+and then \(x_1y_1=1/2\). The \(y_i\) are likewise distinct. The
+triple cannot contain a unit weight on both sides. If \(x_i=y_j=1\)
+for \(i\ne j\), the cross sum already exceeds 1. If \(x_i=y_i=1\),
+then \(x_j+y_j=x_k+y_k=1\) for the other two indices, and their cross
+sum falls short of 1 by \(x_jx_k+y_jy_k>0\). Thus at least two
+distinct submaximal weights occur on each side and at least three
+on one side.
+
+It remains to rule out exactly two submaximal values on one die
+against exactly three on the other. We can determine both weights
+on the first die from a single parameter even when the second uses
+arbitrarily many values.
+
+\begin{samepage}
+\begin{proposition}\label{prop:thinweights}
+Under the hypotheses of Theorem~\ref{thm:thin}, suppose the first die
+has exactly two submaximal values \(a,c\), with \(a\) at its first
+submaximal label. Its last submaximal label also has weight \(a\),
+and \(a>1/2\). Put \(b=1-a,\ E=a^2+b^2\). Then \(c=b/E\).
+On the second die the least weight is \(b\), the weights \(1-ab\)
+and \(1-cb\) occur, and every weight other than \(b\) is at least
+\(1-\min(a,c)\).
+\end{proposition}
+\end{samepage}
+\begin{proof}
+At the first submaximal position the second die has weight \(b\).
+Use the difference triple that contains \(b\). Its first-die weights
+must be \(1,a,c\), and all three opposite weights must be submaximal.
+Solving~\eqref{eq:cross}
+gives, for \(\{i,j,k\}=\{1,2,3\}\),
+\[
+            y_i=\frac{x_j+x_k-x_i}{2x_j x_k}.
+\]
+Hence the three opposite values paired respectively with \(1,a,c\)
+are
+\[
+             s=\frac{a+c-1}{2ac},\qquad
+             v=\frac{1+c-a}{2c},\qquad
+             w=\frac{1+a-c}{2a}.
+\]
+Every difference triple uses these same lists, since the three weights
+on the first side must be distinct. One of \(s,v,w\) equals \(b\).
+It cannot be \(v\), since \(2bc=b+c\)
+would give \(b(1-c)+c(1-b)=0\).
+
+First bound the weight \(z\) at any submaximal second-die label \(q\)
+outside the three listed values. For each \(p\in P\), the pair
+\((p,q)\) has one partner \((p',q')\) at the same sum. The map
+\(p\mapsto p'\) is injective. Two different \(p_i\) with the same
+image would give the difference triple
+\(p'-q=p_1-q'_1=p_2-q'_2\), which would include the weight \(z\).
+Thus the map is a permutation of \(P\). Take an image \(p'\) of weight
+\(m=\min(a,c)\). The two partners give \(1=A_p z+m B_{q'}\le z+m\).
+It follows that every such \(z\) is at least \(1-m\).
+
+If \(b=w\), then \(c=b+2a^2<1\), so \(a<1/2\) and \(m=a\).
+The triple contains \(s=a/c,\ b,\ v=(1-ab)/c>b\).
+Here \(a<s<1/2<b\), with \(s<1/2\) following from \(a+c-1<ac\).
+Every other weight is at least \(1-a=b\). In particular \(s\) is
+the least weight on the second die and the only one below \(b\).
+Now pair \(c\) with a unit. Its partner must have weight \(1-c<a\).
+On the first die neither 1 nor \(c\) can occur in that partner,
+since \(s>a\) and \(cs=a\). So the first weight is \(a\), and the
+second must be \((1-c)/a=1-2a<b\), hence equals \(s=a/c\).
+Substitution into \(c(1-2a)=a\) gives \(1/4=a(1-a+a^2)\),
+impossible for an algebraic integer \(a\).
+
+We are left with \(b=s\). Substitution gives
+\[
+           c=b/E,\qquad v=1-ab,\qquad w=a^2/E=1-cb .
+\]
+Since \(c<1\), this forces \(a>1/2\). Both \(v,w\) exceed \(1/2\).
+Reflect both supports by \(p\mapsto\max P-p,\ q\mapsto\max Q-q\).
+This preserves all pair weights and makes the last submaximal label
+the first. Its weight is therefore \(1-b=a\), since \(b\) is the only
+triple weight below \(1/2\).
+Finally \(b\le 1-m\), and \(b\le c,\ b<a\) show that \(ab,cb\le m\).
+The bound for all remaining weights follows.
+\end{proof}
+
+\subsection*{Why two submaximal weights on one die require at least four on the other}
+Suppose the first die has two distinct submaximal weights \(a,c\) and
+the second has exactly three. By Proposition~\ref{prop:thinweights}
+the weight sets are \(\{1,a,c\}\) and \(\{1,b,H,J\}\), where
+\[
+ b=1-a<\tfrac12,\qquad E=a^2+b^2,\qquad c=b/E,\qquad
+ H=1-ab,\qquad J=1-cb=a^2/E .
+\]
+Every product \(z<1\) needs a partner of weight \(1-z\). A pair
+contributing \(z\) leaves its sum short of 1, and at most one more
+pair can contribute. No product equals \(1/2\), since each is an
+algebraic integer.
+
+Of the twelve products, set aside \(1\cdot1\). Four pairs already
+give the required total,
+\[
+     a+b=1,\qquad ab+H=1,\qquad cb+J=1,\qquad aJ+cH=1.
+\]
+The last equality follows from \(aJ+cH=a+c(1-2ab)=a+cE=a+b=1\).
+These eight entries form a set \(S\) closed under \(z\mapsto1-z\),
+even if some values coincide. Three entries remain, \(u=aH,\ c,\ v=cJ\).
+
+First we show that only \(c\) can partner \(v\). To put \(v\) outside
+\(S\), observe that \(b<v<a\). Indeed,
+\[
+ \frac{v}{b}=\left(\frac aE\right)^2>1
+       \quad\text{since }a-E=b(a-b)>0,\qquad
+ \frac{v}{a}=\frac{ab}{E^2}<1
+       \quad\text{since }ab<\tfrac14,\ E>\tfrac12 .
+\]
+Thus \(ab,cb,b\) lie below \(v\), while \(a,H,J\) lie above it
+since \(H-a=b^2\) and \(v=cJ<J\). Equality with \(aJ\) would give
+\(c=a\), and equality with \(cH\) would give \(J=H\), again forcing
+\(c=a\). Hence \(v\notin S\), so \(1-v\notin S\). Moreover
+\[
+                u+v-1=(a-c)(H-J)=-b(a-c)^2<0 .
+\]
+This rules out \(u\) as the partner of \(v\), and \(v\ne1/2\) rules
+out \(v\) itself. It follows that \(c+v=1\).
+
+Now \(u\) needs a partner of its own. Subtracting \(aJ+cH=1\) from
+\(c+cJ=1\) gives \((a-c)J=c(1-H)>0\). Hence \(a>c\) and
+\(J-H=b(a-c)>0\). We have \(u<c\) because \(u+v<1=c+v\), and
+\(u-v=(a-c)(1-b(a+c))>0\) because \(b<1/2\) and \(a+c<2\).
+Thus \(v<u<c\). Of the eight entries in \(S\), \(ab,cb,b\) lie
+below \(v\) and \(a,H,J\) above \(c\). The last two satisfy
+\(cH<cJ=v\) and \(aJ>aH=u\). Hence \(u,1-u\notin S\).
+Since \(c\) and \(v\) are each other's complements and \(v<u<c\),
+only \(u\) itself can partner \(u\). This forces the impossible
+product \(u=1/2\), completing the proof of Theorem~\ref{thm:thin}.
+
+\section*{Verification and the open case}
+Two collaborating Codex agents independently checked Theorem~\ref{thm:two}
+in the research notes, and each reviewed one of the other two proofs
+in draft. A subsequent audit of the December 7 draft checked all three
+proofs, taking Baravelli's trinomial theorem as an input, and supplied
+the complementary-pair argument above.
+From the paper directory, \texttt{python3 checks/verify.py} reproduces
+the Cauchy--Schwarz discrepancy in Section~\ref{sec:two}, both columns
+of the golden-ratio table in Section~\ref{sec:three}, and the product
+identities in Section~\ref{sec:thin}. It also checks the last exclusion
+by a separate polynomial gcd calculation.
+
+For Theorem~\ref{thm:one}, it remains open whether any two dice with
+relative weights \(\{1,a\}\) and \(\{1,a,a^2,a^3\}\), with a single
+submaximal label on the first die and \(a=1/\varphi\), can give equally
+likely sums.
