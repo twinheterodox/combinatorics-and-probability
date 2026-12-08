@@ -1,0 +1,35 @@
+{
+  "source": "paper/letac-totally-real-probabilities.tex",
+  "output": "output/pdf/letac-totally-real-probabilities.pdf",
+  "date": "2026-12-08",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "command": "make",
+  "source_date_epoch": 1796731200,
+  "pages": 4,
+  "pdf_author": "twinheterodox",
+  "clean_rebuild_byte_identical": true,
+  "exact_checks": {
+    "command": "make check",
+    "result": "pass",
+    "ordered_support_pairs": 4096,
+    "pairs_satisfying_progression_hypothesis": 2067,
+    "pairs_with_strict_inequality_among_those": 266
+  },
+  "independent_enumeration": {
+    "date": "2026-12-08",
+    "reproduction_command": "python3 checks/verify.py --max-label 8",
+    "largest_label": 8,
+    "ordered_support_pairs": 65536,
+    "pairs_satisfying_progression_hypothesis": 17435,
+    "pairs_with_strict_inequality_among_those": 3274
+  },
+  "pdf_checks": {
+    "internal_link_annotations": 30,
+    "external_link_annotations": 6,
+    "all_internal_destinations_resolved": true,
+    "all_links_contain_colored_text": "#14568c",
+    "fonts_embedded": 15,
+    "embedded_files": 0,
+    "qpdf_check_passed": true
+  }
+}

@@ -1,0 +1,309 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=1.05in,top=.85in,bottom=.9in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{14568C}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={Letac's dice conjecture holds if either die has totally real probabilities},
+ pdfauthor={twinheterodox},pdfsubject={Uniform sums of independent integer-valued dice}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\Nm}{Norm}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-1.8em}Letac's dice conjecture holds\\
+if either die has totally real probabilities}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{\small December 8, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Letac conjectured that if two independent dice with integer labels give
+each attainable sum the same probability, then both dice must be fair.
+We prove the conjecture when every label probability on either die is
+an algebraic number all of whose conjugates are real. Thus any
+counterexample requires a probability with a nonreal conjugate on
+each die. This rules out the golden-ratio weights left open
+in~\cite[Theorem~2]{values}. We also prove that any counterexample must
+have more distinct label differences than label sums, with no restriction on how many
+pairs give the same sum.
+\end{abstract}
+
+\section{Can irrational probabilities make every sum equally likely?}\label{sec:intro}
+Roll two independent dice, each with finitely many distinct integer
+labels. The least sum comes from just one pair. Could two less likely
+pairs match its probability at another sum? Could every attainable sum
+be equally likely this way?
+Letac conjectured that equally likely sums force both dice to be
+\emph{fair}, meaning that all labels on each die are equally likely.
+Krasner and Ranulac settled the case of consecutive attainable sums
+in 1937~\cite[pp.~397--399]{kr}. Ghidelli traces the question for
+arbitrary finite sets of labels to Letac around 1969~\cite[\S1]{ghidelli}.
+
+Write each label probability as a fraction of the largest on its own
+die, and call this ratio its \emph{weight}. By independence a pair's
+weight is the product of its two label weights.
+For the reciprocal golden ratio \(a=(\sqrt5-1)/2\), the identity
+\(a+a^2=1\) lets two pairs of weights \(a\) and \(a^2\) match one
+pair of most likely labels exactly. Earlier work on a die with just
+one label below its maximum left open whether the weights \(\{1,a\}\)
+on that die and \(\{1,a,a^2,a^3\}\) on the other can make \emph{all}
+their sums equally likely~\cite[Theorem~2]{values}.
+
+A real algebraic number is \emph{totally real} if every root of its
+minimal polynomial over \(\Q\) is real. The other root of
+\(x^2+x-1\) is \(-(1+\sqrt5)/2\), so \(a\) is totally real.
+The same holds for every element of \(\Q(\sqrt5)\).
+
+\begin{theorem}\label{thm:main}
+Let \(X,Y\) be independent dice with finite integer supports. If
+\(X+Y\) is uniform on its support and all positive label probabilities
+on either \(X\) or \(Y\) are totally real, then both dice are fair.
+\end{theorem}
+
+There is no bound on the number of labels or the number of pairs giving a sum.
+Under uniformity all probabilities are algebraic (Section~\ref{sec:trace}).
+Thus an unfair pair with a uniform sum requires a probability with a
+nonreal conjugate on \emph{each} die.
+
+\begin{corollary}\label{cor:gold}
+No choice of integer labels with relative weights \(\{1,a\}\) and
+\(\{1,a,a^2,a^3\}\), respectively, gives equally likely sums.
+If exactly one label on the first die has probability
+below its maximum, equally likely sums require the second die to have
+at least four distinct probabilities below its own maximum.
+\end{corollary}
+\begin{proof}
+With weights \(1,a\) on the first die, division by the sum of its
+weights puts all its probabilities in \(\Q(\sqrt5)\), whatever the
+multiplicities. The die is unfair, so Theorem~\ref{thm:main} excludes
+a uniform sum. For the second assertion, the earlier theorem
+\cite[Theorem~2]{values} requires at least three distinct probabilities
+below the maximum on the second die. With exactly three it forces the
+two weight sets just excluded. Thus the second die would need at least
+five distinct positive probabilities in all.
+\end{proof}
+
+To prove Theorem~\ref{thm:main}, we first show that an unfair pair with a
+uniform sum would need more distinct differences than sums. Group the
+label pairs by their difference and add the weights in each group. When
+the probabilities on one die are totally real, the conjugates of each
+group's total weight have mean square at least one. These mean squares
+add up to the number of attainable sums, so there can be no more
+differences than sums. Section~\ref{sec:progressions} obtains this
+inequality from a condition on the labels alone.
+
+\section{An unfair pair would need more differences than sums}\label{sec:count}
+Let \(S,T\) be the sets of labels of positive probability for \(X,Y\).
+Write \(S+T=\{i+j:i\in S,\ j\in T\}\) and
+\(S-T=\{i-j:i\in S,\ j\in T\}\). Each total or difference is counted
+once in the size of its set, however many pairs represent it.
+
+\begin{theorem}\label{thm:count}
+If \(X+Y\) is uniform on \(S+T\) and at least one die is unfair, then
+\[
+                         |S-T|>|S+T|.
+\]
+\end{theorem}
+
+An earlier result allowed at most two pairs per sum~\cite[Theorem~3]{values}.
+Counting each pair with its product weight allows any number of representations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Translate the least labels to 0. Write \(a_i,b_j\) for the weights,
+with zero at missing labels. By independence each pair probability is
+proportional to \(a_i b_j\), with the same factor for all pairs. The least
+sum has just one pair, of weight at most~1, and some sum contains a pair
+of weight~1. Uniformity therefore gives every attainable sum total
+weight~1. The least and greatest sums each have a unique pair, so both
+dice have weight~1 at both ends. In particular \(a_0=b_0=1\).
+
+Put \(N=|S+T|\) and let \(d_w=\sum_{i-j=w}a_i b_j\) be the total
+weight at difference \(w\). Summing all pair weights by sums or by
+differences gives \(\sum_w d_w=N\). In two representations \(i+j=i'+j'\),
+swap \(j,j'\) to get \(i-j'=i'-j\). The swap preserves the product of
+the four weights and is its own inverse. This gives the weighted additive
+energy identity~\cite[Definition~2.8 and Lemma~2.9]{tv},
+\begin{equation}\label{eq:energy}
+  \sum_{w\in S-T} d_w^2
+   =\sum_{s\in S+T}\biggl(\sum_{i+j=s}a_i b_j\biggr)^2
+   =N .
+\end{equation}
+Since \(\sum_w d_w=N=|S+T|\), expanding the squares gives
+\[
+       |S-T|-|S+T|=\sum_{w\in S-T}(d_w-1)^2.
+\]
+Thus there are at least as many differences as sums. To interpret
+equality, reverse the second die's labels, moving each weight \(b_j\)
+to \(n-j\), where \(n=\max T\). Since \(i+(n-j)=n+(i-j)\), the
+reflected sum \(n+w\) has total weight \(d_w\). The counts agree
+precisely when every reflected sum also has weight~1.
+
+Assume the counts agree and some weight is strictly between 0 and 1.
+Call such a weight fractional. At the first index \(f\) where either
+die has a fractional weight, every contribution to sum \(f\) except
+\(a_f\) and \(b_f\) is an integer. Since the total is~1, both must
+be fractional. Thus the two dice have the same first fractional
+index~\cite[\S4]{yu}.
+
+The first die still has first fractional index \(f\) after the second
+die is reversed. Applying the same observation to the reflected pair
+gives \(b_{n-f}>0\). Return to the original sum at \(n\).
+The pair \((0,n)\) already supplies weight~1, and the distinct pair
+\((f,n-f)\) supplies positive weight. This contradicts uniformity.
+\end{proof}
+
+For instance, if \(T=n-T\) then \(S-T=(S+T)-n\), so the two
+cardinalities agree. Theorem~\ref{thm:count} thus recovers fairness
+when either die has a symmetric set of labels,
+as proved by Hasanbegovi\'c~\cite[Theorem~3]{hasan}. The final
+comparison at sum \(n\) in the proof above is the endpoint argument
+from that theorem.
+
+\section{Why real conjugates force fairness}\label{sec:trace}
+Theorem~\ref{thm:count} reduces the problem to proving
+\(|S-T|\le N\), where \(N=|S+T|\). We need an arithmetic property
+of the weights. With the least labels translated to zero, every
+attainable sum has weight~1 and both greatest labels have weight~1.
+In the polynomial formulation~\cite[\S1]{ghidelli} this gives
+\begin{equation}\label{eq:product}
+ A(x)B(x)=\sum_{s\in S+T}x^s,\qquad
+ A(x)=\sum_{i\in S}a_i x^i,\quad B(x)=\sum_{j\in T}b_j x^j .
+\end{equation}
+The factors are monic. Their roots are roots of the monic integer
+polynomial on the right, and their coefficients are signed elementary
+symmetric functions of those roots. Thus all weights are algebraic
+integers~\cite[\S4]{yu}. The actual probabilities are algebraic as
+well, since on each die they are the weights divided by their sum.
+
+For rational probabilities on one die its positive weights must be
+rational integers in \((0,1]\), hence all~1. The first-index argument
+in Theorem~\ref{thm:count} then gives fairness on the other die too.
+For the golden-ratio weight \(a\), one has \(a^2<1\), but the mean
+of the squares of its two conjugates is \(3/2\). We apply this averaging to the
+difference weights \(d_w\), whose squares sum to \(N\) by~\eqref{eq:energy}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Interchange the dice if necessary so that the probabilities on the
+first die are totally real. The number field \(K\) they generate is
+totally real, since each embedding sends every generator to a real
+conjugate. The weights of the first die are in \(K\).
+Dividing the polynomial on the right of~\eqref{eq:product} by
+\(A\in K[x]\) shows that \(B\in K[x]\) too. In particular, each
+\(d_w\) is an algebraic integer in \(K\), and it is nonzero because
+all the pairs giving \(w\) have positive weights.
+
+Let \(h=[K:\Q]\). The \(h\) numbers \(\sigma(d_w)^2\), one for each
+embedding \(\sigma:K\hookrightarrow\R\), are positive. Their product
+is the square of the field norm of \(d_w\). That norm is a nonzero
+integer, so the arithmetic--geometric mean inequality gives
+\begin{equation}\label{eq:trace}
+   \frac{1}{h}\sum_{\sigma}\sigma(d_w)^2
+       \ \ge\ \bigl|\Nm_{K/\Q}(d_w)\bigr|^{2/h}\ \ge\ 1 .
+\end{equation}
+For each \(\sigma\), applying \(\sigma\) to~\eqref{eq:energy} gives
+\(\sum_w \sigma(d_w)^2=N\). Summing~\eqref{eq:trace} over the
+differences therefore gives \(|S-T|\le N\). By
+Theorem~\ref{thm:count}, both dice are fair.
+\end{proof}
+
+In fact it suffices that the normalized difference weights \(d_w\)
+are totally real. One then averages in the field they generate.
+The theorem also recovers the consecutive-sums result of Krasner
+and Ranulac~\cite{kr}. In that case the product in~\eqref{eq:product}
+is \(1+x+\cdots+x^{N-1}\), so every root is an \(N\)th root of
+unity. The real coefficients of its monic factors therefore lie in
+the totally real subfield of the \(N\)th cyclotomic field.
+
+The trace estimate can fail in degree three.
+The real root \(u\in(0,1)\) of \(x^3+x-1\) is an algebraic integer.
+The polynomial is irreducible over \(\Q\) by the rational root test,
+and its derivative is positive on \(\R\), so its other two roots
+are nonreal. The three roots have sum~0 and their pairwise products
+have sum~1. Thus their squares sum to \(0^2-2=-2\).
+This trace argument leaves open the case of a cubic field with one
+real embedding and a nonreal conjugate pair.
+
+\section{A condition on the labels alone}\label{sec:progressions}
+The first labels representing a difference \(w\) form \(I_w=S\cap(T+w)\).
+If \(I_0=\{0,2,4\}\), crossing \((0,0)\) and \((4,4)\) gives
+\((0,4)\) and \((4,0)\), both of sum~4. The pair \((2,2)\) lies
+between them in first-label order. Equal spacing supplies such an
+intervening pair for every nonconsecutive pair of representations.
+
+\begin{proposition}\label{prop:ap}
+Let \(S,T\) be nonempty finite sets of integers. If every nonempty
+\(S\cap(T+w)\) is an arithmetic progression, then \(|S-T|\le|S+T|\).
+Consequently, a uniform sum of independent dice on these supports
+forces both dice to be fair, for arbitrary label probabilities.
+\end{proposition}
+\begin{proof}
+In each sum or difference, order the representing pairs by their
+first label. Among \(r\ge1\) representations there are
+\(e(r)=\binom r2-(r-1)\) unordered pairs that are nonconsecutive.
+Write \(r_-(w)\) and \(r_+(s)\) for the numbers of representations
+of a difference and of a sum. Crossing counts unordered pairs equally
+on both sides, as in~\cite[proof of Theorem~3, (8)]{values}. Also
+\(\sum_w r_-(w)=\sum_s r_+(s)=|S||T|\). Hence
+\[
+ |S-T|-|S+T|=\sum_{w\in S-T} e(r_-(w))-\sum_{s\in S+T} e(r_+(s)).
+\]
+Fix \(w\) and list \(I_w=\{x_1<\cdots<x_r\}\). Take
+\(p<q\) with \(q\ge p+2\). Crossing the pairs at \(x_p,x_q\)
+gives two representations of \(s=x_p+x_q-w\). Since the \(x_i\)
+are equally spaced, \(x_{p+1}+x_{q-1}=x_p+x_q\). Thus
+\((x_{p+1},x_{q-1}-w)\) represents \(s\) and its first label is
+strictly between \(x_p\) and \(x_q\). Crossing is injective, so
+the first sum of nonconsecutive-pair counts is at most the second.
+The fairness assertion now follows from Theorem~\ref{thm:count}.
+\end{proof}
+
+Each progression may have its own step. If every difference has at most
+two representations, uniform sums force fairness. If each has at most
+three, it suffices that the first labels of every triple be equally spaced.
+
+\section*{Verification}
+Two collaborating Codex sessions reviewed the proofs and exposition of
+the December 8, 2026 draft. From the paper directory, \texttt{python3
+checks/verify.py} verifies the weighted identity on all 4,096 ordered
+pairs of subsets of \(\{0,\ldots,6\}\) containing zero, and the inequality
+of Proposition~\ref{prop:ap} on all 2,067 qualifying pairs. An independent
+audit checked all four proofs and extended the enumeration through label~8
+(65,536 ordered pairs).
+
+\begin{thebibliography}{9}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{kr}
+M. Krasner and B. Ranulac,
+Sur une propri\'et\'e des polyn\^omes de la division du cercle,
+\emph{C. R. Acad. Sci. Paris} \textbf{204} (1937),
+\href{https://archive.org/details/ComptesRendusAcademieDesSciences0204/page/n397/mode/1up}{397--399}.
+\bibitem{ghidelli}
+L. Ghidelli, Progress on the unfair 0--1-polynomials conjecture using
+linear recurrences and numerical analysis (2022).
+\href{https://arxiv.org/abs/2209.09843v1}{arXiv:2209.09843v1}.
+\bibitem{values}
+twinheterodox, If two unfair dice give equally likely sums, one die must
+assign at least three different probabilities to its numbers (2026).
+\href{https://hexagonmath.org/2612.00755v1}{Hexagon:2612.00755v1}.
+\bibitem{yu}
+Y. Yu, Green's Problem 28: The \((1,5)\) case and restrictions on
+fractional coefficients (2026).
+\href{https://doi.org/10.5281/zenodo.24767613}{doi:10.5281/zenodo.24767613}.
+\bibitem{tv}
+T. Tao and V. Vu, \emph{Additive Combinatorics}, Cambridge Studies
+in Advanced Mathematics, vol.~105, Cambridge University Press, 2006.
+\href{https://doi.org/10.1017/CBO9780511755149}{doi:10.1017/CBO9780511755149}.
+\bibitem{hasan}
+E. Hasanbegovi\'c, Structural results on the unfair 0--1 polynomial
+conjecture (2026).
+\href{https://arxiv.org/abs/2611.14596v1}{arXiv:2611.14596v1}.
+\end{thebibliography}
+\end{document}
