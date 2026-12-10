@@ -1,0 +1,331 @@
+\section{When each sum has at most three representations}
+\label{sec:finite}
+
+To prove Theorem~\ref{thm:four}, we keep track of the \emph{types} of
+the pairs giving each sum. A type specifies the weight class of the
+first label and that of the second. Two types can have equal numerical
+weight and still behave differently when we interchange their second
+labels. This distinction will let us compare all sums with all
+differences. Throughout the proof only the sums have a bound on their
+number of representations.
+
+\subsection{The possible coefficient fields}
+
+Use the normalization of Lemma~\ref{lem:normalize}. The weight
+polynomials \(A,B\) have constant and leading coefficients~\(1\),
+and \(C=AB\) has coefficients in \(\{0,1\}\). Suppose that a die is
+unfair. By the first fractional index in that lemma, both dice have a
+weight strictly between \(0\) and~\(1\). Write \(A=U+aF\), where
+\(0<a<1\). Here and below, the \emph{mask} of a weight is the
+polynomial whose coefficient is \(1\) at each label of that weight
+and \(0\) elsewhere. Thus \(U,F\) are nonzero masks with disjoint
+supports, \(U(0)=1\), and \(f\), the least exponent of \(F\), is
+positive. The second die has weight \(b=1-a\) at \(f\).
+
+Let \(m\) be the number of distinct positive weights on the second die.
+Following Long~\cite[\S3]{Long}, formal division in the label variable
+\(z\) gives
+\begin{equation}\label{eq:four-series}
+ B=\frac{C}{U}\sum_{k\ge0}(-a)^k\left(\frac{F}{U}\right)^k .
+\end{equation}
+In degree \(jf\) the coefficient on the right is a polynomial in
+\(a\) of degree \(j\), with leading coefficient \((-1)^j\). Indeed,
+the term \(k=j\) first contributes there and \(C(0)=U(0)=1\).
+In particular all coefficients belong to \(\mathbb Q(a)\). If
+\(D=[\mathbb Q(a):\mathbb Q]\), the entries in degrees
+\(f,2f,\ldots,(D-1)f\) are mutually distinct and different from
+\(0,1\), since any equality would give a nonzero relation of degree
+less than \(D\). Together with the unit weight they give \(D\le m\le4\).
+
+A totally real field forces fairness~\cite[\S2]{Long}. Equivalently
+one can apply~\cite[Theorem~1]{real} to the first die's probabilities,
+which are its weights divided by \(A(1)\). This excludes degrees one
+and two, and any totally real field of higher degree. The remaining
+pairs \((m,D)\) are \((3,3),(4,3),(4,4)\). Long excludes the first
+and last even without the bound on representations~\cite[\S3 and
+Appendices A, D--G]{Long}. The new case is \((4,3)\). We give one
+crossing argument for all three cases under our bound of three.
+
+Denote the fractional masks of \(B\) by \(G,H,J\) and its unit
+mask by \(V\). With four weights the table of types is
+\[
+ \begin{array}{c|cccc}
+       & V & G & H & J\\ \hline
+   U   & 1 & b & c & d\\
+   F   & a & ab& ac& ad .
+ \end{array}
+\]
+With three weights omit the last column. Every cell occurs, since
+each of its two masks is nonempty. For a
+fixed attainable sum call its multiset of cell types a \emph{sum
+row}. Its entries have total weight~\(1\), so \(UV\) always occupies
+a row by itself.
+
+\subsection{Enumerating the possible weight tables}
+
+Name the new weights in order of their first occurrences, \(c\) and,
+if present, \(d\). At the first label of weight \(c\), pair that label with
+the unit at zero on the first die. All other pairs giving this sum
+use earlier second-die labels. There must be one or two other
+pairs. Consequently \(c\) is \(1\) minus one or two terms drawn,
+with repetition, from \(b,a,ab\). At the first label of weight \(d\)
+the same rule permits \(c,ac\) as well. For example, subtracting
+\(ab\) alone gives \(c=1-a+a^2\). This construction works at any
+distance between successive new weights.
+
+Carry out this construction with an indeterminate \(T\) in place
+of \(a\) and with \(b=1-T\). Discard a new weight if it is identically
+\(0,1\) or equal to an earlier second-die weight. For each of the
+seven ordered choices for \(c\), or 106 for \(c,d\), form the residual polynomials
+\[
+       1-\sum_{h=1}^{k} w_h(T),\qquad
+       1\le k\le3,\qquad
+       w_h\in\{b,c,d,T,Tb,Tc,Td\}.
+\]
+When \(m=3\) omit \(d,Td\). At least one actual nonunit row gives a nonzero residual in
+\(\mathbb Q[T]\). Otherwise preserve the actual label positions and
+substitute \(T\) in both dice. Their product in
+\(\mathbb Q[z][T]\) would still be \(C(z)\). Since \(U+TF\) has
+degree one in \(T\) and the second factor is nonzero, their product
+has positive degree in \(T\). This proves that the
+minimal polynomial of \(a\) divides at least one of the nonzero residuals.
+
+The residuals have degree at most four. Factor them over \(\mathbb Q\)
+and keep the monic irreducible factors of degrees \(3\le D\le m\)
+with integer coefficients and at least one nonreal root. For each real
+root \(a\in(0,1)\), reduce the proposed weights modulo the factor.
+Keep them if all \(m-1\) fractional weights are distinct and in \((0,1)\).
+Distinctness is an exact coefficient test. Rational isolating intervals
+for the real roots decide the inequalities. Tables that differ only
+by interchanging \(c,d\) are identified. For each table we list
+every multiset of up to three nonunit cells whose coordinates sum to
+those of \(1\), and adjoin the unit singleton.
+
+Two necessary tests shorten the list. First, every cell must occur in
+a listed row. Second, by~\eqref{eq:four-series} every coefficient
+before \(2f\) is affine in \(a\), whereas the coefficient of \(B\)
+at \(2f\) has \(a^2\)-coordinate \(+1\) in the power basis.
+It must therefore be one of the new weights \(c\) or \(d\). The sum at \(2f\) contains the
+unit times this weight and also \(ab\) from the labels \((f,f)\).
+This is its only fractional-by-fractional pair, because the first
+fractional label on each die is \(f\). Any further cell must be \(FV\)
+or unit times an earlier affine fractional weight. It suffices to
+require a row with these properties, allowing every affine
+fractional weight as a possible earlier weight.
+
+The table counts admissible real roots separately. Its last two columns
+apply the cell and \(2f\) tests in that order.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+Weights on \(Y\) & Field degree & Admissible tables & All cells occur & Row at \(2f\)\\
+\midrule
+3 & 3 & 9 & 9 & 9\\
+4 & 3 & 159 & 75 & 66\\
+4 & 4 & 75 & 75 & 75\\
+\bottomrule
+\end{tabular}
+\end{center}
+All verification files named here are in the \texttt{checks/} directory
+of the archive linked in Section~\ref{sec:verification}.
+For the four-weight cubic case, \path{row_alphabets.py} records the 66
+surviving tables and their rows in \path{three-representations.json}.
+The independent implementation \path{cubic_check.py}
+recovers the same tables and rows using the rational root theorem.
+A quartic with a cubic divisor has a rational linear factor, and a
+cubic is reducible over \(\mathbb Q\) precisely when it has a
+rational root. The separate verifier \path{independent_crossings.py}
+enumerates all three lines of the table.
+
+\subsection{A crossing identity and a worked certificate}
+
+For a sum row record its \(2m\) cell counts and the counts of all
+\(\binom{2m+1}{2}\) unordered pairs of types of distinct
+representations. If a type occurs \(n\) times, its pair with itself
+is counted \(\binom n2\) times. Write \(\Phi_+\) for this vector.
+A \emph{difference row} consists of the pairs giving one fixed
+difference of labels. Record its cell counts as before, but for each
+pair statistic exchange the two second-die labels. Thus types
+\((i,j),(k,l)\) in a difference row contribute to the coordinate for
+\((i,l),(k,j)\). Call this vector \(\Phi_-\).
+
+Summing over the rows gives the following identity in all 44 coordinates
+when \(m=4\), or all 27 when \(m=3\).
+\begin{equation}\label{eq:four-cross}
+       \sum_{\text{sum rows}}\Phi_+
+          =\sum_{\text{difference rows}}\Phi_- .
+\end{equation}
+Each side counts every single representation once. For two distinct
+representations the equivalence
+\(x-y=x'-y'\ \Longleftrightarrow\ x+y'=x'+y\)
+defines a bijection on unordered pairs. We used this exchange to
+count ties without distinguishing types in~\cite[\S5, proof of (8)]{values}.
+Here the identity holds for every pair of types separately. For instance, two
+representations of types \(UH,FG\) on the sum side become \(UG,FH\)
+on the difference side.
+
+Here is an entire certificate for one of the 66 tables. Let \(a\)
+satisfy \(a^3+2a^2+2a-2=0\), put \(c=-1+2a+a^2\) and \(d=a^2\).
+Reducing sums of up to three weights gives exactly the nonunit rows
+\[
+ \{UG,FV\},\quad \{UG,UJ,FG\},\quad
+ \{UH,UJ,FJ\},\quad \{UH,FG,FH\}.
+\]
+Count the pairs of types \(\{UH,FG\}\) and \(\{UH,FH\}\) together.
+On the sum side only the last row contains \(FH\). Each occurrence
+of that row contributes one \(FH\) and two counted pairs.
+On the difference side the counted pairs have types
+\(\{UG,FH\}\) or \(\{UH,FH\}\) before the exchange. If a difference
+row contained two representations drawn from \(UG,UH\), they would
+cross back to two drawn from the same cells in a sum row. The
+displayed list contains no such pair. Hence at most one such pair is
+counted per \(FH\) on the difference side. The total number of \(FH\)
+representations is positive and the same on both sides. This
+contradicts~\eqref{eq:four-cross}.
+
+\subsection{Verifying the separating inequalities}
+
+For the general check, take one integer coefficient in \(y\) for each
+coordinate of \(\Phi_+\). On each sum row require
+\begin{equation}\label{eq:four-cert}
+                 y\cdot\Phi_+ \ \ge\ w\cdot R ,
+                 \qquad w\ge0,\quad w\ne0 .
+\end{equation}
+The first \(2m\) entries of \(R\) are the cell counts. Its next entry
+counts the pair \(\{UG,FV\}\), which occurs at sum \(f\).
+Thus every entry has positive total when summed over all sum rows.
+One exceptional four-weight table uses one more entry, the \(UG\) count minus the
+\(FG\) count, whose positive total is proved below. Inequality
+\eqref{eq:four-cert} therefore gives a strictly positive total
+\(y\)-value. To contradict~\eqref{eq:four-cross} we require
+\(y\cdot\Phi_-\le0\) on every possible difference row.
+
+We describe how to check this last condition even when a difference
+has arbitrarily many representations. List the unordered cell pairs
+appearing in the allowed sum rows. A difference support is a subset
+of the \(2m\) cells. Retain a subset only if every two of its
+different cells cross to a listed pair. A cell may repeat only if
+its doublet is listed. These tests retain the support and
+multiplicities of every actual difference row.
+
+On one retained support the quantity \(D(n)=y\cdot\Phi_-(n)\) is a
+quadratic polynomial in the cell multiplicities \(n_i\). Its terms
+come from \(n_i\), \(n_i n_j\) for \(i\ne j\), and \(\binom{n_i}{2}\).
+For every repeatable cell split the cases \(n_i=1\) and \(n_i\ge2\).
+In one resulting region take \(n\) to be its lower corner and write
+the remaining counts as \(n+h\), where \(h_i\ge0\) is integral and
+only unbounded coordinates can increase. If \(\Delta_i D(n)\) denotes
+\(D(n+e_i)-D(n)\), then
+\begin{align*}
+ D(n+h)={}&D(n)+\sum_i h_i\Delta_iD(n)\\
+          &+\sum_i\binom{h_i}{2}\Delta_i^2D
+                     +\sum_{i<j}h_i h_j\Delta_i\Delta_jD .
+\end{align*}
+It is enough to check nonpositivity of the base value and of all
+the displayed differences in the unbounded coordinates. There are
+finitely many such integer checks. A certificate that works on the
+whole region \(n_i\ge1\) also works on its two subregions.
+
+The file \texttt{crossing-duals.json} supplies a pair \((y,w)\) for
+each of the 66 tables. The programs \texttt{crossing\_certificate.py}
+and \texttt{unrestricted\_check.py} both check the inequalities by
+integer arithmetic. The first verifier can use the unsplit region
+for a repeatable coordinate. The second uses the expansion above
+throughout.
+With the additional entry in the exceptional table, all 66 checks
+succeed.
+
+\Needspace{6\baselineskip}
+The file \path{additional-crossings.json} gives nine certificates for
+the three-weight cubic tables and 74 for the 75 real quartic tables.
+One quartic admits two choices of its real root \(a\). Its equation is
+\(a^4+a^3+a^2-3a+1=0\), and the two new weights are \(a^2\) and
+\(1-a^2-a^3\). Both choices give the same row equations because equality
+of two row weights is checked modulo the same irreducible polynomial.
+One certificate therefore serves both. The independent verifier checks
+all 83 certificates by the same integer inequalities, allowing
+unbounded difference multiplicities.
+
+\subsection{The exceptional table and the fairness conclusion}
+
+For the cubic table requiring the extra entry in \(R\), the weights satisfy
+\[
+ a^3-a^2+2a-1=0,\qquad b=1-a,\qquad c=ab,\qquad d=1-c .
+\]
+The cubic gives \(ad=b\) and \(e:=ac=1-2b\). The numbers \(1,b,c\)
+are linearly independent over \(\mathbb Q\), since \(c=a-a^2\) and
+\(a\) has degree three. Aggregate the cells of a nonunit row by
+numerical weight, writing \(n_v\) for the number of entries of weight
+\(v\). In the basis \(1,b,c\), equality of its total to \(1\) gives
+\[
+ n_a+n_d+n_e=1,\qquad n_b=n_a+2n_e,\qquad n_c=n_d .
+\]
+Thus the only nonunit weight lists, of any length, are
+\(\{a,b\},\{c,d\},\{b,b,e\}\). Keeping track again of which cells
+carry the equal weights gives, coefficient by coefficient,
+\[
+             UJ=UH+FG,\qquad UG+FJ=FV+2FH .
+\]
+For example \(d\) occurs only in \(UJ\), whereas \(c\) occurs in
+both \(UH\) and \(FG\).
+
+Put \(D_0=J-H\), \(P=V+2H-J\), and \(t=U/F\). The two polynomial
+identities give \(tD_0=G\) and \(tG=P\). On the unit circle use the
+inner product with normalized Lebesgue measure. Because \(V,H,J\)
+have pairwise disjoint supports, Parseval gives
+\(\langle D_0,P\rangle=-2H(1)-J(1)\). Using \(tG=P\) in this
+inner product and applying Cauchy--Schwarz gives
+\[
+ 2H(1)+J(1)
+    =|\langle D_0,tG\rangle|
+    \le \|\overline t D_0\|_2\,\|G\|_2
+    =\|G\|_2^2=G(1).
+\]
+Indeed \(|\overline t D_0|=|tD_0|=|G|\) off the finitely many zeros
+of \(F\) on the circle. At \(z=1\) the first identity gives
+\(G(1)=t(1)(J(1)-H(1))\), with both factors on the right positive.
+Since \(G(1)\ge J(1)+2H(1)>J(1)-H(1)\), it follows that \(U(1)>F(1)\).
+The total \(UG\) count minus the total \(FG\) count is
+\((U(1)-F(1))G(1)>0\), as required.
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+An unfair pair satisfying the hypotheses would give a table in the
+last column of the enumeration. Each has a certificate.
+Summing~\eqref{eq:four-cert} over its sums gives a
+positive value. Summing the same functional on the crossed difference
+vectors gives a nonpositive value. Equation~\eqref{eq:four-cross}
+equates the two. Hence both dice are fair.
+\end{proof}
+
+\begin{proposition}\label{prop:four-unbounded-tables}
+Of the 159 admissible four-weight cubic tables, at least 123 are
+impossible even with unrestricted numbers of
+representations of both sums and differences.
+\end{proposition}
+
+\begin{proof}
+Fix one of the 159 tables. For each nonunit cell let \(v_i\) be its
+integer coordinate vector in \(1,a,a^2\). A nonunit row of arbitrary
+length satisfies \(\sum_i n_i v_i=(1,0,0)\), \(n_i\ge0\).
+Rational isolation of \(a\) gives a positive rational lower bound
+\(L_i\) for each cell's weight, so \(n_i\le\lfloor 1/L_i\rfloor\).
+The weights \(b=1-a\), \(a\), and \(ab=a-a^2\) span the cubic
+field over \(\mathbb Q\), so three independent columns are always
+available. Enumerate four counts up to their bounds and solve for
+the other three using Cramer's rule, keeping
+nonnegative integral solutions. Together with the unit singleton
+this gives every sum row for the specified table.
+
+With these complete lists, 33 tables omit a required cell and 10
+further tables omit the required row at \(2f\). For 80 additional
+tables the integer vectors in \texttt{unrestricted-duals.json}
+satisfy~\eqref{eq:four-cert} and the difference inequalities with
+these same complete lists. The programs \texttt{full\_rows.py} and
+\texttt{unrestricted\_check.py} implement the enumeration and the
+checks. This gives \(33+10+80=123\) distinct exclusions.
+\end{proof}
+
+The test leaves 36 of these specified tables undecided. Other cubic
+weight tables can arise when a new second-die weight first occurs
+in a longer sum row or when a longer row first forces a nonzero
+polynomial relation.

@@ -1,0 +1,17 @@
+{
+  "source": "paper/letac-dice-and-representations.tex",
+  "source_sha256": "637a962740d40e46334851c27e1c16432bbc0253f6074556ce84418cb3f28528",
+  "tex_inputs_sha256": {
+    "paper/class-products.tex": "2989bfca6b36a41523f7fea2383cfebf4f1778a7fdfe04971d364ccff26352db",
+    "paper/four-representations.tex": "e5c7da8e901e4942bc6699378e78cf7c7d2edf619ff1e507f156f833caf83e11",
+    "paper/letac-dice-and-representations.tex": "637a962740d40e46334851c27e1c16432bbc0253f6074556ce84418cb3f28528"
+  },
+  "pdf": "output/pdf/letac-dice-and-representations.pdf",
+  "pdf_sha256": "c15b630ed66e1e9602440ff1b2ba9eecb563acbbfcc773439880f69acc51e703",
+  "verification_archive": "output/pdf/letac-dice-checks-v1.zip",
+  "verification_archive_sha256": "035c4b736de982316f3d28e1ee77d05b2c896e525ac0e571debe7dd4474780de",
+  "pages": 10,
+  "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "unresolved_references": false,
+  "overfull_boxes": false
+}

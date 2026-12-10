@@ -1,0 +1,47 @@
+Verification and reading scope, December 10, 2026
+
+The mathematical review covered the normalization, the reduction using
+Long's public research notes, the enumeration and the crossed-pair argument.
+Separate code reproduced the 106 symbolic and 159 distinct real weight
+tables, the intermediate counts 75 and 66, the complete short rows and
+all 66 integer certificates. A further calculation verified the 123
+unrestricted exclusions for the particular 159 tables tested.
+
+An independent reading of the structural proofs checked the conjugate
+identity, the rational-ratio argument and the rank-three relation. It
+also checked that the displayed support with labels 20 and 21 has only
+the stated unordered representations of 41 and 42. The families of
+longer intervals follow from the interval bounds in the text.
+
+The finite-enumeration section and the first four sections were read in
+the assembled manuscript for exposition. The local verifier was run from
+a clean copy using only the distributed inputs. This first draft used
+Long's coefficient-field exclusions and the totally real fairness theorem.
+
+A subsequent independent mathematical and exposition audit reproduced
+the 159, 75 and 66 counts and the 123 unrestricted exclusions. It also
+produced nine exact crossing certificates for cubic tables with three
+weights and 74 for quartic tables with four. One quartic gives two
+admissible real embeddings with the same row equations. The revised
+finite proof includes these certificates, uses Long's formal-division
+bound and credits his stronger results without a cap on sums. The
+totally real fairness theorem remains an external input.
+
+The revised class-product example has three lower-weight labels whose
+doubles all repeat. Its four class minima give ten distinct least
+exponents, so it separates Theorem 4 from both parts of Theorem 2.
+The replay program checks those exponents and the two-roll example
+with the last interval extended through 86.
+
+The final independent audit of the December 10 draft verified all
+150 surviving real weight tables with 149 certificates. Two real roots
+of the same quartic share the row equations. Its fresh exact-arithmetic
+checker also reproduced the 123 exclusions among the specified 159
+cubic tables with unrestricted representation counts. The revised
+introduction distinguishes our two-value bound from Long's three-value
+bound under two representations. The class-minimum test now explicitly
+requires at least two probability classes to exclude every such partner.
+
+For publication, include output/pdf/letac-dice-checks-v1.zip beside
+the PDF on the main branch. Compare a signed-out download through the
+link in Section 6 with the archive checksum in paper/build-record.json.

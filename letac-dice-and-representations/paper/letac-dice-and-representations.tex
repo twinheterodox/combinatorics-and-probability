@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[letterpaper,hmargin=1in,top=.86in,bottom=.93in]{geometry}
+\usepackage{xcolor,needspace}
+\definecolor{linkblue}{HTML}{174E83}
+\usepackage[colorlinks,allcolors=linkblue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={When unfair dice need at least four ways to make one sum},pdfauthor={twinheterodox}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\spanQ}{span_{\mathbb Q}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries\LARGE When unfair dice need at least four ways\\ to make one sum}
+\author{twinheterodox\\[-1pt]\small Prepared with Codex}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Letac conjectured that two independent finite integer-valued dice with equally likely attainable sums must both be fair. We prove this when the dice use at most two and four distinct positive probabilities, respectively, and each sum has at most three representations. Under the same uniformity hypothesis, suppose only that the probabilities on the first die span at most two dimensions over \(\Q\). We prove that for every most likely label \(x\) and less likely label \(y\) on the second die, at least one of \(x+y\) and \(2y\) has a second unordered representation on two rolls of that die.
+\end{abstract}
+
+\section{How many ways can a total occur?}
+Roll two independent dice and add the two numbers. Suppose that every total you can obtain has the same probability. Must the numbers on each die be equally likely? Letac asked this question for finite sets of integer labels, allowing gaps of any size~\cite{ghidelli}. A label means a distinct integer outcome. If several faces carry the same integer, we combine their probabilities. A die is \emph{fair} if all its supported labels are equally likely.
+
+One representation of a total is a pair of labels, one from each die, adding to that total. The smallest total has just one representation. If both dice are fair, every label pair has the same probability, so a total with even two representations would be too likely. With unfair dice, several less likely pairs might supply exactly the probability of one most likely pair.
+
+If every total has at most two representations, our earlier theorem proves fairness when the first die uses at most two distinct positive probabilities, with no restriction on the second die~\cite[Theorem~3]{values}. Long raised that bound on the first die to three~\cite[\S5]{LongTwo}. He also proved fairness for up to two probabilities on the first die and three on the second, however many pairs give a total~\cite[\S3 and Appendix~A]{Long}. We allow a third representation per total and prove fairness for up to two probabilities on the first die and four on the second.
+
+\begin{theorem}\label{thm:four}
+Let \(X,Y\) be independent dice with finite integer supports. Suppose \(X\) assigns at most two distinct positive probabilities to its labels and \(Y\) at most four. If \(X+Y\) is uniform on its support and every total has at most three representations, both dice must be fair.
+\end{theorem}
+
+Either die may have arbitrarily many labels. If the dice in this range are unfair and their attainable sums are equally likely, at least one total must occur in four or more ways. The proof uses a simple exchange. If \(i+j=i'+j'\), then \(i-j'=i'-j\). Counting these ties by the probabilities of the four labels gives a constraint even when a difference has arbitrarily many representations.
+
+Our second result starts with a different observation. Imagine that we know the labels and probabilities on the \emph{second} die, before we even choose its partner. Roll that die twice. Now count unordered pairs, so \((x,y)\) and \((y,x)\) give one way to make \(x+y\). A label may be used twice.
+
+\Needspace{9\baselineskip}
+\begin{theorem}\label{thm:double}
+Let \(X,Y\) be independent finite integer-valued dice and suppose \(X+Y\) is uniform on its support. If the positive probabilities of \(X\) span a vector space of dimension at most two over \(\Q\), the following statements hold.
+\begin{enumerate}
+\item If \(x\) is a most likely label of \(Y\) and \(y\) is less likely, then either \(x+y\) or \(2y\) has a second unordered representation on two rolls of \(Y\).
+\item If \(x,y\) are distinct labels of \(Y\) and each of \(2x,x+y,2y\) has a unique unordered representation on two rolls of \(Y\), then \(\Pr(Y=x)/\Pr(Y=y)\) is rational.
+\end{enumerate}
+\end{theorem}
+
+In particular the theorem applies to \emph{every} partner with at most two probability values. For example, give \(Y\) the labels
+\[
+ \{0,1,2,3,4\}\ \cup\ \{20,21\}\ \cup\ \{80,81,\ldots,86\}.
+\]
+Only \(20+21\) gives 41, and only \(21+21\) gives 42. If label 20 is most likely and 21 is less likely, no independent partner using at most two probabilities can give equally likely totals. Every other label probability can vary subject to those two conditions. Section~\ref{sec:rolls} proves the same obstruction for two outer intervals of any length. Section~\ref{sec:classes} gives a related test using only the partition of the second die's labels into classes of equal probability.
+
+Krasner and Ranulac proved fairness when the attainable sums are consecutive~\cite{kr}. Ghidelli studied the equivalent factorization problem for polynomials with coefficients zero or one~\cite{ghidelli}. Yu gives criteria using gaps and reflections in the support of either factor~\cite{Yu}. Our earlier work proves fairness if both dice use at most two positive probabilities~\cite{values}.
+
+Long's trace argument~\cite[\S3]{LongTwo} and our earlier paper~\cite[Theorem~1]{real} show that the dice must be fair whenever all probabilities on either die are totally real. For Theorem~\ref{thm:double} we use that fact and compare the different conjugates of the second die's generating polynomial. The unrestricted two-versus-four case remains open.
+
+\section{From probabilities to polynomials}
+Translate the smallest label of each die to zero. Divide each probability by the largest probability on its own die and call the quotient its \emph{weight}. A label of weight 1 is most likely. Write \(A(z)\) and \(B(z)\) for the polynomials in which the coefficient of \(z^j\) is the weight at label \(j\), or zero if the label is absent. The coefficient of \(z^n\) in \(AB\) is \(\sum_{i+j=n}A_iB_j\), where \(A_i,B_j\) are the label weights. Thus multiplication adds the weights of all representations of each total.
+
+\begin{lemma}\label{lem:normalize}
+If the attainable sums are equally likely, \(A\) and \(B\) are monic with constant coefficient 1 and \(C=AB\) has coefficients in \(\{0,1\}\). All weights are algebraic integers. Each die's weights generate the same field over \(\Q\). If one die is fair, so is the other. Otherwise the first index with weight strictly between 0 and 1 is the same on both dice, and the two weights at this index sum to 1.
+\end{lemma}
+\begin{proof}
+The probability of the least total is \(\Pr(X=0)\Pr(Y=0)\). Pairing any first-die label with 0 on the second bounds its probability by \(\Pr(X=0)\), and likewise on the other die. The greatest total also has just one representation and has the same probability as the least. Both greatest labels therefore achieve their die's maximum as well. Dividing by the probability of the least total gives the claimed coefficients of \(C\).
+
+Every root of either monic factor is a root of the monic integer polynomial \(C\). The coefficients of both factors are consequently algebraic integers. Successive comparison of coefficients at zero in \(AB=C\) expresses each coefficient of \(B\) in the field generated by those of \(A\), and the reverse division gives equality. If one die is fair, this field is rational. Every positive weight is then an integer at most 1. Finally let \(f\) be the first fractional index on either die. In the coefficient of \(z^f\), all contributions involving two positive indices are integers. A single fractional endpoint contribution cannot bring the total to 1. Hence both endpoint contributions are fractional and together account for the entire coefficient.
+\end{proof}
+
+\section{What two rolls of the same die reveal}\label{sec:rolls}
+We prove Theorem~\ref{thm:double} before the finite enumeration in Theorem~\ref{thm:four}. Its argument also explains how a statement about \(B\) alone can follow from \(AB=C\).
+
+Assume at least one die is unfair. Dividing all probabilities of \(X\) by its maximum preserves the dimension of their rational span and puts 1 in that span. In dimension one, Lemma~\ref{lem:normalize} would make every positive weight 1. In dimension two choose an irrational weight \(a\) and write
+\[
+ A=U+aF,\qquad U,F\in\Q[z],\qquad U(0)=1,\quad F(0)=0,\quad F\ne0 .
+\]
+When \(X\) has just two weights, \(U\) and \(F\) record the labels of weights 1 and \(a\). The general argument only needs their rational coefficients. The common coefficient field is \(K=\Q(a)\). Its degree \(d\) is at least three. Indeed, every real quadratic field is totally real, and the probabilities themselves belong to \(K\) by division by the sum of the weights. The totally real fairness theorem~\cite{LongTwo,real} excludes both degrees one and two.
+
+Let \(a_1,\ldots,a_d\) be the distinct conjugates of \(a\) and \(B_i\) the corresponding conjugates of \(B\). The reciprocal \(1/B_i=U/C+a_iF/C\) is affine in \(a_i\). Subtracting two such reciprocals and clearing their denominators gives
+\[
+ B_i-B_j=(a_j-a_i)\frac{F}{C}B_i B_j.
+\]
+The three differences around a triangle add to zero. Cancelling their common factor gives, for every triple of indices,
+\begin{equation}
+ (a_j-a_i)B_iB_j+(a_k-a_j)B_jB_k+(a_i-a_k)B_kB_i=0 .
+ \label{eq:triangle}
+\end{equation}
+Its coefficients group pairs of labels of the \emph{same} die by their sum. A unique representation therefore lets us read off an identity for one or two weights.
+
+\begin{proof}[Proof of Theorem~\ref{thm:double}]
+When both dice are fair the conclusions are immediate. Otherwise, let \(w\) be the weight at \(y\) and \(w_i\) its conjugates. First give \(x\) weight 1. If \(x+y\) has only the pair \(\{x,y\}\), its coefficient in \(B_iB_j\) is \(w_i+w_j\). Equation~\eqref{eq:triangle} at this degree says
+\[
+ (a_j-a_k)w_i+(a_k-a_i)w_j+(a_i-a_j)w_k=0.
+\]
+Thus all points \((a_i,w_i)\) lie on one line. Writing \(w=r(a)\) for the rational polynomial \(r\) of degree less than \(d\), we see that \(r\) agrees with an affine polynomial at \(d\) distinct points. Hence \(r\) itself is affine and \(w\in\Q+\Q a\).
+
+If \(2y\) has only the pair \(\{y,y\}\), its coefficient is \(w_iw_j\). Divide the resulting identity by \(w_iw_jw_k\), which is nonzero. The same collinearity now gives \(1/w\in\Q+\Q a\). If both totals had unique representations, the two affine polynomials giving \(w\) and \(1/w\) would have product 1 at \(a\). As \(d\ge3\), their product would be identically 1. Both would be constant. A positive rational weight is an algebraic integer at most 1, so \(w=1\), contrary to the choice of \(y\). This proves the first assertion.
+
+For the second, write \(u,w\) for the two weights. Uniqueness at the doubles gives \(1/u=\ell(a)\) and \(1/w=k(a)\) for rational affine polynomials \(\ell,k\). Take the coefficients of~\eqref{eq:triangle} at \(2x,x+y,2y\) with respective multipliers \(1,s,s^2\), where \(s\) is positive rational. In the \(ij\) term this gives \((u_i+s w_i)(u_j+s w_j)\). Each factor is nonzero because it is a conjugate of the positive number \(u+s w\). Dividing as before shows that \(1/(u+s w)=h_s(a)\) for a rational affine \(h_s\). Therefore
+\[
+ \ell k=(k+s\ell)h_s
+\]
+as polynomials, since this equality holds at \(a\) and both sides have degree at most two. If \(k,\ell\) were linearly independent, they would be coprime. For all but at most one positive \(s\), \(k+s\ell\) would be nonconstant and coprime to \(k\ell\), which the identity precludes. Thus \(k,\ell\) are proportional and \(u/w\) is rational.
+\end{proof}
+
+The first assertion excludes whole families of supports. For nonnegative integers \(L,R\) and an integer \(M>L+1\), take
+\[
+ [0,L],\qquad \{M,M+1\},\qquad [4M,4M+R].
+\]
+A pair from the first interval sums to at most \(2L\), and pairing it with the middle block gives at most \(M+L+1<2M\). A pair meeting the last interval has total at least \(4M\). Thus \(2M+1\) and \(2M+2\) each have only their middle-block representation. If \(M\) is most likely and \(M+1\) is less likely, the theorem applies regardless of the number of labels in the outer intervals.
+
+\input{paper/class-products}
+\input{paper/four-representations}
+
+\section{Verification}\label{sec:verification}
+Extract the version~1 verification archive (\mbox{\href{letac-dice-checks-v1.zip}{local ZIP}} or \mbox{\href{https://github.com/twinheterodox/combinatorics-and-probability/blob/main/letac-dice-and-representations/output/pdf/letac-dice-checks-v1.zip?raw=true}{GitHub download}}). It contains the programs and all integer certificates. From the directory containing \texttt{checks/}, run \mbox{\texttt{python3 checks/verify.py}} with SymPy installed.
+
+The program reconstructs the admissible weight tables and checks the crossing inequalities. Independent Codex reviews of the December 10, 2026 draft covered the proofs and their exposition. One audit reproduced the cubic counts \(159,75,66\) and supplied the additional cubic and quartic certificates. An independent checker in the final audit verified all 150 surviving tables for Theorem~\ref{thm:four} with 149 certificates. Two real roots of one quartic share a certificate. The checker also reproduced the 123 exclusions in Proposition~\ref{prop:four-unbounded-tables}. The totally real fairness theorem is an external input.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{kr} M. Krasner and B. Ranulac, Sur une propri\'et\'e des polyn\^omes de la division du cercle, \emph{C. R. Acad. Sci. Paris} \textbf{204} (1937), \href{https://archive.org/details/ComptesRendusAcademieDesSciences0204/page/n397/mode/1up}{397--399}.
+\bibitem{ghidelli} L. Ghidelli, \emph{Progress on the unfair 0--1-polynomials conjecture using linear recurrences and numerical analysis} (2022). \href{https://arxiv.org/abs/2209.09843v1}{arXiv:2209.09843v1}.
+\bibitem{values} twinheterodox, \emph{If two unfair dice give equally likely sums, one die must assign at least three different probabilities to its numbers} (2026). \href{https://hexagonmath.org/2612.00755v1}{Hexagon 2612.00755v1}.
+\bibitem{real} twinheterodox, \emph{Letac's dice conjecture holds if either die has totally real probabilities} (2026). \href{https://hexagonmath.org/2612.00827v1}{Hexagon 2612.00827v1}.
+\bibitem{Yu} Y. Yu, \emph{The unfair \(0\)--\(1\) polynomial conjecture (MathOverflow 339137): an iterated support-cut criterion} (2026). \href{https://doi.org/10.5281/zenodo.24808869}{doi:10.5281/zenodo.24808869}.
+\bibitem{LongTwo} C. D. Long, \emph{Two unfair-dice papers: comparison and further deductions}, December 7, 2026. \href{https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/two_papers.md}{Research addendum}.
+\bibitem{Long} C. D. Long, \emph{A proof attempt on the unfair-dice conjecture}, December 7, 2026, \S3 and Appendices A, D--G. \href{https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/coefficient_fields.md}{Coefficient-field note}.
+\end{thebibliography}
+\end{document}

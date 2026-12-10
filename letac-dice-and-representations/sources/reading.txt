@@ -1,0 +1,39 @@
+Sources and scope, December 10, 2026
+
+Krasner and Ranulac, Comptes rendus 204 (1937), 397–399. The interval
+case supplies the early historical comparison.
+https://archive.org/details/ComptesRendusAcademieDesSciences0204/page/n397/mode/1up
+
+Ghidelli, arXiv:2209.09843v1, introduction. Consulted for Letac's
+question and the equivalent factorization problem.
+https://arxiv.org/abs/2209.09843v1
+
+Yu, An iterated support-cut criterion, December 4, 2026. The abstract
+and Theorem 1 give related fairness criteria from a factor's support.
+https://doi.org/10.5281/zenodo.24808869
+
+twinheterodox, Hexagon 2612.00755v1 and 2612.00827v1. The first paper
+proves fairness for two probability values per die. Its Theorem 3
+allows an arbitrary second die if the first uses at most two values
+and each total has at most two representations. The second paper's
+totally real coefficient-field theorem is an input in the structural
+argument.
+https://hexagonmath.org/2612.00755v1
+https://hexagonmath.org/2612.00827v1
+
+Christopher D. Long, A proof attempt on the unfair-dice conjecture,
+December 7, 2026, version consulted December 10, 2026. Sections 2–3
+and Appendices A, D–G provide the formal division, field restrictions,
+the case of two and three probability values and the quartic exclusion.
+Long's last two conclusions allow unrestricted representation counts.
+The revised manuscript also supplies its own finite crossing certificates
+for these cases under the bound of three. Long's proof of the degree
+bound is given in the manuscript.
+https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/coefficient_fields.md
+
+Long, Two unfair-dice papers: comparison and further deductions,
+December 7, 2026, version consulted December 10, 2026. Sections 3 and
+5 give the totally real argument and prove fairness when every sum has
+at most two representations and the first die uses at most three
+distinct positive probabilities, for any second die.
+https://github.com/octonion/unfair_dice/blob/main/research/arithmetic/two_papers.md

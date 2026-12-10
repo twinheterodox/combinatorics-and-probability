@@ -1,0 +1,48 @@
+\section{Counting pairs in the probability classes}\label{sec:classes}
+Suppose we know which labels on the second die are equally likely, but do not know the probabilities themselves. Write \(T_1,\ldots,T_m\) for its nonempty probability classes and
+\[
+ V_j(z)=\sum_{v\in T_j}z^v .
+\]
+A coefficient of \(V_iV_j\) counts the ways to make a total using the indicated classes, taking the first label from \(T_i\) and the second from \(T_j\). The following test involves only these counts.
+
+\begin{theorem}\label{thm:products}
+Suppose \(X+Y\) is uniform, one of the dice is unfair, and the positive probabilities of \(X\) span a rational vector space of dimension at most two. Let \(d=[\Q(a):\Q]\), for an irrational normalized weight \(a\) of \(X\). Among the \(m(m+1)/2\) products \(V_iV_j\), \(i\le j\), there are at least \((d-1)(d-2)/2\) linearly independent rational relations. One relation is a quadratic form of rank three in the \(m\) class variables. In particular, if the products are linearly independent, no such unfair dice exist.
+\end{theorem}
+For a first die with two weights, Long~\cite[\S3]{Long} showed that the coefficients of \(B\) span \(\Q(a)\). Theorem~\ref{thm:products} allows every first die whose weights span at most two dimensions and counts the relations obtained after multiplying pairs of class polynomials.
+
+Here a quadratic relation is a homogeneous quadratic polynomial \(q\) with rational coefficients for which \(q(V_1,\ldots,V_m)=0\). Its rank is the rank of its symmetric matrix over \(\Q\).
+
+\begin{proof}
+Retain \(A=U+aF\) and \(C=AB\) from Section~\ref{sec:rolls}. The ratio \(t=U/F\) is nonconstant since \(U(0)=1\) and \(F(0)=0\). Let \(m_a(X)\) be the monic minimal polynomial of \(a\). To recover the coefficients of \(B\) in the basis \(1,a,\ldots,a^{d-1}\), write
+\[
+ B=H\,\frac{m_a(-t)-m_a(a)}{t+a},
+ \qquad H=\frac{C}{F\,m_a(-t)} .
+\]
+In the divided difference \((m_a(-t)-m_a(X))/(t+X)\), the coefficient of \(X^j\) has degree \(d-1-j\) in \(t\), with nonzero leading coefficient. This follows by first dividing the top-degree part \((-t)^d-X^d\), then observing that each remaining term has smaller total degree. The powers \(1,a,\ldots,a^{d-1}\) remain independent over \(\Q(z)\), since clearing denominators in any relation and comparing powers of \(z\) gives rational relations among the powers of \(a\). Thus this expansion gives the same coordinates as \(B=\sum_j w_jV_j\). Their successive degrees in \(t\) give a triangular change of basis, so the \(d\) coordinate polynomials of \(B\) span
+\[
+ W=H\spanQ\{1,t,\ldots,t^{d-1}\}.
+\]
+They really are polynomials in \(z\). Indeed, writing \(B=\sum_j w_jV_j\) and expanding the weights \(w_j\) in the power basis expresses each coordinate as a rational linear combination of the \(V_j\).
+
+As \(t\) is nonconstant, its distinct powers are linearly independent over \(\Q\). Products of two members of \(W\) therefore span a space of dimension \(2d-1\), namely \(H^2\spanQ\{1,t,\ldots,t^{2d-2}\}\). The space of formal symmetric products of a basis of \(W\) has dimension \(d(d+1)/2\). Subtracting gives the claimed number of relations. They remain independent in the full class space because the \(V_j\) have disjoint supports and a basis of \(W\) extends to a basis of their span. Finally \(d\ge3\), and \(H,tH,t^2H\) are independent. In these three coordinates the relation \(H(t^2H)=(tH)^2\) has the form \(XZ-Y^2=0\), of rank three.
+\end{proof}
+
+For a cubic field the relation can be written down directly. If \(a^3+p a^2+q a+r=0\) and \(B=B_0+aB_1+a^2B_2\), the two nonrational coefficients in \((t+a)B=C/F\) give
+\[
+ B_2(B_0+pB_1-qB_2)=B_1^2 .
+\]
+Here is a case in which Theorem~\ref{thm:double} leaves every choice of probabilities open. Give the second die the labels
+\[
+ \{0,10,11,12,13,14,15,40\}.
+\]
+Give \(11,12,14\) three distinct probabilities below the common maximum of the other labels. Each less likely label has a double with another representation.
+\[
+ 2\cdot11=10+12,\qquad 2\cdot12=11+13,\qquad 2\cdot14=13+15 .
+\]
+Thus part~1 of Theorem~\ref{thm:double} is satisfied, and part~2 can compare only labels already known to be equally likely.
+
+Now take the least label in each probability class, namely \(0,11,12,14\). Their ten pair sums with repetition are
+\[
+ 0,\ 11,\ 12,\ 14,\ 22,\ 23,\ 24,\ 25,\ 26,\ 28 .
+\]
+These are the lowest exponents in the ten class products \(V_iV_j\). In a putative rational relation, consider the products having nonzero coefficients. The one with the smallest exponent contributes alone at that degree. Theorem~\ref{thm:products} therefore excludes every independent partner whose probabilities span at most two dimensions over \(\Q\). The same exclusion holds whenever the second die has at least two probability classes and the unordered pair sums of their least labels, including doubles, are all distinct. Adding labels above the minimum of each class preserves the obstruction.
