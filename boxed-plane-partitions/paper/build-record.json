@@ -12,11 +12,9 @@
     "all_page_renders_match_at_dpi": 96,
     "link_targets_and_positions_match": true,
     "links": {
-      "cross_reference": 44,
-      "citation": 26,
-      "external_url": 13
-    },
-    "named_destinations": 60
+      "internal": 73,
+      "external_url": 14
+    }
   },
   "editable_figure_sources": {
     "standalone_plates_rebuilt": 3,

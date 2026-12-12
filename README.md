@@ -11,6 +11,6 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Boxed plane partitions
 
-- [Boxes with cyclic tiling groups have one layer or size 2 × 2 × 4](boxed-plane-partitions/output/pdf/boxed-plane-partitions.pdf) · [Source and checks](boxed-plane-partitions/)
+- [Boxes with cyclic tiling groups have one layer or size 2 × 2 × 4](boxed-plane-partitions/output/pdf/boxed-plane-partitions.pdf) · [Source and checks](boxed-plane-partitions/) · [Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/190074fa88d370f08ce92fdf6c6213527004ef77/boxed-plane-partitions/lean/README.md)
 
 Earlier publications cite files at the top level of this repository. Those paths preserve the published copies. The linked paper directories contain the maintained sources.

@@ -10,6 +10,12 @@ For every box, the paper also gives the minimum number of generators. It is the 
 
 [Read the illustrated paper](output/pdf/boxed-plane-partitions.pdf) · [LaTeX source](paper/boxed-plane-partitions.tex)
 
+## Lean formalization
+
+[Hexagon 2611.00730v1](https://hexagonmath.org/2611.00730v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/190074fa88d370f08ce92fdf6c6213527004ef77/boxed-plane-partitions/lean/README.md) · [Exact statements](lean/TilingBoxesChallenge.lean)
+
+The formalization proves the cyclicity classification and the minimum number of generators using the ordinary Carlitz presentation. It also checks the exceptional group of order 105, the dual rank formula and the cleared MacMahon product. The [Lean guide](lean/README.md) describes the proof and its scope.
+
 ## Reproduce the computations
 
 From this paper’s directory, use Python 3.10 or later with SymPy 1.14.0.
