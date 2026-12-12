@@ -1,0 +1,136 @@
+version: v0.4
+project:
+  name: Boxes with cyclic tiling groups have one layer or size 2 × 2 × 4
+  description: The cyclicity classification and minimum number of generators of the integer
+    cokernel of the Carlitz matrix. The proof also verifies the cyclotomic product for the
+    MacMahon polynomial.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05B45
+  - 05A17
+  - 15A21
+sources:
+- title: Boxes with cyclic tiling groups have one layer or size 2 × 2 × 4
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00730v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: On plane partitions and Kasteleyn cokernels
+  authors:
+  - N. Conlon
+  id: https://web.archive.org/web/20220629185444id_/https://reu.math.ucdavis.edu/application/files/8416/5146/0704/conlon-report.pdf
+  type: paper
+  relationship: background
+  note: The cyclicity conjecture.
+- title: Kasteleyn cokernels
+  authors:
+  - G. Kuperberg
+  id: https://doi.org/10.37236/1645
+  type: paper
+  relationship: background
+  note: Identifies the tiling cokernel with the path matrix. The Lean development begins with
+    the latter presentation.
+- title: 'Enumeration of matchings: problems and progress'
+  authors:
+  - J. Propp
+  id: https://arxiv.org/abs/math/9904150
+  type: paper
+  relationship: background
+  note: Background on the equivalence of the box presentations under permutations.
+- title: Combinatory Analysis, Volume II, §429
+  authors:
+  - P. A. MacMahon
+  id: https://archive.org/details/combinatoryanaly02macmuoft/page/182/mode/2up
+  type: paper
+  relationship: background
+  note: MacMahon product for boxed plane partitions.
+- title: Monomial complete intersections, the weak Lefschetz property and plane partitions
+  authors:
+  - J. Li
+  - F. Zanello
+  id: https://arxiv.org/abs/1002.4400
+  type: paper
+  relationship: background
+  note: Background on the polynomial representation of the rank problem.
+- title: A note on the weak Lefschetz property of monomial complete intersections in positive
+    characteristic
+  authors:
+  - H. Brenner
+  - A. Kaid
+  id: https://arxiv.org/abs/1003.0824
+  type: paper
+  relationship: background
+  note: Reports the syzygy gap theorem of Han used in the paper, with the proof reference to
+    Monsky. The Lean proof establishes the needed rank criterion directly.
+status:
+  scope: Theorems 1 and 2 in the signed ordinary Carlitz presentation, the dual rank statement
+    of Theorem 6, and the cleared MacMahon product. The weighted Smith form and the primary
+    decomposition in Theorem 6 are outside the scope. Only the separate Challenge contains
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Developed the proofs and prepared the manuscript and computations under human
+      direction. A separate AI model audited the draft and wrote an independent checker. See
+      https://hexagonmath.org/2611.00730v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: The group is defined by the signed Carlitz matrix at q = 1 with sides sorted,
+    as in Sections 3 and 6. The identification with the triangle presentation and the combinatorial
+    interpretation of the volume product are external. The proof uses a Wronskian and Frobenius
+    descent in place of invoking a general syzygy gap formula. The generator theorem states
+    the equivalent bound for every natural number of generators.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: TilingBoxes
+  statements:
+  - source: Theorem 1, cyclicity
+    lean: TilingBoxes.cyclic_classification
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 1, exceptional isomorphism
+    lean: TilingBoxes.exceptional_iso
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 2
+    lean: TilingBoxes.minimum_generators
+    module: TilingBoxesSolution
+    status: proved
+  - source: Theorem 6, dual form of the first assertion
+    lean: TilingBoxes.rank_iff
+    module: TilingBoxesSolution
+    status: proved
+  - source: Section 7, cyclotomic exponents in MacMahon’s formula
+    lean: TilingBoxes.macmahon
+    module: TilingBoxesSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

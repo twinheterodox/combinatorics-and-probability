@@ -1,0 +1,17 @@
+{
+  "challenge_module": "TilingBoxesChallenge",
+  "solution_module": "TilingBoxesSolution",
+  "theorem_names": [
+    "TilingBoxes.cyclic_classification",
+    "TilingBoxes.exceptional_iso",
+    "TilingBoxes.minimum_generators",
+    "TilingBoxes.rank_iff",
+    "TilingBoxes.macmahon"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
