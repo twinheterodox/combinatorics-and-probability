@@ -1,0 +1,22 @@
+name: Palomar preflight for letac unfair dice
+
+on:
+  push:
+    branches: [palomar-preflight-dice7-76c2a3d]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/combinatorics-and-probability
+      commit: 76c2a3de982a53259be479b6f7488faf4b618bf5
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: dice776c2a3d
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"letac-unfair-dice/lean","comparator_config_path":"letac-unfair-dice/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
