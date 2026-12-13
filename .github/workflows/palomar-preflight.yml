@@ -1,0 +1,22 @@
+name: Palomar preflight for letac probability values
+
+on:
+  push:
+    branches: [palomar-preflight-dicev-39f9c7d]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/combinatorics-and-probability
+      commit: 39f9c7d923ab642d02238c514bf5822fb4f3a9de
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: dicev39f9c7d
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"letac-probability-values/lean","comparator_config_path":"letac-probability-values/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
