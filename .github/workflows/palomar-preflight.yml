@@ -1,0 +1,22 @@
+name: Palomar preflight for letac totally real probabilities
+
+on:
+  push:
+    branches: [palomar-preflight-dicet-2a2f6cd]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/combinatorics-and-probability
+      commit: 2a2f6cda6cf9c02df051e205c86271a81a9fe51d
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: dicet2a2f6cd
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"letac-totally-real-probabilities/lean","comparator_config_path":"letac-totally-real-probabilities/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
