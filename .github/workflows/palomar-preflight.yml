@@ -1,0 +1,22 @@
+name: Palomar preflight for letac dice and representations
+
+on:
+  push:
+    branches: [palomar-preflight-dice4-03ae9d4]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/combinatorics-and-probability
+      commit: 03ae9d4e65804b618c30566b2f09914ddc50a54e
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: dice403ae9d4
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"letac-dice-and-representations/lean","comparator_config_path":"letac-dice-and-representations/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
