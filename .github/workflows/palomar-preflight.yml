@@ -1,0 +1,22 @@
+name: Palomar preflight for boxed plane partitions
+
+on:
+  push:
+    branches: [palomar-preflight-boxes-7c68dae]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/combinatorics-and-probability
+      commit: 7c68dae4501b9ec18800ba436a1261a062f05223
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: boxes7c68dae
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"boxed-plane-partitions/lean","comparator_config_path":"boxed-plane-partitions/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
