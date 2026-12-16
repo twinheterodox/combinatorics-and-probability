@@ -1,13 +1,13 @@
 {
   "source": "paper/letac-dice-and-representations.tex",
-  "source_sha256": "7b2f258951161d7a2206ff5deffeeae4c2c5bbb6520979318c14eff4e2c590d2",
+  "source_sha256": "e794ec5c614267b1b460ba4b332012eb64367737d9b1d3593571b80f6ff7ad7b",
   "tex_inputs_sha256": {
     "paper/class-products.tex": "2989bfca6b36a41523f7fea2383cfebf4f1778a7fdfe04971d364ccff26352db",
     "paper/four-representations.tex": "e5c7da8e901e4942bc6699378e78cf7c7d2edf619ff1e507f156f833caf83e11",
-    "paper/letac-dice-and-representations.tex": "7b2f258951161d7a2206ff5deffeeae4c2c5bbb6520979318c14eff4e2c590d2"
+    "paper/letac-dice-and-representations.tex": "e794ec5c614267b1b460ba4b332012eb64367737d9b1d3593571b80f6ff7ad7b"
   },
   "pdf": "output/pdf/letac-dice-and-representations.pdf",
-  "pdf_sha256": "b9de57913aa18c06c0846338fed026bf88ce248aae3cb22ba9064f5985d565ec",
+  "pdf_sha256": "a5ddf3dab55fd344008bf01c8f721e91fe1b3d06b37003977a976a0c37ad8766",
   "verification_archive": "output/pdf/letac-dice-checks-v1.zip",
   "verification_archive_sha256": "035c4b736de982316f3d28e1ee77d05b2c896e525ac0e571debe7dd4474780de",
   "pages": 10,

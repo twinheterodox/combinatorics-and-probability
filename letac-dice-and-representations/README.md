@@ -20,9 +20,9 @@ The reference and source-reading records are in [`sources/`](sources).
 
 ## Lean formalization
 
-[Hexagon 2612.01146v1](https://hexagonmath.org/2612.01146v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/94c8cb1a29983af07ba14850dbbd72506731a726/letac-dice-and-representations/lean/README.md) · [Nine statements](lean/LetacRollsChallenge.lean)
+[Hexagon 2612.01146v1](https://hexagonmath.org/2612.01146v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/81024633499930c595247cfcb014a3b8c15e343a/letac-dice-and-representations/lean/README.md) · [Eleven statements](lean/LetacRollsChallenge.lean)
 
-Lean proves the fairness theorem, both two-roll results, the normalization lemma and the class-product theorem. It also rules out 123 of the 159 listed cubic tables without any bound on representations. The [build guide](lean/README.md) describes the finite checks and how to reproduce them.
+Lean proves the fairness theorem, both two-roll results, the normalization lemma and the class-product theorem. It [derives all 159 admissible cubic tables](lean/README.md#how-the-list-is-derived) up to exchange and rules out 123 without a bound on representations.
 
 ## Reproduce the computations
 

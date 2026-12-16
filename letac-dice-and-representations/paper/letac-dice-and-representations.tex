@@ -124,11 +124,11 @@ Extract the version~1 verification archive (\mbox{\href{letac-dice-checks-v1.zip
 The program reconstructs the admissible weight tables and checks the crossing inequalities. Independent Codex reviews of the December 10, 2026 draft covered the proofs and their exposition. One audit reproduced the cubic counts \(159,75,66\) and supplied the additional cubic and quartic certificates. An independent checker in the final audit verified all 150 surviving tables for Theorem~\ref{thm:four} with 149 certificates. Two real roots of one quartic share a certificate. The checker also reproduced the 123 exclusions in Proposition~\ref{prop:four-unbounded-tables}. The totally real fairness theorem is an external input.
 
 \section{Lean}
-The \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/94c8cb1a29983af07ba14850dbbd72506731a726/letac-dice-and-representations/lean/README.md}{Lean~4 formalization} proves
+The \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/81024633499930c595247cfcb014a3b8c15e343a/letac-dice-and-representations/lean/README.md}{Lean~4 formalization} proves
 Theorems~\ref{thm:four}, \ref{thm:double} and~\ref{thm:products}
 and Lemma~\ref{lem:normalize}. For Proposition~\ref{prop:four-unbounded-tables}
-it checks that the listed cubic tables are distinct and rules out 123 of
-the 159 without a bound on representations. The proof of
+it derives all 159 admissible cubic tables up to exchange and rules
+out 123 without a bound on representations. The proof of
 Theorem~\ref{thm:four} derives its own list of cases in Lean.
 
 \begin{thebibliography}{9}\small\raggedright
