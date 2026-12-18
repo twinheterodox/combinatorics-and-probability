@@ -1,0 +1,185 @@
+\section{Counting lighter labels by total weight}\label{sec:mass}
+
+Let \(q=|\units|\ge4\), and let \(\lambda\) count the labels on the second die of weight strictly between zero and one. We need \(\lambda\ge301\). Recall that \(r<t<s\), \(s+t=m\), and \(d\) is the degree of \(a\).
+
+The larger \(d\) is, the more positions we can read from \eqn{divide}. In Section~\ref{sec:positions} we will find at least \(6d-11\) different positions, enough as soon as \(d\ge52\). Here we handle \(5\le d\le51\). Even in degree five, when only a few positions are visible in \eqn{divide}, the total weight can force hundreds of light labels.
+
+\subsection{How reflection counts the lighter labels}
+
+The sum \(B(1)\) includes the units on the second die. We can still use the \emph{entire} sum as a lower bound on the number of lighter labels. Every positive weight \(b_i\) needs help to complete the total \(i+t\). We will count it once for each unit that helps.
+
+\begin{lemma}\label{lem:mass}
+For \(b_i>0\) put \(k_i=\#\{u\in\units:b_{i+t-u}>0\}\). Then \(k_i\ge1\) and
+\begin{equation}\label{eq:mass}
+       \lambda\ge\sum_{i:b_i>0}k_i b_i\ge B(1)\ge\frac{|N(1)|}{q+a},
+       \qquad N(1)=\sum_{i=0}^d e_i q^{d-i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At total \(i+t\), the lighter label contributes \(a b_i\), leaving \(1-a b_i\) strictly between zero and one. Thus at least one unit \(u\) helps, and each such unit uses a label \(j=i+t-u\) with \(0<b_j<1\).
+
+Group the pairs \((i,u)\) by \(j\). For fixed \(j\) all the \(i\)'s are distinct, since \(i,j\) determine \(u\). By symmetry the unit \(m-u\) sends each \(b_i\) in the group to the same total,
+\[
+                         i+(m-u)=j+s.
+\]
+Their sum is at most one. There are at most \(\lambda\) groups. Finally \(AB=NH\) gives \(B(1)=N(1)H(1)/(q+a)\) with \(H(1)\) a nonzero integer. The formula for \(N(1)\) follows from \(N=U^dG(x^t/U)\).
+\end{proof}
+
+\noindent\textit{The case \(q=4,d=5\).} By Lemma~\ref{lem:quintic}, \(N(1)=-p(-4)=1369\) and \(a<3/5\). Thus \(\lambda\ge B(1)\ge1369/(4+a)>297.60\). Counting the weights \(1-a\) and \(a\) twice adds just one per end. To get past 300 we look for a third label at each end with \(k_i\ge2\).
+
+Put \(n=\deg B\). Reading from the right gives the same counts, since reflection sends \(u+j=i+t\) to \((m-u)+(n-j)=(n-i)+s\).
+
+From either end write \(y=t\) or \(s\) and denote the weights by \(\beta\). Since \(a>1/2\), Lemma~\ref{lem:half} and the exclusion of \(t=2r\) give \(s>t>2r\). We have
+\[
+           \beta_y=1-a,\qquad \beta_{y+r}=a,\qquad \beta_{y+2r}=1-a .
+\]
+The first two follow from Section~\ref{sec:units} and \eqn{chain}. At \(y+2r\), unit \(r\) supplies \(a\). The lighter label cannot supply a further \(a\), since \(2a>1\) and \(\beta_{2r}\) is binary. Units \(m-r,m\) sample binary weights below \(y\), so these contributions also vanish. Unit zero supplies \(1-a\).
+
+At totals \(2y+r,2y+2r\) the units \(0,r\) both contribute, since the weights at \(2y,2y+r,2y+2r\) are positive by \eqn{divide} and \eqn{q2r} with \(j=2\). At \(2y+r\) the lighter label also supplies \(a^2\). Hence
+\[
+                  0<\beta_{2y}\le1-a^2<1-a+a^2.
+\]
+The last expression is the weight the units must supply at \(2y\), so at least two contribute there too.
+
+The six labels are distinct, since \(n\ge4m\) by \(AB=NH\) and the largest distances sum to \(m+4r<2m\). Thus each end adds at least \(2-a\) to \(B(1)\) in \eqn{mass}. Using \(a<3/5\), we get
+\[
+        \lambda\ge\frac{1369}{4+a}+2(2-a)>
+              \frac{1369}{4+3/5}+\frac{14}{5}>300 .
+\]
+For the remaining cases we bound the cancellation in \(N(1)\) without determining the minimal polynomial.
+
+\subsection{Keeping only the units below the lighter label}
+
+The first four terms of \(N(1)\) are \(q^d,q^{d-1},q^{d-2},q^{d-3}\). We need to keep the later terms from cancelling too much of this sum. To bound \(e_j\), multiply \eqn{ratio} by \(G(x^t/U)\) to get
+\begin{equation}\label{eq:compareG}
+                  J G(x^t/U)=C G(x^s/U).
+\end{equation}
+Read degree \(jt\). The term with \(e_j\) contributes \(e_j\) on the left and nothing on the right. We can first multiply both sides by any series with constant term one and this remains true.
+
+How can we limit the contributions from the earlier \(e_i\)? Multiplying by \(U^{j-2}\) leaves \(U^{j-2-i}\) for \(i\le j-2\). Each copy of \(U\) costs a factor of \(q\) in a bound on a coefficient, since it adds \(q\) translates. When at least three copies remain, we can save a factor of eight by keeping only the units below \(t\) in three of them. Indeed, write
+\[
+ V=\sum_{\substack{u\in\units\\u<t}}x^u,\qquad
+ Y=U-V,\qquad v=V(1),\quad h=Y(1).
+\]
+Every unit below \(t\) reflects to one above \(t\), so \(v\le q/2\). The price of the replacement is that we must deal with negative powers of \(U\) in the last few terms. They occur at indices so small that we can bound them using the original dice.
+
+For \(P=C,J\) and \(k\in\Z\), put
+\[
+                  D_k(P)=U^k(V/U)^3P.
+\]
+Our multiplier is \(U^{j-2}(V/U)^3\). For \(5\le j\le d\), equation~\eqn{compareG} gives
+\begin{equation}\label{eq:filtered}
+ e_j=\sum_{i=0}^{j-1}e_i
+ \left(\coef{jt-is}D_{j-2-i}(C)-\coef{(j-i)t}D_{j-2-i}(J)\right).
+\end{equation}
+With \(k=j-2-i\), both indices are at most \((k+2)t\). The second is exactly \((k+2)t\).
+
+\begin{lemma}\label{lem:cost}
+The absolute value of the difference in parentheses in \eqn{filtered} is at most
+\[
+\begin{array}{c|ccccc}
+      k& -1&0&1&2&\ge3\\ \hline
+      \text{bound}&1&2&q+2h&q^2-vh&q^k/8 .
+\end{array}
+\]
+If the difference for \(k=0\) has absolute value two, the one for \(k=-1\) vanishes.
+\end{lemma}
+
+\begin{proof}
+For \(k\ge3\), \(D_k(P)=U^{k-3}V^3 P\). Both coefficients lie between zero and \(q^{k-3}v^3\le q^k/8\). We next explain how to deal with the divisions in the four remaining columns.
+
+Below \(t\) both \(C/U\) and \(J/U\) agree with \(B\), whose coefficients there are binary. Consequently, for \(w<2t\),
+\begin{equation}\label{eq:tailunit}
+    \coef{w} YP/U=\coef{w}YB\ \in\ \{0,1\},\qquad
+    0\le\coef{w}YB\le P_w\qquad(P=C,J).
+\end{equation}
+For \(C\) this follows from \(C=UB+a x^t B\), since each term of \(Y\) starts after \(t\). For \(J\), equation~\eqn{ratio} gives
+\[
+                     J_w=c_w-b_{w-t}+b_{w-s}\qquad(w<2t).
+\]
+The only possible loss is when \(b_{w-t}=1\). Then the total \(w\) already receives \(a>0\), so the integer \(\coef{w}YB\) must vanish. This proves \eqn{tailunit}.
+
+\smallskip
+\noindent\textit{For \(k=-1\),} the factor \((V/U)^3=(1-Y/U)^3\) has no effect through degree \(t\). The first index in \eqn{filtered} is less than \(t\), so its coefficient is binary. The second coefficient is \(\coef{t}J/U=0\), since \(\coef{t}C/U=b_t+a=1\) and \eqn{ratio} subtracts one there.
+
+\smallskip
+\noindent\textit{For \(k=0\),} through degree \(2t\) we have
+\[
+                     D_0(P)=P-3YP/U .
+\]
+Below \(2t\) the coefficients are in \(\{-2,0,1\}\) by \eqn{tailunit}. The second coefficient in \eqn{filtered} is zero. Indeed \(J_{2t}=0\) by the proof of Lemma~\ref{lem:second}, and \(\coef{2t}YJ/U=\coef{2t}YB=0\) since \(a b_t>0\). This proves the bound of two.
+
+The two columns just considered use related indices. Put \(w=2t-(j-2)\delta<2t\). The first indices for \(k=-1,0\) are \(w-s,w\), so the differences are respectively
+\[
+               b_{w-s},\qquad c_w-3\coef{w}YB .
+\]
+If the latter is \(-2\), then \(c_w=\coef{w}YB=1\). Total \(w\) is full from \(Y\) alone, forcing \(b_{w-t}=0\). Thus \(J_w=1+b_{w-s}\) is binary, and \(b_{w-s}=0\).
+
+\smallskip
+\noindent\textit{For \(k=1\),} through degree \(3t\) we have
+\[
+                  D_1(P)=VP+Y(-2P+3YP/U).
+\]
+The outside \(Y\) samples the parentheses only below \(2t\). There each coefficient lies in \([-2,1]\) by \eqn{tailunit}. Hence both coefficients of interest lie in \([-2h,v+h]\), an interval of length \(q+2h\).
+
+\smallskip
+\noindent\textit{For \(k=2\),} use the exact identity
+\[
+                  D_2(P)=V^2P-VYP+Y^2(P-YP/U).
+\]
+Through degree \(4t\), the last parentheses are sampled only below \(2t\), where their coefficients are binary. Thus the interval is \([-vh,v^2+h^2]\), of length \(q^2-vh\).
+\end{proof}
+
+\subsection{How far the estimate reaches}\label{sec:recurrence}
+
+We compare each term of \(N(1)\) with the sum of the first four. Put
+\[
+ M=1+q^{-1}+q^{-2}+q^{-3},\qquad z_i=\frac{|e_i|}{q^i M}.
+\]
+Thus \(z_0+z_1+z_2+z_3=1\). At \(4t\), \eqn{E} gives \(E_{4t}=1-e_4\), including zero if the first departure comes later. This coefficient is a sum of \(q\) differences of binary digits plus \(1-J_{4t-s}\), since \(c_{3t}=1\). Hence
+\[
+              |e_4|\le q+1,\qquad z_4\le\frac{1}{q(q^2+1)}\le\frac1{68}.
+\]
+
+Divide the bounds in Lemma~\ref{lem:cost} by \(q^{j-i}=q^{k+2}\). For \(k=1,2\) the respective bounds become
+\[
+          \frac{q+2h}{q^3}\le\frac18,\qquad
+          \frac{q^2-vh}{q^4}\le\frac3{64}.
+\]
+Both are equalities for \(q=4\), since \(v=h=2\). For \(q\ge5\) use \(3/q^2\) and \(1/q^2\), respectively. The first two columns cannot both attain their largest absolute values. According as the second has absolute value at most one or equal to two, we get the two alternatives in
+\begin{equation}\label{eq:majorant}
+ z_j\le \max\left\{\frac{z_{j-1}}4+\frac{z_{j-2}}{16},\frac{z_{j-2}}8\right\}
+          +\frac{z_{j-3}}8+\frac{3z_{j-4}}{64}+\frac1{128}\sum_{i=0}^{j-5}z_i
+                   \qquad(5\le j\le d).
+\end{equation}
+
+One linear recurrence suffices for all \(q\). Start at
+\[
+ (R_0,R_1,R_2,R_3)=\frac1{85}(64,16,4,1),\qquad R_4=\frac1{68},
+\]
+and take equality in \eqn{majorant} with the \emph{first} alternative. This works because \(R_4\ge R_3/4\) and each subsequent \(R_j\) includes \(R_{j-1}/4\). Thus \(R_{j-1}\ge R_{j-2}/4\), exactly what makes the first alternative at least as large as the second.
+
+We claim \(z_j\le R_j\) for \(4\le j\le d\). For the initial four entries, \(z_1=1/(q+1+q^{-1}+q^{-2})\) decreases for \(q\ge4\), as do \(z_2,z_3\). Their lost mass goes to \(z_0\), which has the smallest multiplier among those four in \emph{both} alternatives of \eqn{majorant}. Indeed the second omits only \(z_{j-1}\), whose index is at least four. Replacing the first four entries by \(R_0,\ldots,R_3\) can therefore only increase each bound. Induction handles all later entries.
+
+Put \(T_j=1-\sum_{i=4}^j R_i\). By the triangle inequality,
+\begin{equation}\label{eq:remainder}
+      N(1)\ge q^d M T_d .
+\end{equation}
+Only two evaluations are needed. Iteration gives
+\[
+       T_8=\frac{19781}{21760}>\frac45,\qquad
+       T_{51}=\frac{75744441741620292828511963059}
+                  {6734393813712468695451235778560}>\frac1{100}.
+\]
+To check the arithmetic, start the last sum in \eqn{majorant} at \(R_0\) for \(j=5\), then add \(R_{j-4}\) after each step. The file \texttt{checks/check\_mass.py} also computes these fractions exactly.
+
+Since \(T_j\) decreases and \(q^d/(q+1)\) increases with \(q\), \eqn{mass} and \eqn{remainder} give
+\[
+ \lambda>\frac{q^d}{q+1}T_d>
+ \begin{cases}
+   \dfrac45\cdot\dfrac{5^5}{6} & d=5,\ q\ge5,\\[4pt]
+   \dfrac45\cdot\dfrac{4^6}{5} & 6\le d\le8,\\[4pt]
+   \dfrac1{100}\cdot\dfrac{4^9}{5} & 9\le d\le51 .
+ \end{cases}
+\]
+All three bounds exceed 300. Together with the four-unit quintic this proves \(\lambda\ge301\) through degree~51.

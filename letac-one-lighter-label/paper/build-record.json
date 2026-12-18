@@ -1,0 +1,24 @@
+{
+  "source": "paper/letac-one-lighter-label.tex",
+  "source_sha256": "1faa5347b054bf5f329702b084bfae9ef9cbceeb6157381b20fd6c5843890790",
+  "tex_inputs_sha256": {
+    "paper/coefficients.tex": "dc502ab553ca03b8596818d71465e2f7a9d671ac2da04c589a3a659cf06d4ed2",
+    "paper/end-gaps.tex": "c7398e2aee2e71259a2c3423077c1ae8fd62dbc30e2de260456f79900f045c90",
+    "paper/letac-one-lighter-label.tex": "1faa5347b054bf5f329702b084bfae9ef9cbceeb6157381b20fd6c5843890790",
+    "paper/mass.tex": "c746dba3aad1bb6b434782dd685449229951a68305d54c32f2d08d298c1e4591",
+    "paper/positions.tex": "414e171a8b68a8bcb1fe4c5db53ab1742f762bba20c07184d117bdb4bfd49479",
+    "paper/progression.tex": "80509302c91bad42273077e883d848ed01233b07efc13721511c263313631bae",
+    "paper/references.tex": "c0687d28a8d9638690273bb60ae3405d76770a060819184ad6efbe37d927a082",
+    "paper/units.tex": "16c3d95ae98ee8863f3e91acf493aaf56a21625c7fe309541c069845f921d949",
+    "paper/values.tex": "0b5d150392d031acd085a9cb2859fab6b0584352cc6ee2dac6e25539346a4231"
+  },
+  "figure_sha256": "eab9c5b2a3c3f6ceb8d98e45f109541572fe0dcaffbf803befc2e32184c9a917",
+  "pdf": "output/pdf/letac-one-lighter-label.pdf",
+  "pdf_sha256": "1e984fc521f2a07a1e30218a374f664f539519ff168cf95f2dfafcd7d697c64c",
+  "verification_archive": "output/pdf/letac-one-lighter-label-checks-v1.zip",
+  "verification_archive_sha256": "386a6e4d1b37238dd2760ad9129e1ff0846161cd6e01fe27c1ce747a80af01e3",
+  "pages": 20,
+  "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "unresolved_references": false,
+  "overfull_boxes": false
+}

@@ -1,0 +1,167 @@
+\section{The first two coefficients}\label{sec:first}
+
+By symmetry \(N^*=U^dG(x^s/U)\). Set \(F=1/G\), expanded at zero. The exact comparison of our two binary polynomials is
+\begin{equation}\label{eq:ratio}
+     J=C F(x^t/U)G(x^s/U).
+\end{equation}
+A new coefficient \(e_j\) first affects the forward factor \(F(x^t/U)\) at \(jt\), and the reversed factor \(G(x^s/U)\) only later, at \(js\). This separation gives the first coefficient \(e_1\). To reach \(e_2\) we will use all the totals \(t+u\) at once.
+
+\subsection{Two useful sets of coefficients}
+
+At multiples of \(t\) we know that
+\begin{equation}\label{eq:ones}
+        b_{ht}>0,\qquad c_{ht+u}=1
+        \quad(0\le h<d,\ u\in\units).
+\end{equation}
+As in Baravelli \cite[\S2]{baravelli}, \(\coef{ht}P_h=1\) since \(U(0)=H(0)=1\). Thus \eqn{coords} gives \(b_{ht}\ne0\), and positivity gives the second assertion by \eqn{full}.
+
+Going backwards from the first positive unit \(r\), we have
+\begin{equation}\label{eq:zeros}
+                    c_{r-jt}=0\qquad(j\ge1).
+\end{equation}
+Start with \(b_{r-t}=0\) from \eqn{zero}. Whenever \(i<r\) and \(b_i=0\), we have \(c_i=a b_{i-t}<1\), forcing both \(c_i\) and \(b_{i-t}\) to vanish. Iterating proves \eqn{zeros}. In particular \(r\) is not a multiple of \(t\). Symmetry and the presence of at least three units give \(r\le m/2<s\).
+
+\begin{lemma}\label{lem:trace}
+We have \(e_1=1\) and \(d\ge3\).
+\end{lemma}
+\begin{proof}
+At degree \(t\), \eqn{ratio} gives \(J_t=1-e_1\), so \(e_1\in\{0,1\}\). If \(e_1=0\), let \(k\) be the first index with \(2\le k<d\) and \(e_k\ne0\). Such an index exists, since otherwise the minimal polynomial at \(a\) would give \(|e_d|=a^d<1\). Now \(F(z)\) starts with \(1-e_k z^k\), so \(J_{kt}=1-e_k\) by \eqn{ones}. This forces \(e_k=1\).
+
+Move on by \(r\) positions. The coefficient of \(x^r\) in \(C/U^k\) is \(c_r-kc_0=1-k\) because the first positive term of \(U\) is \(x^r\). Thus the same term of \(F\) that just subtracted one now adds \(k-1\). More precisely,
+\[
+                     J_{kt+r}=1-(1-k)+c_{r-k\delta}.
+\]
+To check the formula, later terms of \(F\) use coefficients of \(C/U^j\) at indices \(r-(j-k)t<r\). These vanish by \eqn{zeros}. The \(k\)th term of \(G\) uses index \(r-k\delta<r\), and all later terms start too late since \(s>r\). Mixed terms start at \(kt+ks>kt+r\). The displayed coefficient is at least two, a contradiction. So \(e_1=1\). If \(d=2\), we would have the integer \(e_2=a-a^2\) strictly between zero and one.
+\end{proof}
+
+\subsection{Adding the inequalities at a translate of the units}
+
+The key consequence of symmetry is the identity
+\begin{equation}\label{eq:sum}
+            \sum_{u\in\units} L_{v+u}=\coef{m+v} UL
+\end{equation}
+for any polynomial \(L\). Indeed the coefficient on the right adds \(L_{v+m-u}\), and reflection permutes the units. At every total \(t+u\) we already have \(c_{t+u}=1\), so \(J-C\) can only decrease the weight there. But this change combines two effects. We removed the lighter terms from the original product of conjugates and put in their reversals. We want to sum only the second effect.
+
+The common part of the two products is \(U^dH=UP_0\). To subtract it from \(C\), take the coordinate along \(q_0=1\) in \(C=UB+a x^t B\). This leaves \(UP_0\) from the first term. At \(t+u\) the second term vanishes for every positive unit \(u\), since \(b_u=0\). Thus the common part already supplies one at those totals.
+
+Let \(\sigma(b)\) be the \(q_0\) coordinate of \(ab\) in \eqn{coords}. The basis is useful because multiplying by \(a\) picks out the next coefficient of \(G\). With \(q_d=0\), the identity \((1+az)\sum_{j<d}q_jz^j=G(z)\) gives
+\begin{equation}\label{eq:sigma}
+       a q_j=e_{j+1}-q_{j+1},\qquad \sigma(q_j)=e_{j+1}\qquad(0\le j<d).
+\end{equation}
+Write \(S_i=\sigma(b_i)\) and \(S=\sum_i S_i x^i\). The coordinate calculation and the formula for \(P_j\) give
+\begin{equation}\label{eq:rec}
+       UP_0=C-x^t S,\qquad UP_j=x^tP_{j-1}\quad(1\le j<d).
+\end{equation}
+The part contributed by the reversed lighter terms is
+\begin{equation}\label{eq:extra}
+       K=J-UP_0=\sum_{j=1}^d e_j x^{t+j\delta}P_{j-1},
+       \qquad J=C-x^t S+K .
+\end{equation}
+Indeed the \(j\)th summand on the right is \(e_j x^{js} U^{d-j}H\). In particular it starts at \(js\) if \(e_j\ne0\).
+
+\begin{lemma}\label{lem:second}
+We have \(e_2=1\), \(d\ge4\), \(b_{t-\delta}=0\) and \(K_{t+u}=0\) for every \(u\in\units\).
+\end{lemma}
+\begin{proof}
+For each positive unit \(u\), we know \(c_{t+u}=1\) and \(b_u=0\). Thus \(K_{t+u}=J_{t+u}-1\le0\). Also \(K_t=0\), since \(K\) starts at \(s>t\). If the sum in \eqn{sum} vanishes, so does each term.
+
+Since \(b_t=q_1=1-a\), equation~\eqn{sigma} gives
+\[
+       \sigma(1)=1,\qquad \sigma(a)=1-e_2,\qquad S_t=\sigma(1-a)=e_2 .
+\]
+Write \(p_i=\coef{i}P_0\), \(\ell_i=\coef{i}P_1\) and \(y=t-\delta<t\). Below \(t\) we have \(p_i=b_i\) by \eqn{coords}. At degree \(m+t=2t+s<3s\) only the first two terms of \(UK\) can contribute. Equations \eqn{rec} and \eqn{extra} give
+\begin{align}
+ 0\ \ge\sum_{u\in\units}K_{t+u}
+     &=\coef{2t}UP_0+e_2\coef{2t-\delta}UP_1 \notag\\
+     &=1-e_2+e_2 b_y .\label{eq:sum1}
+\end{align}
+If \(b_y=1\), the right side is one. Thus \(b_y=0\), and \(e_2\ge1\). Now at \(2t\) only the first term of \(K\) can enter, and \(K_{2t}=p_y=0\). We get \(J_{2t}=1-e_2\), forcing \(e_2=1\). Equality in \eqn{sum1} makes every summand zero. Degree three would give \(e_3=a^3-a^2+a\), strictly between zero and one.
+\end{proof}
+
+\section{The third coefficient from opposite ends}\label{sec:third}
+
+We next sum at \(2t+u\). This time the third term of \(K\) can enter, and its coefficient involves an integer of unknown sign. We will control that sign by going backwards in steps of \(\delta\). The resulting sum gives \(e_3\ge1\). To get \(e_3\le1\), we start at the other end of the dice.
+
+\subsection{Two integer coordinates}
+
+Recall that \(p_i,\ell_i\) are the coefficients of \(P_0,P_1\). Below \(2t\) only these two polynomials can enter \eqn{coords}. Since \(\sigma(1)=\sigma(1-a)=1\), we have
+\begin{equation}\label{eq:two}
+       b_i=p_i+(1-a)\ell_i,\qquad S_i=p_i+\ell_i=b_i+a\ell_i
+       \qquad(i<2t).
+\end{equation}
+At the same time we can follow \(K\) using just these two coordinate polynomials. Put \(R_i=p_i+\ell_{i-\delta}\). As \(3s>t+m\), \eqn{extra} gives
+\begin{equation}\label{eq:twoK}
+      K_{t+i}=R_{i-\delta},\qquad
+      J_{t+i}=c_{t+i}-S_i+R_{i-\delta}\qquad(i\le m).
+\end{equation}
+In particular, if \(i\le m\) and \(b_i>0\) then \(c_{t+i}=1\), so \(R_{i-\delta}\le S_i\).
+
+To see which indices matter, reflect a positive unit \(u\) to \(m-u\). The zeros in Lemma~\ref{lem:second} now give
+\[
+                     0=K_{t+m-u}=R_{2t-u}.
+\]
+At the next translate we will need bounds on sums of the two coordinates at just these indices. We first show how a zero of \(R\) controls their signs.
+
+\begin{lemma}\label{lem:descent}
+If \(i<2t\) and \(R_i\le0\), then \(\ell_i\ge0\).
+\end{lemma}
+\begin{proof}
+Suppose \(\ell_i<0\). Then \(b_i>0\) since a zero weight would have all coordinates zero. By \eqn{two}, \(p_i>0\) and the integer \(S_i=b_i+a\ell_i\) is strictly less than one. Thus \(S_i\le0\). We now have
+\[
+      \ell_{i-\delta}=R_i-p_i<0,\qquad
+      R_{i-\delta}\le S_i\le0 .
+\]
+This reproduces both hypotheses of the contradiction at \(i-\delta\). Eventually the index is negative, where every coordinate vanishes.
+\end{proof}
+
+\subsection{The lower bound}
+
+For every positive unit \(u\), apply Lemma~\ref{lem:descent} to \(R_{2t-u}=0\). It gives \(\ell_{2t-u}\ge0\), whence \(S_{2t-u}\ge0\). Also \(b_{2t-u}<1\), as the total \(2t\) already receives \(a b_t>0\). The integer \(p_{2t-u}=b_{2t-u}-(1-a)\ell_{2t-u}\) is therefore nonpositive. From \(R_{2t-u}=0\) we conclude \(\ell_{2t-u-\delta}\ge0\).
+
+In each of the following sums it is the term at \(u=0\) that we want to bound. First,
+\[
+ \ell_{2t-\delta}\le\coef{2t-\delta}UP_1=p_{t-\delta}=0.
+\]
+By \eqn{two} this gives \(X:=p_{2t-\delta}\ge0\). Next,
+\begin{equation}\label{eq:Sbound}
+     S_{2t}\le\coef{2t}US=\sigma(1-a b_t)=e_3 .
+\end{equation}
+Indeed, \(\coef{2t}UB=1-a b_t=1-a+a^2=q_2\), and \(\sigma(q_2)=e_3\) by \eqn{sigma}.
+
+We are ready to add at \(2t+u\). For \(u>0\) in \(\units\), Lemma~\ref{lem:chain} gives \(b_{t+u}\in\{0,a\}\). Both have \(\sigma\) coordinate zero. Since \(c_{2t+u}=1\), this gives \(K_{2t+u}\le0\). Also \(K_{2t}=0\). This time \(m+2t=3t+s<4s\), and \eqn{sum} yields
+\begin{align}
+    0\ \ge\sum_{u\in\units} K_{2t+u}
+    &=\coef{3t}UP_0+\coef{3t-\delta}UP_1+e_3\coef{3t-2\delta}UP_2 \notag\\
+    &=1-S_{2t}+X+e_3 W,\qquad W:=\ell_{2t-2\delta}.
+       \label{eq:sum2}
+\end{align}
+Here \(c_{3t}=1\) by \eqn{ones}, since \(d\ge4\). Equation \eqn{twoK} at \(i=2t\) also gives \(X+W\le S_{2t}\), because \(b_{2t}>0\).
+
+If \(e_3\le0\), we have \(W\le S_{2t}-X\le0\) by \eqn{Sbound}. Thus \(e_3W\ge0\), making the right side of \eqn{sum2} at least one. This proves \(e_3\ge1\).
+
+\subsection{The upper bound}
+
+Reflect both dice and use primes for their new coefficients and coordinate polynomials. The unit polynomial stays fixed. The distances \(t,s\) exchange places, so the shift \(\delta=s-t\) changes sign in the coordinate formulas. In particular \(N\) becomes \(N^*\), \(H\) becomes \(H^*\), and the new comparison polynomial is \(N H^*=J^*\). The two-coordinate formula \eqn{two} holds for \(i<2s\). The first two terms in the reflected version of \eqn{extra} now start at \(t,2t\), so
+\begin{equation}\label{eq:back}
+           (J^*)_{t+i}=c'_{t+i}-S'_{i-\delta}+p'_i+\ell'_{i+\delta}
+                  \qquad (i<2t).
+\end{equation}
+
+We claim that \(\ell'_j\le1\) for \(j<2t+\delta\). Induct upwards from the zero coefficients at negative indices. For \(j\ge0\) put \(i=j-\delta\). Knowing \(\ell'\le1\) at the smaller indices \(i\) and \(i-\delta\) gives
+\[
+ p'_i=b'_i-(1-a)\ell'_i>-1,\qquad
+ S'_{i-\delta}=b'_{i-\delta}+a\ell'_{i-\delta}<2.
+\]
+By integrality \(p'_i\ge0\) and \(S'_{i-\delta}\le1\). If the latter coordinate is positive then \(b'_{i-\delta}>0\), so \(c'_{t+i}=1\) because \(t+i=s+i-\delta\). Thus \eqn{back} gives \(\ell'_j\le(J^*)_{t+i}\le1\).
+
+At \(i=2t\) the same estimates give \(c'_{3t}-S'_{2t-\delta}+p'_{2t}\ge0\). Now \(\ell'_{2t+\delta}=\ell'_m=0\), since \(b'_m=0\) by fullness at \(m\). Exactly one new term enters \eqn{back}, namely \(e_3\coef{2s}P'_2=e_3\). Hence \(1\ge(J^*)_{3t}\ge e_3\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:structure}]
+We have \(e_1=e_2=e_3=1\). Degree four would give \(e_4=a-a^2+a^3-a^4\) strictly between zero and one. Thus \(d\ge5\). Lemmas~\ref{lem:symmetry} and~\ref{lem:chain} give the assertions about the units.
+\end{proof}
+
+We retain one more consequence of the two sums. With \(e_3=1\), \eqn{Sbound} and \eqn{sum2} give
+\begin{equation}\label{eq:W}
+                W=\ell_{2t-2\delta}\le S_{2t}-1-X\le0 .
+\end{equation}
+This sign will exclude the equality case for an arithmetic progression.

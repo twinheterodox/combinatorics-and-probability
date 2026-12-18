@@ -1,0 +1,27 @@
+\Needspace{10\baselineskip}
+\section{Counting from both ends in degree 52 and above}\label{sec:positions}
+
+At degree 52 the lower bound in \eqn{remainder} becomes negative. By then \eqn{divide} locates enough lighter labels if we count from both ends. A weight such as \(1-a\) can occur at both ends and still give two labels. We need only check how far the two lists of positions can overlap.
+
+Use \(y=t\) on the left and \(y=s\) on the right. From each end take the distances
+\begin{equation}\label{eq:basic}
+       jy,\ jy+r\quad(1\le j\le d-1),\qquad
+       jy+2r\quad(2\le j\le d-2).
+\end{equation}
+Section~\ref{sec:values} gives the first two positions for each \(j\). At offset \(2r\) the coefficient of \((-a)^j\) is positive by \eqn{q2r}, since \(c_{2r}=1\) if \(2r\) is a unit, and likewise from the right. The degree may reach \(j+1\) but no higher, since \(2r<2y\). This explains the cutoff \(j=d-2\). Each weight is again irrational and strictly between zero and one.
+
+The offsets \(0,r,2r\) have distinct residues modulo \(y\), since \(y>r\) and \(y\ne2r\). Thus each list has \(2(d-1)+d-3\) distinct distances. Its largest is \((d-1)y+r\), since \((d-2)y+2r<(d-1)y+r\).
+
+For the lists to meet, a left and a right distance must add to \(n=\deg B\). The two largest distances sum to \((d-1)m+2r\). In fact
+\[
+                  n=(d-1)m+L,\qquad L=\deg H\ge2r .
+\]
+The equality follows from \(AB=NH\) and \(\deg N=dm\). Since \(t>r\), \(N\) begins with \(1+dx^r\). Thus \(H_r=c_r-d=1-d<0\). At the other end \(N^*\) also begins with \(1+dx^r\), since \(s>r\). Below \(r\), the coefficients of \(H^*\) therefore agree with the binary coefficients of \(C^*\). The negative coefficient \(H_r\) must lie at distance \(L-r\ge r\) from that end.
+
+\begin{proof}[Conclusion of the proof of Corollary~\ref{cor:partner}]
+Only the two largest distances can represent a common label. Thus for \(d\ge52\),
+\[
+                \lambda\ge2\big(2(d-1)+d-3\big)-1=6d-11\ge301.
+\]
+Section~\ref{sec:mass} gives the same lower bound through degree 51. The two endpoints of the second die are units, bringing the total to at least 303 labels. Section~\ref{sec:values} gives the eleven distinct probabilities below the maximum.
+\end{proof}

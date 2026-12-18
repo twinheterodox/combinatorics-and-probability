@@ -1,0 +1,122 @@
+\section{A lighter label in an end gap}\label{sec:end}
+
+The units may now be irregularly spaced. By symmetry, three units form an arithmetic progression, so Theorem~\ref{thm:progression} leaves at least four units. By Lemma~\ref{lem:chain} we have \(u_j\ge jr\) and \(m\ge3r\). Recall that \(t<s\). It suffices to exclude \(t<r\), since the two end gaps have length \(r\).
+
+The cancellation in \eqn{cancel} is no longer available. Instead we will use \eqn{read} at \(kt+r\) alone. Its absolute value is at least \(k-2\), so many of the coefficients in \(U(J-C)\) must change in the same direction. We first show why a decrease from one to zero can be expensive. For a range of indices it requires a weight greater than \(1/2\) on the second die. All such weights in our comparison contribute to the \emph{same} total.
+
+\subsection{When a contribution exceeds half}
+
+We give the first estimate in a slightly larger range for use in Section~\ref{sec:values}.
+
+\begin{lemma}\label{lem:half}
+If \(t<2r\), then \(b_{2t}=1-a+a^2\) and \(a<1/2\).
+\end{lemma}
+\begin{proof}
+At total \(2t\), the lighter label contributes \(a(1-a)>0\). Every unit \(u\ge2r\) samples an index \(2t-u<t\), where the weight is binary. The remaining positive unit \(r\) also samples a binary weight. For \(t<r\) this is immediate. If \(r<t<2r\), then \(b_{t-r}=0\) by the equation at \(t\). At \(2t-r\) the lighter label therefore contributes zero, and every positive unit samples an index at most \(2t-2r<t\). This proves that \(b_{2t-r}\) is integral in this case too.
+
+The binary contributions from positive units at \(2t\) must all vanish. Thus \(b_{2t}=1-a+a^2\). At \(2t+r\), the unit \(r\) and the lighter label \(t\) together supply
+\[
+                 b_{2t}+a b_{t+r}=1-a+2a^2\le1
+\]
+by \eqn{chain}. Hence \(a\le1/2\), and equality is impossible for an algebraic integer.
+\end{proof}
+
+Assume \(t<r\) for the rest of the section. Write
+\[
+         h=k-1\ge3,\qquad Z=J-C,\qquad T=C/U,\qquad D=J/U .
+\]
+Both quotients are integer power series. A one in \(T\) can be thought of as adding a copy of the unit pattern to \(C\). This interpretation relies on nonnegativity, which we need only near the start.
+
+\begin{lemma}\label{lem:early}
+For \(i<2r+t\) the coefficient \(T_i\) is binary and
+\[
+                T_i=1\quad\Longrightarrow\quad b_i=1-a b_{i-t}>1/2.
+\]
+Also \(D_i\ge0\) for \(i<\min(kt,2r+t)\).
+\end{lemma}
+\begin{proof}
+Below \(t\), \(T\) and \(B\) agree. For \(i<r+t\) every positive unit samples this range. Subtracting these contributions in \(C=UT\) and in \eqn{full} gives
+\[
+             T_i=c_i-\sum_{u\in\units,\ u>0}T_{i-u}
+                  =b_i+a b_{i-t}.
+\]
+Thus \(T_i\) is binary, a zero forces \(b_i=0\), and a one forces \(b_i>1/2\) by Lemma~\ref{lem:half}.
+
+For \(i<2r+t\) all positive units now sample the range below \(r+t\). At most one of the sampled \(T_{i-u}\) can be one, because two corresponding weights greater than \(1/2\) would overfill total \(i\). If there is one, \(c_i=1\) and \(T_i=0\). Otherwise all sampled weights vanish, so again \(T_i=c_i=b_i+a b_{i-t}\). This proves the assertions about \(T\).
+
+For \(D\), divide \eqn{ratio} by \(U\). The first mixed term starts at \(m\ge3r\), and \(s>2r\). Thus for \(i<\min(kt,2r+t)\), \eqn{f} gives
+\begin{equation}\label{eq:D}
+       D_i=T_i-\coef{i-t}T/U+\coef{i-s}T/U
+          =T_i-T_{i-t}+T_{i-t-r}+T_{i-s}.
+\end{equation}
+Indeed \(i-t<2r\), \(i-s<r\), and \(1/U\) agrees with \(1-x^r\) below \(2r\) by the smallest-gap property.
+
+The only possible negative term is \(-T_{i-t}\). If \(T_{i-t}=1\), then \(b_{i-t}>0\), giving \(c_i=1\). Moreover \(b_{i-t}=1-a b_{i-2t}\), so fullness at \(i-t\) gives \(b_{i-t-u}=0\) for each positive unit \(u\). Now \(T_{i-u}=1\) would imply \(b_{i-u}=1-a b_{i-u-t}=1\), impossible alongside \(a b_{i-t}>0\) at \(i\). Thus \(T_i=c_i=1\), as needed in \eqn{D}.
+\end{proof}
+
+\subsection{Which coefficients can change?}
+
+Before its first nonzero term at \(kt\), equation \eqn{E} divided by \(U\) gives
+\begin{equation}\label{eq:Z}
+                Z_{t+i}=D_{i-\delta}-T_i\qquad (i<ht).
+\end{equation}
+In this same range \(T_i=S_i\). Indeed \(UP_0=CF(x^t/U)\) by the definition of \(N\). Modulo \(x^{kt}\) this is \(C-x^t T\) by \eqn{f}, and it equals \(C-x^t S\) by \eqn{rec}.
+
+If \(Z_{t+i}>0\), then \(c_{t+i}=0\). This forces \(b_i=0\), hence \(T_i=S_i=0\), and \eqn{Z} gives \(D_{i-\delta}=1\). For changes in the other direction, whenever \(D_{i-\delta}\ge0\) we get
+\begin{equation}\label{eq:negative}
+      T_i\ge0,\qquad
+      Z_{t+i}<0\ \Longrightarrow\ T_i\ge1\qquad (i<ht).
+\end{equation}
+For the first inequality use the preceding argument if \(Z_{t+i}>0\), and \eqn{Z} otherwise. In particular, for \(i<\min(ht,2r+t)\) a negative change forces \(b_i>1/2\).
+
+\subsection{Counting changes at one total}
+
+\begin{proof}[Proof of Theorem~\ref{thm:end}]
+Set
+\[
+       n=kt+r,\qquad x_0=n-s=(h+2)t+r-m,\qquad i_j=ht+r-u_j .
+\]
+The unit \(u_j\) samples the change at \(n-u_j=t+i_j\). A decrease can force a large weight at \(i_j\), and an increase can force a one in \(D\) at \(i_j-\delta=x_0-u_j\). Adding back \(u_j\) shows why the two signs lead us to different totals
+\[
+                  i_j+u_j=ht+r,\qquad (i_j-\delta)+u_j=x_0 .
+\]
+At \(n\), equations \eqn{E} and \eqn{read} give
+\begin{equation}\label{eq:count}
+      -(h-1+J_{r-k\delta}) f_k
+             =1-J_{x_0}+\sum_{j=0}^{p} Z_{t+i_j}.
+\end{equation}
+The one is \(c_{ht+r}\) from \eqn{ones}. Only \(j\le h\) can contribute, since \(u_{h+1}\), if present, is at least \((h+1)r>ht+r\) and \(Z\) vanishes below \(t\). The terms \(j=0,1\) are nonpositive since \(c_n=c_{kt}=1\). For \(j\ge2\) we have \(i_j<ht\), so \eqn{Z} applies.
+
+\smallskip
+\noindent\textit{If \(f_k<0\), we need at least \(h-2\) positive changes.}
+Indeed the left side of \eqn{count} is at least \(h-1\), and \(1-J_{x_0}\) can supply at most one. Each positive change requires \(j\ge2\) and \(D_{x_0-u_j}=1\), so \(u_j\le x_0\). Some such \(j\) must be at least \(h-1\). Consequently
+\[
+              (h-1)r\le m,\qquad
+              (h-1)r\le x_0=(h+2)t+r-m<4r.
+\]
+This leaves only \(h=3,4\).
+
+For \(h=3\), \(m\ge3r\) gives \(x_0<2r+t<3r\). Only \(j=2\) can contribute positively. But \(x_0<kt\) as well, since \(r<s\). Lemma~\ref{lem:early} makes \(D\) nonnegative through \(x_0\), so \(D_{x_0-u_2}=1\) forces \(J_{x_0}=\coef{x_0}UD=1\). We lose the initial one in \eqn{count} and the right side is at most one.
+
+For \(h=4\) we need two positive changes. Since \(x_0<4r\), they must be at \(j=2,3\), giving \(x_0\ge3r\). Thus \(m\le6t-2r<4r\), leaving exactly the four units \(0,r,m-r,m\). The required ones in \(D\) occur at \(x_0-m\) and \(x_0-m+r\). The latter index is less than \(2r\) and at most \(x_0<kt\). All earlier coefficients of \(D\) are nonnegative, so the units \(r,0\) together give \(J_{x_0-m+r}\ge2\).
+
+\smallskip
+\noindent\textit{If \(f_k>0\), we need at least \(h-1\) negative changes.}
+Here \(1-J_{x_0}\ge0\) can only increase the number needed. Among the indices
+\[
+                            j\ge\max(2,h-2)
+\]
+at most one can contribute negatively. For these indices \(i_j<ht\) and \(i_j\le ht+r-(h-2)r<2r+t\), using \((h-1)t<(h-1)r\). Thus \eqn{negative} and Lemma~\ref{lem:early} force \(b_{i_j}>1/2\) for each negative change. Every such weight occurs at total \(i_j+u_j=ht+r\).
+
+Suppose first that \(m\ge(h-1)r\). We will also rule out a negative change at \(j=1\). Put \(y_0=ht-\delta=(h+2)t-m\). Then \(y_0<2r+t\) and \(y_0<kt\). Thus \(D\) is nonnegative through \(y_0\), and \eqn{negative} makes \(T\) nonnegative below \(ht\). Since \(C=UT\), this gives \(T_{ht}\le c_{ht}=1\). Reading \(E/U\) at its first nonzero coefficient yields
+\[
+               J_{kt}=1-T_{ht}+D_{y_0}+f_k\ge1 .
+\]
+It follows that \(J_{kt}=T_{ht}=1\). The term \(j=1\) in \eqn{count} is zero. For \(h\ge4\) this leaves at most \(h-3\) negative terms among \(0,\ldots,h-3\) and at most one more thereafter. For \(h=3\) we have \(ht<2r+t\), so \(b_{ht}>1/2\) already occurs with unit \(r\) at \(ht+r\). It precludes every negative change with \(j\ge2\). In either case we fall short of \(h-1\).
+
+Finally suppose \(m<(h-1)r\). Since \(m\ge3r\), we have \(h\ge5\). There are at most \(h-1\) units, so we need exactly that many, all giving negative changes. In particular \(m\ge(h-2)r\). The last two units \(m-r,m\) sample the indices \(v,v-r\), where \(v=ht+2r-m<ht\). We have
+\[
+            v-\delta=(h+2)t+2r-2m<2r+t,
+\]
+since \(2m\ge2(h-2)r\ge(h+1)r\). Also \(v-\delta<ht<kt\). Lemma~\ref{lem:early} and \eqn{negative} make \(T\) nonnegative through \(v\), with \(T_v,T_{v-r}\ge1\). Now \(c_v=\coef{v}UT\ge2\) from the units \(0,r\) alone. This final contradiction excludes the first gap, and reflection excludes the last.
+\end{proof}

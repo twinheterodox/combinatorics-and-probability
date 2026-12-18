@@ -1,0 +1,64 @@
+\section{Two totals separated by the first gap}\label{sec:progression}
+
+We know the first four terms of \(G\) are \(1+z+z^2+z^3\). How long can the ones continue? If all \(e_j=1\) for \(0\le j<d\), the equation for \(a\) gives
+\[
+             |e_d|=a-a^2+\cdots+(-1)^{d-1}a^d
+                    =a\,\frac{1-(-a)^d}{1+a}<1 .
+\]
+This contradicts \(e_d\in\Z\setminus\{0\}\). Let \(k<d\) be the first index with \(e_k\ne1\). Then \(k\ge4\). Taking reciprocals of the series for \(G\), we get
+\begin{equation}\label{eq:f}
+      F(z)=1-z+\sum_{j\ge k}f_j z^j,\qquad f_k=1-e_k\in\Z\setminus\{0\}.
+\end{equation}
+The advantage of the reciprocal is that the intervening ones become zeros.
+
+As in Baravelli's comparison of the first differing coefficients \cite[\S3]{baravelli}, we use \(C F(x^t/U)=J F(x^s/U)\), which follows from \eqn{ratio}. Multiply by \(U\) and move the constant and linear terms to the left. This gives
+\begin{equation}\label{eq:E}
+ E:=(U-x^s)J-(U-x^t)C
+    =\sum_{j\ge k} f_j U^{1-j}(x^{jt}C-x^{js}J).
+\end{equation}
+We will compare the first coefficient on the right with the one \(r\) places later. So far the spacing of the units is arbitrary.
+
+\begin{lemma}\label{lem:E}
+The coefficients of \(E\) vanish below \(kt\), and
+\begin{equation}\label{eq:read}
+         E_{kt}=f_k,\qquad E_{kt+r}=(2-k-J_{r-k\delta}) f_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Only \(x^{kt}C\) in the first summand can supply the coefficient at \(kt\). At \(kt+r\) it contributes \(f_k\) times
+\(\coef{r}C/U^{k-1}=c_r-(k-1)c_0=2-k\). The corresponding reversed term uses index \(r-k\delta<r\), so its contribution is \(-f_k J_{r-k\delta}\). As in Lemma~\ref{lem:trace}, the later forward terms vanish by \eqn{zeros}, and the later reversed terms start too late.
+\end{proof}
+
+\subsection{Cancellation for equally spaced units}
+
+Suppose now that \(U=1+x^r+\cdots+x^{pr}\). Multiplication by \(U\) adds a row of \(p+1\) coefficients at spacing \(r\). Moving that row forward by \(r\) keeps all but one entry. This is the reason to subtract the two coefficients in \eqn{read}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:progression}]
+Write \(Z=J-C\). Since \((1-x^r)U=1-x^{m+r}\), we have
+\[
+         \coef{kt+r}(1-x^r)UZ=Z_{kt+r}-Z_{kt-m}.
+\]
+In \(E=UZ-x^sJ+x^tC\), the two coefficients from \(x^tC\) cancel by \eqn{ones}. Also \(c_{kt+r}=1\) since \(k<d\). Thus \eqn{read} gives
+\begin{equation}\label{eq:cancel}
+  (1-k-J_{r-k\delta}) f_k
+     =J_{kt+r}-1-Z_{kt-m}-J_{kt+r-s}+J_{kt-s}.
+\end{equation}
+The left side has absolute value at least \(k-1\ge3\). On the right, \(J_{kt+r}-1\) lies in \([-1,0]\), and each of the two differences \(-Z_{kt-m}\) and \(J_{kt-s}-J_{kt+r-s}\) lies in \([-1,1]\). Only \(-3\) is possible. It requires \(k=4\), \(f_4=1\) and \(Z_{4t-m}=1\).
+
+To see why this last change from zero to one is impossible, put
+\[
+                 w=4t-m=2t-\delta,\qquad z=w-s=t-2\delta .
+\]
+We have \(J_w=1\), \(c_w=0\). Since \(w<2t\), the constant and linear terms of \eqn{ratio} give
+\[
+                 1=J_w=c_w-b_{w-t}+b_z .
+\]
+Here \(C/U\) agrees with \(B\) below \(t\). Hence \(b_z=1\), so \(z\ge0\), and fullness at \(z\) gives \(b_{z-r}=0\).
+
+By \eqn{rec}, \(P_1=x^t P_0/U\). Below \(t\), \(P_0\) agrees with \(B\). It follows that the coefficient bounded in \eqn{W} is
+\[
+    W=\ell_{2t-2\delta}=\coef{z}B/U
+      =\coef{z}\frac{(1-x^r)B}{1-x^{m+r}}=b_z-b_{z-r}=1,
+\]
+contrary to \(W\le0\).
+\end{proof}

@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[letterpaper,hmargin=1in,top=.86in,bottom=.93in]{geometry}
+\usepackage{xcolor,needspace,graphicx}
+\definecolor{linkblue}{HTML}{174E83}
+\usepackage[colorlinks,allcolors=linkblue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={One lighter label in Letac's dice problem},pdfauthor={twinheterodox}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\units}{\mathcal U}
+\newcommand{\coef}[1]{[x^{#1}]}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries\LARGE One lighter label in Letac's dice problem}
+\author{twinheterodox\\[-1pt]\small Prepared with Codex}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Letac asked whether two independent finite integer-valued dice must both be fair if all attainable sums are equally likely. We prove that uniformity is impossible when the most likely labels on one die form an arithmetic progression of any length and there is just one less likely label. In any counterexample with one lighter label, we prove that the most likely labels must be symmetric, with at least two on either side of the lighter label. The other die would need at least 303 labels, including at least 301 below its maximum probability. These lighter labels would carry at least eleven distinct probabilities.
+\end{abstract}
+
+\section{Can a second die make the sums uniform?}
+
+A die has 101 equally likely labels
+\[
+                 0,10,20,\ldots,1000
+\]
+and one more label, \(37\), which is less likely. Can we design a second die so that, on rolling the two independently, every attainable total is equally likely? We can choose any finite set of integer labels for the second die and assign them any positive probabilities. We can even choose how much less likely \(37\) is.
+
+\begin{theorem}\label{thm:progression}
+If the most likely labels on one die form an arithmetic progression and there is exactly one less likely label, no independent second die can make the sum uniform on its support.
+\end{theorem}
+
+Around 1969 Letac asked whether uniformity of the sum forces both dice to be fair \cite[\S1]{ghidelli}. Throughout, the two dice are independent random variables with finite integer supports. The labels of a die are the distinct integers it can take. A die is fair if all its labels are equally likely. Gaps in the set of attainable totals are allowed, and we place no bound on how many pairs of labels can give the same total.
+
+What if we change the spacing of the 101 labels? Divide each probability by the largest probability on its own die. Call the result a \emph{weight} and a label of weight one a \emph{unit}. Write \(a\) for the weight of the single lighter label, so \(0<a<1\).
+
+\begin{theorem}\label{thm:structure}
+Suppose that one die has exactly one lighter label and that the sum is uniform on its support. The units are symmetric about the midpoint of that die's range. The first and last gaps between consecutive units are minimal. No consecutive gap equals a difference between nonconsecutive units. The weight \(a\) is an algebraic integer of degree \(d\ge5\) whose monic minimal polynomial begins
+\[
+                  X^d-X^{d-1}+X^{d-2}-X^{d-3}+\cdots .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:end}
+Under the hypotheses of Theorem~\ref{thm:structure}, there are at least two units on each side of the lighter label.
+\end{theorem}
+
+\Needspace{11\baselineskip}
+For instance, the units \(0,9,20,29\) are symmetric. Their gaps \(9,11,9\) differ from both nonconsecutive distances \(20,29\). Yet Theorem~\ref{thm:end} excludes a lighter label at \(8\).
+\begin{center}
+\includegraphics[width=.82\linewidth]{paper/gaps.pdf}
+\end{center}
+Looking only at small totals can be misleading. For \emph{every} \(0<a\le1/2\), a second die can make all attainable totals through \(37=29+8\) equally likely. By then we have tested the sum of the lighter position with every unit. We give the weights in Section~\ref{sec:example}.
+
+Even if the first die has only five labels, its partner would need hundreds.
+
+\begin{corollary}\label{cor:partner}
+Under the hypotheses of Theorem~\ref{thm:structure}, the second die has at least 303 labels. At least 301 have probability strictly below the maximum, and these labels carry at least eleven distinct probabilities.
+\end{corollary}
+
+\subsection{Earlier bounds and the remaining question}
+
+With two units there are three labels. Ghidelli \cite[Theorem~1.2]{ghidelli} treated the labels \(0,2,5\). Baravelli \cite[Theorem~1]{baravelli} proved the full three-label case, which we use here. Long \cite{long-four} proved the case of three equally spaced units by a computer-assisted argument. For \(q\ge3\) equally spaced units with the lighter label in the first gap, his further analysis gives \(a<1/q\) \cite{long-rows}. For \(q\ge3\) we exclude every placement of the lighter label without computation.
+
+When the first die has one lighter label, our earlier result \cite[Theorem~2]{eight} requires at least eight submaximal labels on the second die. Long \cite[\S4]{long-two} showed that they must carry at least four distinct probabilities. The degree bound in Theorem~\ref{thm:structure} raises this count to eight by our earlier coefficient argument \cite[\S3]{values}. Using the spacing in Theorem~\ref{thm:end}, we obtain eleven in Section~\ref{sec:values}. To count labels we use two arguments. At high degree we read coefficients from both ends. At lower degrees symmetry lets us bound the number of lighter labels from below by the total weight of the second die.
+
+Irregular spacing remains open. In the smallest configuration left by the three theorems, the four units have gaps \(r,g,r\) with \(g>r\). The lighter label lies off centre in the middle gap.
+
+\subsection{How the proof works}
+
+Encode each label by a power of \(x\) and its weight by the coefficient. Uniformity makes the product \(C\) of the two polynomials \emph{binary}, meaning that every coefficient is zero or one. Following Baravelli \cite[\S\S1--3]{baravelli}, we reverse an integer divisor of \(C\) to obtain a second binary polynomial \(J\). Each coefficient can change by at most one.
+
+If the pattern of units differs at the two ends, reversal multiplies the first difference by \(d\). This forces symmetry. We can then add the inequalities at a whole translate of the unit set by extracting a single coefficient. Two such sums, together with a comparison from the opposite end, give the three specified coefficients of the minimal polynomial.
+
+The coefficients of the minimal polynomial cannot keep alternating between \(1\) and \(-1\) through the term in \(X\). The first departure from this pattern changes the comparison of \(C\) and \(J\) at two totals separated by the first gap between units. For an arithmetic progression, subtraction cancels all the inner terms. For a lighter label in an end gap, we count how many of these terms can change in the required direction. The key restriction is that two decreases in a certain range would each require a contribution greater than \(1/2\) at the same total.
+
+\input{paper/units}
+\input{paper/coefficients}
+\input{paper/progression}
+\input{paper/end-gaps}
+\input{paper/values}
+\input{paper/references}
+\end{document}

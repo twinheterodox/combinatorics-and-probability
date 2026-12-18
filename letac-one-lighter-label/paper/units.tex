@@ -1,0 +1,115 @@
+\section{What the unit positions force}\label{sec:units}
+
+\subsection{A total with no room left}
+
+Translate the least label of each die to zero. Independence makes the weight of a pair the product of its weights. This divides the probability of every total by the same number. The least total has a single representation, so its weight is at most one. A pair of units gives some total weight at least one. Under uniformity every attainable total must therefore have weight one. Both extreme labels of each die are units, since the greatest total also has a single representation.
+
+Write \(\units\) for the unit positions on the first die, \(m=\max\units\) and \(t\) for its lighter label. With \(b_i\) the weight at \(i\) on the second die, we have
+\[
+ U=\sum_{u\in\units}x^u,\qquad A=U+a x^t,\qquad B=\sum_i b_i x^i,\qquad C=AB.
+\]
+In particular \(0<t<m\), \(b_0=1\) and \(0\le b_i\le1\). We use subscripts for coefficients, with \(c_i=\coef{i}C\), and set missing coefficients, including those of negative index, equal to zero. Our basic constraint is
+\begin{equation}\label{eq:full}
+        c_i=\sum_{u\in\units} b_{i-u}+a b_{i-t}\in\{0,1\}.
+\end{equation}
+Conversely, if \(A\) and \(B\) have nonnegative coefficients and \(AB\) is nonzero and binary, normalizing \(A\) and \(B\) at one gives dice with uniform sum.
+
+We call a total \emph{full} once the contributions already specified add to one. For instance, each \(v\in\units\) is full from the pair \((v,0)\). Thus
+\begin{equation}\label{eq:zero}
+   b_{v-u}=0\quad(u,v\in\units,\ v>u),\qquad b_{v-t}=0\quad(v\in\units).
+\end{equation}
+Successive use of \eqn{full} gives integral, hence binary, \(b_i\) below \(t\). At total \(t\) the lighter label already contributes \(a>0\). Each \(b_{t-u}\) for a positive unit \(u\) is binary and must therefore vanish. This leaves \(b_t=1-a\). If \(m=2t\), the full total \(m\) also receives \(a b_t>0\). We may therefore reflect both dice in the midpoints of their respective ranges to arrange
+\[
+                   s=m-t>t,\qquad \delta=s-t>0.
+\]
+From now on we assume at least three units. Two units would give a trinomial \(A\), which Baravelli's theorem \cite[Theorem~1]{baravelli} forces to be binary. Both factors here are monic and nonnegative, as his theorem requires.
+
+\subsection{Reversing an integer divisor}
+
+The lighter weight need not be rational. Reversing just \(A\) would move its lighter term from \(t\) to \(s\), but we could lose binarity. We need a reversal that keeps the coefficients integral. Baravelli's construction \cite[\S\S1--2]{baravelli} reverses the product of all conjugates of \(A\).
+
+Every root of \(A\) is an algebraic integer since \(C\) is monic and integral. So \(a\), a coefficient of the monic polynomial \(A\), is an algebraic integer. As \(0<a<1\), its degree \(d\) is at least two. Let \(a_1=a,a_2,\ldots,a_d\) be its conjugates, and put
+\[
+ G(z)=\prod_{\nu=1}^d(1+a_\nu z)=\sum_{j=0}^d e_j z^j,\qquad
+ N=\prod_{\nu=1}^d(U+a_\nu x^t)=U^dG(x^t/U).
+\]
+Thus \(e_0=1\), the \(e_j\) are integers and the minimal polynomial of \(a\) is
+\(\sum_{j=0}^d(-1)^j e_j X^{d-j}\). In particular \(e_d\ne0\).
+
+Monic division of \(C\) by \(A\) gives \(B\in\Q(a)[x]\). Conjugating \(AB=C\) shows that every conjugate factor divides \(C\). Two different factors have difference a nonzero multiple of \(x^t\), and both have constant term one. They are relatively prime. Thus \(N\) divides \(C\), and monic division gives \(H=C/N\in\Z[x]\).
+
+For a polynomial \(P\) write \(P^*=x^{\deg P}P(1/x)\). Define
+\[
+                             J=N^* H .
+\]
+Why does \(J\) still have binary coefficients? The reversal argument of Filaseta \cite[Lemma~3]{filaseta}, used here as in \cite[\S1]{baravelli}, preserves two sums. Evaluation at one gives \(J(1)=C(1)\). Also \(JJ^*=CC^*\), whose middle coefficient gives equality of the sums of squares. For \(C\) the sum of squares equals the sum of coefficients. Therefore
+\[
+                         \sum_i J_i(J_i-1)=0.
+\]
+Each summand is nonnegative because \(J_i\) is an integer. This proves binarity.
+
+\subsection{Recovering the unit pattern}
+
+The product of the \(d\) conjugates contains the term \(U^d\). To see the effect at the first place where the two ends disagree, we need to transfer the zeros in \eqn{zero} from \(B\) to the integer polynomial \(U^{d-1}H\).
+
+We adapt the coordinate calculation of Baravelli \cite[\S2]{baravelli} by retaining all \(d\) coordinates of \(B\). Divide \(G(z)\) by \(1+az\). The coefficients of the quotient are
+\[
+       q_j=\sum_{h=0}^j e_{j-h}(-a)^h,\qquad 0\le j<d .
+\]
+For instance, \(q_0=1\) and \(q_1=e_1-a\). In the power basis of \(\Q(a)\) these elements form a triangular array with diagonal entries \((-1)^j\), so they too form a basis. Dividing \(N H\) by \(A\) now gives
+\begin{equation}\label{eq:coords}
+       B=\sum_{j=0}^{d-1}q_j P_j,\qquad
+       P_j=x^{jt}U^{d-1-j}H\in\Z[x].
+\end{equation}
+Thus if \(b_i=0\), all the \(\coef{i}P_j\) vanish. If \(b_i=1\), only \(\coef{i}P_0=1\) survives.
+
+\begin{lemma}\label{lem:symmetry}
+The unit polynomial satisfies \(U^*=U\).
+\end{lemma}
+\begin{proof}
+Suppose the first different coefficient occurs at \(\ell\). Then \(\ell\le m/2<s\). In \(N^*\) every term involving a lighter position starts at or beyond \(s\). Hence, through degree \(\ell\),
+\[
+        J=(U^*)^d H=(U^*/U)^d\, UP_0 .
+\]
+Here and below we expand quotients at zero. All denominators in these expansions have constant term one.
+
+For each earlier unit \(u<\ell\) we have \(b_{\ell-u}=0\). Indeed, if \(\ell\) is a unit, use \eqn{zero} directly. Otherwise \(m-\ell\) is a unit, and so is \(m-u\) by agreement before \(\ell\). Their difference is again \(\ell-u\). By \eqn{coords} this gives \(\coef{\ell}UP_0=U_\ell\), the only possible contribution coming from \(P_0(0)=1\).
+
+Finally \(U^*/U\) first differs from one by \((U^*_\ell-U_\ell)x^\ell\). Raising to the \(d\)th power multiplies that coefficient by \(d\). We obtain
+\[
+                      J_\ell=U_\ell+d(U^*_\ell-U_\ell).
+\]
+This is \(d\) or \(1-d\), both impossible for a binary coefficient.
+\end{proof}
+
+\subsection{A forced chain of contributions}
+
+List the units as \(0=u_0<u_1<\cdots<u_p=m\), and let \(r=u_1\). Consider the totals \(t+u_i\). The pair \((u_i,t)\) supplies \(1-a\) at each. At the first total the lighter label supplies the missing \(a\). At all the others it supplies zero, since \(b_{u_i}=0\) for \(i>0\). Where can the missing \(a\) come from?
+
+\begin{lemma}\label{lem:chain}
+For \(i>j\) we have
+\begin{equation}\label{eq:chain}
+ b_{t+u_i-u_j}=
+ \begin{cases}
+    a & i=j+1,\\
+    0 & i\ge j+2 .
+ \end{cases}
+\end{equation}
+In particular, a consecutive gap cannot occur as a nonconsecutive difference. The first gap \(r\) is a smallest gap.
+\end{lemma}
+\begin{proof}
+Make a matrix \(M_{ij}=b_{t+u_i-u_j}\), recording the contribution of unit \(u_j\) at total \(t+u_i\). Above the diagonal every entry is binary, being taken below \(t\). It must be zero because the diagonal already supplies \(1-a>0\). Remove the diagonal. The remaining row sums are \(0,a,\ldots,a\). For four units this leaves
+\[
+ \begin{array}{c|cccc|c}
+     &0&1&2&3&\text{sum}\\ \hline
+   0 &-&0&0&0&0\\
+   1 &\ast&-&0&0&a\\
+   2 &\ast&\ast&-&0&a\\
+   3 &\ast&\ast&\ast&-&a\\ \hline
+   \text{sum}&a&a&a&0&
+ \end{array}
+\]
+The column sums follow by reflection. Indeed \(u_{p-j}=m-u_j\) by Lemma~\ref{lem:symmetry}, so \(M_{ij}=M_{p-j,p-i}\). For any number of units, row 1 must put all of \(a\) in column 0. This exhausts column 0, forcing row 2 to put its \(a\) in column 1. Continuing gives \eqn{chain}. Equal differences must give equal entries, proving the gap restriction.
+
+If some gap \(g\) were smaller than \(r\), then \(b_{t+g}=a\) and \(b_g=0\) by \eqn{zero}. At total \(t+g\) the lighter label contributes zero, and every positive unit samples a binary coefficient below \(t\). These integers cannot complete \(a\) to one.
+\end{proof}

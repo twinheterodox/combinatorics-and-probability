@@ -1,0 +1,122 @@
+\section{Eleven distinct probabilities below the maximum}\label{sec:values}
+
+We prove Corollary~\ref{cor:partner} in two stages. Here we count distinct weights. Sections~\ref{sec:mass} and~\ref{sec:positions} count the labels carrying them. Our earlier coefficient argument \cite[\S3]{values} produces two weights in each degree \(1,\ldots,d-1\), and a third in some degrees if there is room. Long \cite[\S4]{long-two} used \(d\ge3\) to obtain \(2d-2\ge4\) in the single-label case. Theorem~\ref{thm:structure} raises this to eight. We will get ten values by reading one more position in suitable degrees. For the eleventh we sometimes have to distinguish two cubics with the same leading coefficient.
+
+\subsection{Reading from one end}
+Theorem~\ref{thm:end} gives \(r<t<s\). Neither \(t\) nor \(s\) is a difference of units, since \(b_t=b'_s=1-a>0\) and \eqn{zero} applies at both ends. In particular neither equals \(2r\), since the other would be \((m-r)-r\). If \(2r\) is a unit, the same reasoning excludes \(s=3r\), since then \(t=(m-r)-2r\).
+
+We can read from either end. For now call the distance to the lighter label \(t\) in the chosen orientation. Expand
+\begin{equation}\label{eq:divide}
+      B=\frac{C}{U+a x^t}=\sum_{j\ge0}(-a)^j x^{jt}\frac{C}{U^{j+1}},
+      \qquad Q_j(v):=\coef{v}C/U^{j+1}.
+\end{equation}
+For \(0\le v<t\), the weight \(b_{jt+v}\) is a polynomial in \(a\) of degree at most \(j\), with coefficient of \((-a)^j\) equal to \(Q_j(v)\). At \(v=0,r\) these coefficients are
+\[
+                             1,\qquad 1-(j+1)=-j .
+\]
+For \(1\le j<d\) they are nonzero and different. The resulting \(2d-2\) polynomials have distinct degrees or distinct leading coefficients. Neither a coincidence between their values nor a rational value is possible, since either would give a nonzero polynomial over \(\Q\) of degree below \(d\) vanishing at \(a\). All these weights therefore lie strictly between zero and one.
+
+\smallskip
+\noindent\textit{If one endpoint distance exceeds \(2r\),} use that end. At \(v=2r\) the same calculation gives
+\begin{equation}\label{eq:q2r}
+             Q_j(2r)= c_{2r}+(j+1)(j/2-U_{2r}).
+\end{equation}
+Indeed the first two positive units are \(r\) and a position at least \(2r\), by Lemma~\ref{lem:chain}. Thus \(U\equiv 1+x^r+U_{2r}x^{2r}\pmod{x^{2r+1}}\). For \(j\ge3\) this gives \(Q_j(2r)\ge2\). The new leading coefficient differs from \(1,-j\), giving one further value for \(3\le j<d\). The count is now \(3d-5\ge10\). This case always applies with at least five units, since their span is at least \(4r\) and the two endpoint distances differ.
+
+\subsection{Four units and degree five}\label{sec:quintic}
+
+Return to \(t<s\). If \(s<2r\), we have \(m<4r\) and hence exactly four units. We will rule out degree five for this spacing. The following calculation also applies to four units more widely spaced, as we will need in Section~\ref{sec:mass}.
+
+\begin{lemma}\label{lem:quintic}
+If there are four units and \(d=5\), the minimal polynomial of \(a\) is
+\[
+                  p(X)=X^5-X^4+X^3-X^2+2X-1,
+                  \qquad \tfrac12<a<\tfrac35 .
+\]
+\end{lemma}
+\begin{proof}
+The first index \(k<d\) with \(e_k\ne1\) must be four. By \eqn{read},
+\[
+               -4\ \le\ E_{4t+r}=(2+J_{r-4\delta})(e_4-1)\ \le\ 3 .
+\]
+For the inequalities use \(E=U(J-C)-x^s J+x^t C\). The two terms at units \(0,r\) are nonpositive by \eqn{ones}, the other two are in \([-1,1]\), and \(c_{3t+r}-J_{4t+r-s}\) is zero or one. Thus \(-1\le e_4\le2\). Now
+\[
+      e_5=e_4a-a^2(1-a)(1+a^2),\qquad (e_4-1)a<e_5<e_4a .
+\]
+The integer \(e_5\) is nonzero, which excludes \(e_4=0,1\). If \(e_4=-1\) then \(e_5=-1\), giving \((1-a)(1-a^2-a^4)=0\), impossible in degree five. This leaves \(e_4=2,\ e_5=1\), as claimed. Finally
+\[
+           p'(X)=2(1-X)+X^2(5X^2-4X+3)>0\qquad(0<X<1).
+\]
+Since \(p(1/2)<0<p(3/5)\), the root lies in the stated interval.
+\end{proof}
+
+Thus \(s<2r\) forces \(d\ge6\), since \(t<2r\) gives \(a<1/2\) by Lemma~\ref{lem:half}. We now have at least ten values in all cases.
+
+\subsection{Finding an eleventh value}
+
+We already have \(2d-2\) values, or \(3d-5\) when \(s>2r\). Only two cases give exactly ten. Read from the right, writing \(Q'_j(v)=\coef{v}C^*/U^{j+1}\). For \(d=5\) we have \(s>2r\) and used offsets \(0,r\) in degrees one through four and \(2r\) in degrees three and four. For \(d=6\) with \(s<2r\) we used just \(0,r\) in degrees one through five. Here \(2r\) is absent from the four units \(0,r,m-r,m\), since \(m=3r\) would give an arithmetic progression.
+
+\smallskip
+\noindent\textit{Suppose one of \(2r,3r\) is missing from the units.} We want a quadratic coefficient different from \(1\) and \(-2\). If \(2r\) is a unit, \eqn{q2r} gives \(Q'_2(2r)=1\) again, so we try \(3r\). Let \(v\) be the first missing multiple among \(2r,3r\). Then \(v<2s\), \(v\ne s\) and \(v-s<r\). At distance \(2s+v\) the coefficient of \((-a)^2\) is
+\[
+          Q'_2(v)=
+          \begin{cases}
+             c'_{2r}+3 & v=2r,\\
+             c'_{3r}+2 & v=3r.
+          \end{cases}
+\]
+The first line follows from \eqn{q2r}. For the second, \(U=1+x^r+x^{2r}\) through degree \(3r\) by the minimum gap. Hence \(U^{-3}\) agrees there with \((1-x^r)^3(1+3x^{3r})\), and \(c'_0=c'_r=c'_{2r}=1\).
+
+The only possible higher term is cubic, with coefficient \(Q'_3(v-s)=c'_{v-s}\). If this is zero, the new quadratic has leading coefficient at least two, whereas the old ones have \(1,-2\). If it is one, the only old cubic with that leading coefficient in \(-a\) is \(b'_{3s}\). Its quadratic coefficient is just \(Q'_2(s)=1\). Indeed \(s<v\), so only multiples of \(r\) occur in \(U\) through degree \(s\). At the full total \(s\), each \(b'_{s-kr}\) for \(0<kr<s\) vanishes. Thus each \(c'_{s-kr}\) also vanishes by \eqn{full}, leaving only \(c'_s=1\) in \(Q'_2(s)\).
+
+\smallskip
+\noindent\textit{Suppose both \(2r,3r\) are units.} Now \(d=5\) and \(s>2r\). At distance \(3s+3r\) the possible quartic coefficient \(c'_{3r-s}\) vanishes by \eqn{zero}, since \(3r-s<r\) and \(3r\) is a unit. Through degree \(3r\) we have \(U^{-4}=(1-x^r)^4\), so
+\[
+                     Q'_3(3r)=1-4+6-4=-1 .
+\]
+The old cubics have leading coefficients \(1,-3,3\). In either case the new polynomial is nonconstant, different from all ten earlier ones and of degree below \(d\). It gives the required eleventh submaximal probability.
+
+\input{paper/mass}
+\input{paper/positions}
+
+\Needspace{24\baselineskip}
+\section{Why the first totals can be misleading}\label{sec:example}
+
+Return to the units \(0,9,20,29\) and the lighter label \(8\). For any \(0<a\le1/2\) set \(A=1+a x^8+x^9+x^{20}+x^{29}\). We exhibit a second die for which the coefficients of \(AB\) are binary through degree \(37\). This includes all four totals \(8,17,28,37\) used for the row sums in Lemma~\ref{lem:chain}.
+
+Write \(L_j=\sum_{i=0}^j(-a)^i\). Assign the following weights to \(B\), with zero at every unlisted index. As usual the probabilities are obtained by division by the total weight.
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}
+\toprule
+Indices & Weight & Indices & Weight\\
+\midrule
+\(0,2\)      & \(1\)         & \(26\) & \(L_3-a\)\\
+\(8,10\)     & \(L_1\)       & \(32\) & \(L_4\)\\
+\(16,18\)    & \(L_2\)       & \(33\) & \(a-2a^2+3a^3\)\\
+\(17,19,30\) & \(a\)         & \(34\) & \(L_4-a+3a^2\)\\
+\(24\)       & \(L_3\)       & \(35\) & \(2a-2a^2+3a^3\)\\
+\(25,27\)    & \(a-2a^2\)    & \(36\) & \(a^2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are nonnegative. In particular \(L_3-a=1-2a+a^2(1-a)>0\). Direct multiplication gives
+\[
+      AB\equiv 1+x^2+\sum_{i=8}^{11}x^i+\sum_{i=16}^{20}x^i
+                  +x^{22}+\sum_{i=24}^{37}x^i \pmod{x^{38}} .
+\]
+For example, total \(28\) receives \(a\) from unit \(9\) and \(1-a\) from unit \(20\). At \(37\) it is unit \(20\) that supplies \(a\), with \(1-a\) from unit \(29\). Each listed weight occurs in one of the tested coefficients via unit zero, so each is at most one. We can even give total \(38\) weight one by adding \(b_{38}=a-2a^2\).
+
+The gap of length \(11\) in the diagram forces \(b_{19}=a\) by \eqn{chain}. Our choice also puts weight \(a\) at \(30\). At total \(39\) the units \(9,20,29\) therefore supply
+\[
+             b_{30}+b_{19}+b_{10}=a+a+(1-a)=1+a .
+\]
+No choice of later weights can repair this particular start. Theorem~\ref{thm:end} excludes \emph{every} choice of a finite second die for these first-die labels.
+
+\Needspace{38\baselineskip}
+\section{Verification}\label{sec:checks}
+
+The proofs use Baravelli's trinomial theorem for the two-unit case. All arguments for three or more units are given above. The accompanying \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/main/letac-one-lighter-label/output/pdf/letac-one-lighter-label-checks-v1.zip?raw=true}{version~1 verification archive} provides finite checks of the calculations. Extract the archive and run \mbox{\texttt{python3 checks/verify.py}} from the directory containing \texttt{checks/}. Only the Python standard library is needed.
+
+The programs compare two computations of the coordinates in \eqn{coords} and \eqn{extra}, check \eqn{cancel} on 10,520 inputs and test the end-gap count on 448,560 configurations. They test the eleventh value in Section~\ref{sec:values} on 8,692 inputs, including 184 comparisons between cubics with the same leading coefficient. For Section~\ref{sec:mass} they check 546 instances of \eqn{filtered} and compute the recurrence in two ways. They test the positions in Section~\ref{sec:positions} on 54,288 choices of \(r,t,s,d\) and multiply the example in Section~\ref{sec:example} symbolically over \(\Z[a]\). The accompanying guide specifies the hypotheses used in each test.
+
+An AI auditor who contributed several arguments in Sections~\ref{sec:values}--\ref{sec:positions} reviewed the mathematics and exposition of the December 17, 2026 revision establishing the 303-label bound. The auditor also checked Baravelli's trinomial proof and independently reproduced all 41 numerical checks using separate code.
