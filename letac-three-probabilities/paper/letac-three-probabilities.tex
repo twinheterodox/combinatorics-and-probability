@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[letterpaper,hmargin=1in,top=.87in,bottom=.94in]{geometry}
+\usepackage{xcolor,needspace,graphicx}
+\definecolor{linkblue}{HTML}{174E83}
+\usepackage[colorlinks,allcolors=linkblue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Three probability values in Letac's dice problem},pdfauthor={twinheterodox}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\coef}[1]{[x^{#1}]}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\ck}[1]{\texttt{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\title{\bfseries\LARGE Three probability values in Letac's dice problem}
+\author{twinheterodox\\[-1pt]\small Prepared with Codex}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Letac asked whether two independent dice with finite integer supports must both be fair if all attainable sums are equally likely. Suppose each die assigns at most three different positive probabilities to its labels. We prove that in any counterexample the probabilities on each die form a basis over \(\Q\) of the same cubic field, which has exactly one real embedding. We also prove that some total must occur in at least five ways. Thus Letac's conjecture holds in this setting if every total has at most four representations. The number of labels on either die is unrestricted.
+\end{abstract}
+
+\section{How many pairs can give the same total?}
+
+A die with a thousand labels might use just three probabilities. All the red labels are equally likely, all the blue labels are equally likely, and all the green labels are equally likely. We may choose the numbers of labels of each color, the integers printed on them, and the probability per label of each color. Can we give some labels a better chance than others on two such dice, yet make every attainable sum equally likely when we roll them independently?
+
+Here a \emph{die} is a random variable with finite support in \(\Z\). Its \emph{labels} are the distinct integers in its support, and it is \emph{fair} if all its labels are equally likely. A representation of a total is an ordered pair of labels, one from each die, giving that total. Gaps between attainable totals are allowed. Letac conjectured that a uniform sum forces both dice to be fair, however many probabilities they use. Ghidelli dates the question to around 1969~\cite[\S1]{ghidelli}.
+
+The least total occurs just once. If the dice are fair, any total with two representations is already too likely. On loaded dice several less likely pairs could together match the probability of the least total. We prove two restrictions on how this could happen.
+
+\begin{theorem}[The field of probabilities]\label{thm:field}
+Let two independent dice each use at most three distinct positive probabilities. Suppose their sum is uniform on its support and at least one die is unfair. Each die then uses exactly three probabilities. The three probabilities on each die form a basis over \(\Q\) of the same cubic field \(K\), and \(K\) has exactly one real embedding.
+\end{theorem}
+
+\begin{theorem}[Five representations]\label{thm:five}
+Under the hypotheses of Theorem~\ref{thm:field}, some total has at least five representations. Equivalently, for two independent dice using at most three positive probability values each, if the sum is uniform on its support and each total has at most four representations, both dice are fair and every attainable total occurs just once.
+\end{theorem}
+
+Theorem~\ref{thm:field} places no bound on the number of representations. We leave open the existence of a counterexample with three probabilities on each die and a total represented five or more times.
+
+\subsection{Why finding the right probabilities is only part of the problem}\label{sec:handintro}
+
+Divide the probabilities on each die by the greatest one on that die. Call the resulting numbers \emph{weights}. Each pair contributes the product of its two weights. If the sums are uniform, the weight of every attainable total is one. Indeed, the least total has weight at most one, and the total of two most likely labels has weight at least one.
+
+Consider the unique real root \(a\) of \(X^3+X^2+3X-1\), about \(0.296\), and set
+\[
+ b=1-a,\qquad u=\frac{1+a^2}{2},\qquad v=\frac{b^2}{2}.
+\]
+Suppose the weights are \(1,a,u\) on the first die and \(1,b,v\) on the second. Every one of the nine kinds of pair can participate in a total of weight one. The pair of weight \(1\) suffices by itself. The four equalities
+\begin{equation}\label{eq:sample}
+\begin{aligned}
+ a+b&=1,              &u+v+ab&=1,\\
+ u+ub+av&=1,          &u+v+av+uv&=1
+\end{aligned}
+\end{equation}
+cover all eight other kinds. Here a lone \(u\), for example, means a label of weight \(u\) paired with one of weight \(1\). Each identity follows on reducing powers of \(a\) by the cubic.
+
+Can we assign integer labels so that such equalities work at \emph{every} total? Each label must pair with every label of the other die. A choice that works at one total therefore has consequences at other totals. In Section~\ref{sec:hand} we show how this rules out the example when each total occurs at most four ways.
+
+\subsection{Earlier results and the two steps of the proof}
+
+Long's field bound~\cite[\S7, (9)]{long} gives degree at most six when each die uses three probabilities. A totally real field already forces fairness~\cite[Theorem~1]{real}, \cite[\S2]{long}. Long also excludes two probabilities against three with no limit on representations~\cite[\S3 and Appendix~A]{long}. We show that in the remaining three-against-three case each triple must be linearly independent over \(\Q\), and that degrees four, five and six are all impossible.
+
+When each total occurs at most twice, Long~\cite[\S5]{two} proved fairness if one die uses at most three probabilities, with any partner. Davis and OpenAI Codex~\cite{davis} subsequently reported a proof for two representations with no restriction on the probabilities. Our earlier result~\cite[Theorem~1]{four} allows three representations with at most two probability values against four. Theorem~\ref{thm:five} treats three against three and allows a fourth representation.
+
+For the field bound, translate each die's smallest label to zero. The first label \(f\) of weight below one turns out to be the same on both dice. Write \(a\) for its weight on the first die. We study the first five multiples of \(f\). Two labels off this progression could add to a total on it, as \(17+23=40\) illustrates when \(f=10\). In degree at least four, a single formal power series controls all four classes of lighter labels. A change in one coefficient would force a change twice as large in a sequence of zeros and ones. This rules out the intervening pairs and lets us exclude every degree above three.
+
+In degree three we lose the independent coefficient of \(a^3\). In fact, Corollary~\ref{cor:off} shows that \emph{every} counterexample must use two labels off the progression to make at least one of \(2f,3f,4f,5f\). We therefore count these pairs along with all the others. Under the four-representation bound the first appearances of the weights leave 518 possible tables. We eliminate them by following the order of the labels and counting pairs of representations on sums and on differences. Both proofs use finite exact calculations.
+
+\input{paper/field.tex}
+\input{paper/multiples.tex}
+\input{paper/tables.tex}
+\input{paper/crossing.tex}
+\appendix
+\input{paper/indicators.tex}
+\input{paper/references.tex}
+\end{document}

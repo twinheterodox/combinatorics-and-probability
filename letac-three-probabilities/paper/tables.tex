@@ -1,0 +1,137 @@
+\Needspace{11\baselineskip}
+\section{From a cubic field to finitely many tables}\label{sec:tables}
+
+We now prove Theorem~\ref{thm:five}. Assume from here on that each attainable total has at most four representations. We know \(K=\Q(a)\) has degree three. Corollary~\ref{cor:off} tells us exactly why the preceding five-equation calculation cannot be used on its own. This time we count \emph{all} representations at a total, including those using intervening labels.
+
+\subsection{Counts and shifts}
+
+Return to \eqn{classes} and abbreviate the indicators on the two dice by \((F,P,R)\) and \((J,Q,S)\), respectively. The products in the following table count representations. The margins give the weights.
+\begin{equation}\label{eq:grid}
+\begin{array}{c|ccc}
+    &1&b&v\\\hline
+ 1&D=FJ&j=FQ&y=FS\\
+ a&i=PJ&k=PQ&g=PS\\
+ u&r=RJ&\ell=RQ&z=RS
+\end{array}
+\end{equation}
+For example, \(r_n\) counts representations of \(n\) by a label of weight \(u\) and a unit. When discussing a single total we omit the subscript. Put \(w=ab\). Apart from a unit pair on its own, every occupied total gives a \emph{row} of eight nonnegative integers with
+\begin{equation}\label{eq:row}
+   ia+jb+ru+yv+kw+\ell ub+gav+zuv=1,\qquad
+   i+j+r+y+k+\ell+g+z\le4 .
+\end{equation}
+The count \(D\) is binary and \(D_f=D_{2f}=0\), since \(a\) and \(w\) already contribute to those totals. One \(a\) and one \(b\) fill a row, so they cannot both be among the extra terms completing a positive partial sum.
+
+We will need to know how many of the four places at a total have already been taken. The first occurrence of a product is easy. For instance \(k_{2f}=1\). At a later total the following identity transports information from smaller totals. For indicators \(U,V\) starting at \(f\),
+\begin{equation}\label{eq:shift}
+ UV=x^f(UJ+FV)-x^{2f}D+(U-x^fF)(V-x^fJ).
+\end{equation}
+If the last two factors vanish up to high degree, their product vanishes through an even longer range.
+
+\begin{lemma}\label{lem:copy}
+Let \(U,V\) be indicator polynomials starting at \(f\). Suppose \(UJ=FV\) below degree \(2f\) and \(UV\) has coefficients at most one below degree \(3f\). Then \(U=x^fF,\ V=x^fJ\) below degree \(2f\). In particular \((UJ)_{2f},(FV)_{2f}\le1\).
+\end{lemma}
+\begin{proof}
+At a first departure \(f+d\), \(0<d<f\), the two changes must agree since \((U-x^fF)J=F(V-x^fJ)\) through this degree. Both cannot be negative, since \(F_d=J_d=1\) would give two unit pairs at \(d\). Two positive changes give both \((f,f+d)\) and \((f+d,f)\) in \(UV\), contradicting the bound at \(2f+d\). At \(2f\) the copies from smaller indices contribute zero since \(D_f=0\), leaving only the new digits.
+\end{proof}
+
+\subsection{When the second die is late}\label{sec:late}
+
+Recall that \(p\le q\) are the first labels of weights \(u,v\). The case \(p=2f<q\) needs particular care. At \(2f\) there is one \(w\), one \(u\) paired with a unit, and at most two extra contributions. Thus
+\begin{equation}\label{eq:U}
+                       u=1-w-Ea-Gb,\qquad E,G\ge0,\quad EG=0.
+\end{equation}
+The coefficient of \(a^2\) in \(u\) is one. Write \(t\) for that in \(v\), necessarily nonzero by independence of \(1,b,v\). Below \(3f\) none of \(ub,av,uv\) occurs. Comparing quadratic coordinates in \eqn{row} gives \(r+ty=k\) there, also valid for unit and empty totals. Below \(2f\) we have \(i=j\).
+
+Thus below \(3f\) the counts \(r,k\) must agree until \(v\) appears. To exploit this, compare
+\[
+          P/x^f,\quad Q/x^f,\quad R/x^{2f},\quad S/x^{2f}
+          \qquad\text{with}\qquad F,\quad J,\quad F,\quad 0
+\]
+in degrees less than \(f\). At any first departure \(d\), the first two changes agree, say \(\delta\in\{0,1\}\), by the argument of Lemma~\ref{lem:copy}. At \(2f+d\) we have
+\begin{equation}\label{eq:delta}
+ k=D_d+2\delta,\qquad r=D_d+R_{2f+d}-F_d,\qquad y=S_{2f+d}.
+\end{equation}
+If \(\delta=1\) then \(F_d=J_d=0\). At \(f+d\) the counts \(i=j=D_d+1\) contribute \((D_d+1)(a+b)=D_d+1\) by themselves. Hence \(D_d=0\). If \(y=0\), then \(r=k\) and the change \(R_{2f+d}-F_d=2\delta\) forces both sides to be zero. There would be no departure. Hence a first departure in this block occurs precisely at \(d=q-2f\) if \(q<3f\), and there is none if \(q\ge3f\).
+
+\paragraph{If \(q<3f\).}
+At this first departure \(y_q=1\). For \(\delta=0\) we have \(r_q\ne D_d\) by \(t\ne0\), with the difference at most one in absolute value. For \(\delta=1\) we have \(r_q=R_{2f+d}\). Thus
+\begin{equation}\label{eq:triples}
+   (\delta,D_d,r_q)\in\{(1,0,0),(1,0,1),(0,1,0),(0,0,1),(0,1,2)\}.
+\end{equation}
+A second test comes one step later,
+\begin{equation}\label{eq:next}
+                   \ell_{q+f}=r_q+\delta,\qquad g_{q+f}=1,\qquad z_{q+f}=0.
+\end{equation}
+Indeed in \(RQ=x^f RJ+R(Q-x^fJ)\), the last product contributes exactly \(\delta\), since \(R\) begins at \(2f\) and the other factor first can differ from zero at \(f+d\).
+
+\paragraph{If \(q\ge3f\).}
+The copies up to the end of the block give \(E=0,\ G=Q_{2f}=c\in\{0,1\}\) in \eqn{U}. Here \(P_{2f}=0\) since \(R_{2f}=1\), and \(D_f=0\). The next two rows satisfy
+\begin{equation}\label{eq:late}
+\begin{array}{c|cccc}
+       & k & \ell & g & z\\\hline
+ 3f    & c & 1 & 0 & 0\\
+ 4f    & i_{3f}+j_{3f} & c+r_{3f} & y_{3f} & 0 .
+\end{array}
+\end{equation}
+In addition \(r_{3f}=R_{3f}\le1\) and \(y_{3f}=S_{3f}\). To check the table, \(P-x^fF\) starts strictly after \(2f\), and \(Q-x^fJ\) at or after \(2f\). Thus \eqn{shift} gives the \(k\) column since \(D_f=D_{2f}=0\). For the next column use
+\[
+         RQ=x^f r+x^{2f}j-x^{3f}D+(R-x^{2f}F)(Q-x^fJ).
+\]
+The errors start at \(3f,2f\) or later. The other columns follow from the first positions \(f,2f,q\). This also proves that \(4f\) is occupied. Since \(ub<1\), the row at \(3f\) needs some contribution besides \(ub\). Each such term adds to \(k,\ell\) or \(g\) at \(4f\) by \eqn{late}, even if it came from labels between multiples of \(f\).
+
+\subsection{Five possible orders of appearance}\label{sec:list}
+
+We now determine a finite list of \emph{weight tables}, keeping only the cubic for \(a\) and the coordinates of \(u,v\) in \(1,a,a^2\). All eight products in \eqn{row} then follow. To see why the list is finite, regard \(a\) temporarily as an indeterminate \(X\) and put \(b=1-X\). We obtain a nonzero polynomial in \(X\) in each case. Every list of extra terms below means every multiset of the indicated types that fits the remaining places in a row, excluding simultaneous extra terms \(a,b\).
+
+We cannot have \(p>2f\), since \(w\) would be the only term at \(2f\) with a quadratic coordinate. If \(p<2f\), then \(p=q\), since the first \(u\) cannot be completed by \(a,b\) alone. This leaves the following five cases.
+
+\paragraph{I. \(p=q<2f\).}
+At \(p\) each new weight occurs once. After exchanging dice if needed, \(u+v=1-ha\) with \(h=0,1,2\). At \(2f\) one \(w\) occurs, with possible extra terms \(a,b,u,v\). The counts of \(u,v\) must differ, since equal counts would leave the quadratic term of \(w\) uncanceled. These two equations give \(u,v\) as quadratic polynomials with opposite nonzero leading coefficients. At \(p+f\) there is one \(ub\) and one \(av\), with possible extras \(a,b,u,v,w\). The two cubic terms add.
+
+\paragraph{II. \(p=q=2f\).}
+At \(2f\) we have \(u+v=1-w-Ea-Gb\), with \(E+G\le1\). At \(3f\) there is one \(ub\) and one \(av\), with possible extras \(a,b,u,v,w\). Eliminating \(v\) gives the coefficient \(1-2X+r-y\) on \(u\). Thus both weights have a common linear denominator, nonzero at \(a\). Their numerators have leading term \(-X^3\) with this denominator. At \(4f\) the product \(uv\) occurs once, with any of the other seven types in \eqn{row} as extras. After clearing the squared denominator, \(uv\) contributes degree six and all other terms have degree at most five.
+
+\paragraph{III. \(p=2f<q<3f\).}
+Use \eqn{U}. At \(q\) a single \(v\) occurs with possible extras \(a,b,u,w\), making \(v\) quadratic. At \(3f\) a single \(ub\) supplies the cubic term, with extras from \(a,b,u,v,w\).
+
+\paragraph{IV. \(p=2f,\ q=3f\).}
+Use Section~\ref{sec:late}. At \(3f\) we have
+\[
+                 v=1-ub-cw-i_{3f}a-j_{3f}b-r_{3f}u .
+\]
+This expression for \(v\) is monic cubic in \(X\). At \(4f\) insert \eqn{late} with extras \(a,b,u,v\). The term \(av\) makes the polynomial monic of degree four.
+
+\paragraph{V. \(p=2f,\ q>3f\).}
+At \(3f\) the same equation has zero in place of \(v\) on the left, giving the cubic. At \(q\) solve for the single \(v\) with possible extras \(a,b,u,w,ub\). We do not need to know how far beyond \(3f\) the first \(v\) occurs.
+
+\subsection{Which tables can supply the required rows?}\label{sec:tests}
+
+The program \ck{checks/candidates.py} retains the monic integral cubic factors \(m\) with negative discriminant and \(m(0)<0<m(1)\). Each has a unique real root in \((0,1)\), and none has a rational root by the rational root theorem. These conditions are necessary by Theorem~\ref{thm:field} and integrality of \(a\). Reduce \(u,v\) modulo \(m\), discard zero quadratic coordinates and test \(0<u,v<1\) by rational bisection. The tests terminate because neither weight can equal zero or one. This gives 518 distinct tables, recording every case that produces each table.
+
+For each table we enumerate the rows in \eqn{row} by clearing denominators and comparing the three integer coordinates. A table must supply every cell, since every class is nonempty. This eliminates 404 tables.
+
+\paragraph{Why merge classes?}
+Consider the candidate
+\[
+       a^3-4a^2+5a-1=0,\qquad u=1-3a+a^2,\qquad v=2a-a^2 .
+\]
+It arises in cases I and III. Try case I, where \(p=q<2f\). Below \(2f\) a nonunit row can use only \(a,b,u,v\), since two lighter labels already sum to at least \(2f\). The only such rows are \(a+b\) and \(a+u+v\). In the second row \(i=1\) and \(j=0\), so we cannot infer \(PJ=FQ\) below \(2f\).
+
+Both rows satisfy \(i=j+y\). Count the \(b\) and \(v\) labels together on the second die. Taking \(U=P,\ V=Q+S\) now gives \(UJ=FV\) below \(2f\). All 14 nonunit rows of this table satisfy \(k+g\le1\), so \(UV=PQ+PS\) is binary. Lemma~\ref{lem:copy} gives \(i_{2f}\le1\). At \(2f\) we need exactly one \(ab\) and none of \(ub,av,uv\). The only such row is \(2a+u+ab\), which requires \(i_{2f}=2\). This rules out case I for this table. We test case III separately.
+
+\paragraph{The tests for each order.}
+The program \ck{checks/prefix.py} tests each applicable case.
+\begin{itemize}
+\item In case I require the forms at \(p,2f,p+f\) above. Try all four choices \(U=P+\alpha R,\ V=Q+\beta S\), with \(\alpha,\beta\in\{0,1\}\). The indicators remain binary by disjointness. If every available row with \(k=\ell=g=z=0\) satisfies \(i+\alpha r=j+\beta y\), then \(UJ=FV\) below \(2f\). If also every row satisfies \(k+\alpha\ell+\beta g+\alpha\beta z\le1\), then \(UV\) is binary. For each such choice Lemma~\ref{lem:copy} requires \(i+\alpha r\le1,\ j+\beta y\le1\) at \(2f\).
+\item In case II require the stated rows at \(2f,3f,4f\).
+\item In case III require the rows at \(2f,3f\). If \(k\le1\) on every row with \(\ell=g=z=0\), Lemma~\ref{lem:copy} with \(P,Q\) gives \(E=0,G\le1\) in \eqn{U}. Require rows at \(q,q+f\) satisfying \eqn{delta}--\eqn{next} for one of the five triples. Here we use \(k_q=D_d+2\delta\) and the listed \(r_q\).
+\item In cases IV and V require the shapes at \(2f,3f,4f\) from Section~\ref{sec:late}, including \eqn{late}.
+\end{itemize}
+
+These are necessary tests. We allow one row pattern to serve several totals and keep a table if any of its cases passes, even if the rows differ from those used to generate it. The tests eliminate another 77 tables.
+\paragraph{Where the introductory example comes from.}
+Among the remaining 37 tables, consider case II with the following choices at \(2f,3f,4f\), in order.
+\[
+             u+v+w=1,\qquad u+ub+av=1,\qquad u+v+av+uv=1.
+\]
+The first two give \(2bu=1-a(1-w)=b(1+a^2)\), so \(u=(1+a^2)/2\) and \(v=b^2/2\). The third asks for \(v(a+u)=ab\), or \(b(1+a)^2=4a\). This is exactly the cubic in Section~\ref{sec:handintro}. The equations tell us which weights would work on these three rows. To rule them out we must look at the other pairs of labels that rolling the dice would produce.

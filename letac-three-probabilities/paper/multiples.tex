@@ -1,0 +1,152 @@
+\section{What a fourth independent power would force}\label{sec:high}
+
+Assume for now that \([K:\Q]\ge4\). Now \(1,a,a^2,a^3\) are linearly independent over \(\Q\). Our aim is to read the equations at \(f,2f,\ldots,5f\) as if all labels lay on that progression. We first locate the two new classes. We then use the extra coordinate available in degree four to control what can happen between the multiples of \(f\).
+
+\subsection{Where the new weights first appear}
+
+We claim that
+\begin{equation}\label{eq:orders}
+                 p=2f,\qquad q\in\{2f,3f\}.
+\end{equation}
+At \(2f\) the only product of two lighter weights is \(ab=a-a^2\), occurring once. If \(p>2f\) its quadratic term could not be canceled. If \(p<2f\), the first \(u\) forces \(q=p\) and \(u+v\in\langle 1,a\rangle_{\Q}\), by independence of \(1,a,u\). Now the equation at \(2f\) expresses \(a^2\) in the span of \(1,a,u,v\). Hence \(u,v\) are quadratic polynomials in \(a\) with opposite nonzero leading coefficients. At \(p+f\) the products \(ub,av\) occur once each, and \(uv\) cannot yet occur. The cubic terms in \(ub+av\) add, while every other term has degree at most two. This is impossible.
+
+Thus \(p=2f\). If \(q>2f\), the equation at \(2f\) makes \(u\) monic quadratic in \(a\). For \(q<3f\), the equation at \(q\) would put \(v\) in the span of \(1,a,a^2\). But at \(3f\) the product \(ub\) occurs once, and its cubic term requires a new weight at that very total. This also rules out \(q>3f\), proving \eqn{orders}.
+
+\subsection{One series controls the four lighter classes}
+
+Divide each lighter class indicator by the corresponding unit indicator. These quotients record departures from shifted copies of the units. For example, if \(P_1=x^fP_0\), then \(P_1/P_0=x^f\), however irregular the unit labels are. Define integral formal power series
+\[
+                 T=P_1/P_0,\quad Y=P_2/P_0,\quad
+                 Z=Q_1/Q_0,\quad W=Q_2/Q_0 .
+\]
+The constant terms of the denominators are one. By \eqn{classes},
+\begin{equation}\label{eq:prod}
+                  (1+aT+uY)(1+bZ+vW)\in\Q[[x]] .
+\end{equation}
+
+\begin{lemma}\label{lem:one}
+Each of \(Z,Y,W\) is a formal power series in \(T\) over \(\Q\), with
+\[
+       Z=T+O(T^2),\qquad Y=T^2+O(T^3),\qquad
+       W=T^{q/f}+O(T^{q/f+1}).
+\]
+Here \(O(T^j)\) means divisibility by \(T^j\) in the formal parameter.
+\end{lemma}
+
+\begin{proof}
+First suppose \(1,a,u,v\) are independent. In a rational basis starting with these entries, the coordinates of \(a,u,v\) in \eqn{prod} vanish. Their linear terms are \(T-Z,Y,W\), respectively. Once \(T\) is given, the three equations therefore determine \(Z,Y,W\) one coefficient at a time. All products of two series with zero constant term use only earlier coefficients. We can solve the same three equations first with an indeterminate in place of \(T\) and then substitute the actual series. Uniqueness identifies the answers, and \eqn{orders} gives the stated leading terms. This covers \(q=3f\), since \(u\) is then monic quadratic and the equation at \(3f\) puts a nonzero cubic term into \(v\).
+
+In the dependent case \(p=q=2f\). At \(2f\), \(u+v\) has quadratic coefficient one, so the dependence makes \(u,v\) themselves quadratic in \(a\). Their leading coefficients agree since the cubic term of \(ub+av\) at \(3f\) must vanish. Thus both equal \(1/2\).
+
+The linear terms now give only two equations. A third comes from the cubic coordinate, one order later. Put \(Z=Tz,\ Y=T^2y,\ W=T^2w\), where each new series has constant term one. Take the coordinates along \(a,a^2,a^3\) in \eqn{prod} in the power basis and divide by \(T,T^2,T^3\), respectively. The parts free of an explicit factor \(T\) give
+\[
+                 1-z,\qquad (y+w)/2-z,\qquad (w-yz)/2.
+\]
+The remaining terms are multiples of \(T\), including any contribution from \(uvYW\) after reduction in the field. At each positive degree the first equation determines the next coefficient of \(z\). The second then gives the sum of the next coefficients of \(y,w\), and the third gives their difference. The same substitution and uniqueness argument applies.
+\end{proof}
+
+\subsection{Why the intervening labels cannot contribute}
+
+Write \(T=x^f L\), so \(L_0=1\). The key point is that if a new coefficient of \(L\) enters the first lighter class once, it enters the second one twice, from the two factors of \(L^2\). We need to check that earlier terms cannot hide this change.
+
+\begin{lemma}\label{lem:blocks}
+We have \(L_f=0\) and \(L_i=0\) whenever \(0<i<3f\) and \(f\nmid i\).
+\end{lemma}
+
+\begin{proof}
+Write \(F=P_0,\ G=x^{-f}P_1,\ H=x^{-2f}P_2\). All three are binary and start with one. Lemma~\ref{lem:one} gives
+\begin{equation}\label{eq:twice}
+ G=FL,\qquad H=F\left(L^2+\sum_{s\ge1}c_s x^{sf}L^{s+2}\right).
+\end{equation}
+For \(0<i<f\), induction gives \(H_i=F_i+2L_i\) if \(L_1,\ldots,L_{i-1}\) vanish. The only even difference between binary digits is zero. Hence \(L_i=0\) and \(F_i=G_i=H_i\). At \(f\), both \(F_f\) and \(G_f\) vanish since \(P_1\) contains \(f\) and \(P_2\) contains \(2f\). Thus \(L_f=0\).
+
+Continue in increasing order at \(i=jf+k\), where \(j=1,2\) and \(0<k<f\). Previously known nonzero coefficients of \(L\) are confined to multiples of \(f\). Thus
+\begin{equation}\label{eq:block}
+                      H_i=\sum_{h=0}^{j} H_{hf}F_{i-hf}+2L_i .
+\end{equation}
+Indeed, in the parentheses in \eqn{twice} the new coefficient enters only through \(L^2\). The coefficients at \(0,f,2f\), when needed, agree with those of \(H\) since \(F_0=1\) and \(F_f=F_{2f}=0\).
+
+At most one of \(F_k,F_{f+k},\ldots,F_{jf+k}\) is one. A unit at \(k\) already puts lighter labels at \(f+k,2f+k\) by the first block. For \(j=2\), a unit at \(f+k\) puts a lighter label at \(2f+k\), since \(G_{f+k}=F_{f+k}\) by the preceding block and \(L_f=0\). The sum in \eqn{block} is therefore binary, so again \(L_i=0\).
+\end{proof}
+
+\begin{lemma}\label{lem:clean}
+Every representation of any of \(f,2f,3f,4f,5f\) uses two multiples of \(f\). All five totals occur.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:one} and~\ref{lem:blocks}, the four quotients \(T,Y,Z,W\) have no terms at nonmultiples below \(4f\). Consequently any supported label \(i<4f\) on either die has a unit on that die at some \(i-hf\ge0\) with \(h\ge0\). This follows by multiplying its quotient by its unit indicator, or taking \(h=0\) for a unit.
+
+Each of the first four totals contains a lighter contribution. Use \(a\), \(ab\), \(ub\), and finally \(uv\) if \(q=2f\) or \(av\) if \(q=3f\). No pair of units can give any of these totals. A representation by nonmultiples would let us shift both labels down to units. Their sum would still be a positive multiple of \(f\) at most \(4f\), which is impossible.
+
+At \(5f\) we have \(uv\) when \(q=3f\). When \(q=2f\), the products \(ub+av\) at \(3f\) sum to less than one since \(u,v<1\) and \(a+b=1\). Hence a label at \(3f\) is present. Pair it with the opposite label at \(2f\). This proves that \(5f\) too contains a lighter contribution.
+
+The downward shift works again unless the larger label is \(4f+k\) with \(0<k<f\). The other label is then a unit at \(f-k\). For instance, if \(f=10\), a proposed pair \(47+3\) excludes units at \(7,17,27,37,47\) on the first die. In general, on the side of the larger label the unit indicator \(D\) satisfies
+\begin{equation}\label{eq:fivezeros}
+                      D_{k+jf}=0\qquad (0\le j\le4).
+\end{equation}
+The last lighter class on this die starts at \(rf\), \(r=2\) or \(3\). Its quotient is supported on multiples of \(f\) below \(5f\) by the two preceding lemmas, since it starts with \(T^r\). So it cannot supply \(4f+k\).
+
+For the first lighter class, the as yet uncontrolled coefficients of \(L\) at \(3f,\ldots,4f-1\) could matter. Let \(E\) be the part of \(L\) at nonmultiples in this range. For either lighter class on this die, say the one starting at \(hf\), \(h=1\) or \(r\), its indicator divided by \(x^{hf}\) has the form
+\[
+          D\left(L^h+\sum_{s\ge1}d_s x^{sf}L^{h+s}\right).
+\]
+Below degree \(4f\) the only terms in parentheses off the progression are \(hE\). An extra positive multiple of \(f\) would shift \(E\) out of range. By \eqn{fivezeros} the coefficient at \(3f+k\) of the displayed series is therefore \(h\coef{3f+k}DE\). Both this number for \(h=1\) and its multiple by \(r\) are binary digits. They must both vanish, so the first lighter class cannot supply \(4f+k\) either.
+\end{proof}
+
+\subsection{Five equations finish the field bound}\label{sec:fiveeq}
+
+Put \(A^{(j)}=A_{jf}, B^{(j)}=B_{jf}\). Lemma~\ref{lem:clean} gives exactly
+\begin{equation}\label{eq:five}
+ A^{(j)}+B^{(j)}+\sum_{i=1}^{j-1} A^{(i)}B^{(j-i)}=1
+                   \qquad (1\le j\le5).
+\end{equation}
+Since no unit is possible at these labels, \(A^{(j)}\in\{0,a,u\}\), \(B^{(j)}\in\{0,b,v\}\). We have \(A^{(1)}=a,\ B^{(1)}=b,\ A^{(2)}=u\).
+
+\begin{itemize}
+\item If \(B^{(2)}=v\), then \(u+v=1-ab\). At \(3f\) the choices \((0,0),(a,b),(u,v)\) for the two new entries are impossible. Indeed \(ub+av<1\) and
+\[
+              ub+av\ge\min(a,b)(1-ab)>ab.
+\]
+The last inequality follows from \(1-ab>\max(a,b)\). In each of the other six choices, eliminating \(v\) gives a linear equation for \(u\) with coefficient \(1-2a\) shifted by an integer, nonzero since \(a\) is irrational.
+\item If \(B^{(3)}=v\) and \(B^{(2)}=cb\), \(c=0,1\), we have
+\[
+           u=1-ab-cb,\qquad v=1-ub-cab-A^{(3)}.
+\]
+This again gives six choices.
+\end{itemize}
+
+For each choice, there are nine possibilities at \(4f\) and nine at \(5f\). Substitute the expressions for \(u,v\) in the last two equations of \eqn{five} and clear denominators. The minimal polynomial of \(a\) must divide their greatest common divisor. The program \ck{checks/check\_five.py} computes all \(12\cdot9^2=972\) common divisors over \(\Q\). None is zero. Together they have just sixteen distinct monic irreducible factors, eight linear, six quadratic and two cubic. The cubics are
+\begin{equation}\label{eq:cubics}
+                  X^3+X^2-5X-1,\qquad X^3-4X^2+4 .
+\end{equation}
+Both have discriminant \(592\). The second calculation in \ck{checks/check\_by\_interpolation.py} solves the first two nontrivial equations by determinants. The common denominator has degree at most one and the numerators degree at most three. After multiplication by the square of that denominator the last two equations have degree at most six, so seven integer samples determine each.
+
+In particular no factor of degree at least four occurs. Since \(K=\Q(a)\) and \(K\) has a nonreal embedding, its degree must be three. It has one real embedding and a nonreal conjugate pair. Each triple of independent weights is now a basis, as is its rescaling by the reciprocal of the sum of the weights. This proves Theorem~\ref{thm:field}.
+
+\subsection{An intervening pair is necessary}\label{sec:off}
+
+In the cubic case we have lost the argument that excludes intervening labels. The five equations tell us more. In any counterexample some intervening pair \emph{must} occur. For instance, if the first lighter labels are at \(10\), one of \(20,30,40,50\) must be made using two labels ending in nonzero digits. This conclusion has no bound on representations.
+
+\begin{corollary}\label{cor:off}
+In a counterexample as in Theorem~\ref{thm:field}, one of \(2f,3f,4f,5f\) has a representation by two labels neither of which is divisible by \(f\). In particular \(f>1\). The statement also holds measuring labels back from the two maxima, with the first lighter position measured from that end.
+\end{corollary}
+\begin{proof}
+Suppose no such representation occurs. At \(2f\) the product \(ab\) cannot be completed with \(a,b\) alone, since \(a\) is cubic. After an exchange let \(A^{(2)}=u\). If \(B^{(2)}=v\) or \(B^{(3)}=v\), the calculation in Section~\ref{sec:fiveeq} applies. The same products ensure occupancy at \(3f,4f,5f\) as in Lemma~\ref{lem:clean}. Here we only use the positions of \(u,v\) on the progression. Either may also occur earlier off it. Both cubics in \eqn{cubics} are totally real, an impossibility.
+
+Otherwise \(B^{(2)}=cb\), \(c=0,1\), and \(B^{(3)}\in\{0,b\}\). With \(u=1-ab-cb\), test
+\[
+                  ub+cab+A^{(3)}+B^{(3)}=1 .
+\]
+Among the twelve choices only \(c=0,\ A^{(3)}=0,\ B^{(3)}=b\) gives an irreducible cubic with a root in \((0,1)\), namely \(X^3-2X^2+3X-1\). Here \(ub=a\), \(0.43<a<0.44\), and \(0.75<u<0.76\). At \(4f\) the known contribution is \(ab\), so \(A^{(4)}+B^{(4)}=u\). At \(5f\) we already have \(ub=a\), to which we add \(aB^{(4)}+bA^{(4)}\). The choice \(B^{(4)}=b\) fails since \(0<u-b<a\). The three remaining possibilities give the following amounts for \(A^{(5)}+B^{(5)}\).
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\((A^{(4)},B^{(4)})\) & Amount at \(5f\) & Consequence\\
+\midrule
+\((u,0)\) & \(1-2a\in(0,a)\) & Forces \(v=1-2a\)\\
+\((0,v)\), \(v=u\) & \(1-a-au\in(0,a)\) & Every positive choice is larger\\
+\((a,v)\), \(v=u-a\) & \(1-a-ab-av\in(0,1/4)\) & Every positive choice exceeds \(0.30\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line contradicts independence of \(1,b,v\). The short calculation in \ck{checks/check\_late.py} verifies the twelve choices and the rational bounds. Reflecting each die about the midpoint of its support reverses the order of the totals and proves the last assertion.
+\end{proof}

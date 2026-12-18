@@ -1,0 +1,91 @@
+\section{A relation among three class indicators}\label{sec:indicators}
+
+We prove the assertion used in Lemma~\ref{lem:six}. Let \(P_0,P_1,P_2\) be nonzero binary polynomials with disjoint supports in order of first occurrence. Assume that \(P_0\) contains both endpoints \(0,m\) of the union. Let \(f\) be the first index of \(P_1\) and set \(y=x^f\). We claim that a dependence among the six products \(P_iP_j\), \(i\le j\), forces one of the patterns
+\begin{equation}\label{eq:patterns}
+ (P_0,P_1,P_2)=
+ \begin{cases}
+ (1+y^4,\ y+y^3,\ y^2)L,\\
+ (1+y^5,\ y+y^4,\ y^2+y^3)L
+ \end{cases}
+\end{equation}
+for a binary polynomial \(L\) with \(L_0=1\). In both cases the degrees of \(P_0,P_1\) differ by \(f\), as required.
+
+\subsection{The first possible deviation}
+
+If \(p\) is the first index of \(P_2\), the products begin at \(0,f,p,2f,p+f,2p\). For a dependence the two earliest terms used must cancel. The only possible tie is \(p=2f\), and the two initial coefficients there are one. Thus
+\begin{equation}\label{eq:quadratic}
+                     P_1^2=P_2(P_0+cP_1+dP_2).
+\end{equation}
+Put \(F=P_0,\ G=P_1/y,\ H=P_2/y^2\). Each is binary and begins with one. Subscripts below zero give zero. Below degree \(f\) we have \(G^2=HF\) coefficient by coefficient. At a first discrepancy this would give \(2G_i=H_i+F_i\), forcing the three digits to agree. At degree \(f\), disjointness gives \(F_f=G_f=0\), whence \(c=-H_f=-\lambda\) for \(\lambda\in\{0,1\}\).
+
+The square in \eqn{quadratic} makes a new term enter twice in one class and once in another. To see this directly, set \(Z=G/H+\lambda y\). Then
+\[
+         G=H(Z-\lambda y),\qquad F=H(Z^2-\lambda yZ-dy^2).
+\]
+We have \(Z=1\) through degree \(f\). At a first change in \(f<i<2f\),
+\[
+ G_i=D+Z_i,\qquad F_i=D+2Z_i,\qquad D=H_i-\lambda H_{i-f}.
+\]
+If \(D=-1\), then \(G_{i-f}=H_{i-f}=1\), so \(F_i=0\) by disjointness, contrary to \(F_i=2G_i+1\). Otherwise \(D\) is binary, forcing \(Z_i=0\). Hence \(Z=1\) below degree \(2f\).
+
+Write \(e=Z_{2f}\). Since \(F_{2f}=0\),
+\[
+             G_{2f}=H_{2f}+e-\lambda^2,\qquad d=H_{2f}+2e-\lambda^2 .
+\]
+If \(\lambda=1\), then \(H_f=1\) forces \(G_{2f}=0\). These formulas leave \(e\in\{-1,0,1\}\).
+
+\paragraph{If \(e=0\).}
+Put \(M=P_0+\lambda P_1+(d+\lambda^2)P_2\). This is binary since \(d+\lambda^2=H_{2f}\). By \eqn{quadratic},
+\[
+                        P_2M=(P_1+\lambda P_2)^2 .
+\]
+After dividing out the initial monomials, the three binary factors coincide by Long's binary square argument~\cite[\S4]{long}. Indeed the same first-discrepancy test \(2G_i=H_i+F_i\) now runs to every degree. This gives \(P_1+\lambda P_2=yM\), impossible since \(M\) contains \(m\).
+
+\paragraph{If \(e=-1\).}
+Now \(\lambda=0,\ H_{2f}=1,\ d=-1\), so
+\[
+                   F=2G-H+y^2H+(G-H)^2/H.
+\]
+The last term begins with \(x^{4f}\), with coefficient one. Therefore \(F_{4f}\ge-1+1+1=1\), although \(P_2\) already contains \(4f\).
+
+\subsection{Why the pattern must continue}
+
+We are left with \(e=1\) and \((\lambda,d)=(0,2)\) or \((1,1)\). Set \(T=1-\lambda y+y^2\). We know \(G=TH\) through degree \(2f\). A first failure later could occur only if two copies of a pattern overlap. We show that such an overlap would force a negative digit two steps further on.
+
+Let \(E=G-TH\) and suppose its first nonzero coefficient is \(E_n=\epsilon\), \(n>2f\). We use two versions of \eqn{quadratic},
+\begin{equation}\label{eq:both}
+\begin{aligned}
+ F&=(T^2+\lambda yT-dy^2)H+(2T+\lambda y)E+E^2/H,\\
+ F&=(2T+\lambda y)G-(T^2+dy^2)H+E^2/H .
+\end{aligned}
+\end{equation}
+The last term vanishes through degree \(n+2f\) since \(2n>n+2f\).
+
+\paragraph{The case \(\lambda=0,\ d=2\).}
+The first line gives \(F_n=H_n+H_{n-4f}+2\epsilon\). Thus \(\epsilon=-1\) and \(H_n=H_{n-4f}=1\). As \(G_{n-2f}=H_{n-2f}+H_{n-4f}\le1\), we have \(H_{n-2f}=0\) and \(G_n=0\). The second line gives
+\[
+        F_{n+2f}=2G_{n+2f}+2G_n-H_{n+2f}-4H_n-H_{n-2f}<0.
+\]
+Hence \(E=0\). Substitution gives the first pattern in \eqn{patterns} with \(L=H\).
+
+\paragraph{The case \(\lambda=1,\ d=1\).}
+Put \(L=H/(1+y)\), initially as a formal series. Then \(TH=(1+y^3)L\) and \((T^2+yT-y^2)H=(1+y^5)L\). For \(i<n\),
+\[
+             H_i=L_i+L_{i-f},\qquad
+             G_i=L_i+L_{i-3f},\qquad F_i=L_i+L_{i-5f}.
+\]
+Inductively \(L_i\) is binary. It is at most one since \(H_i\le1\). If negative, it would require \(L_{i-f}=L_{i-3f}=1\), making both \(G_{i-f}\) and \(H_{i-2f}\) positive. This puts \(i\) in two classes.
+
+At \(n\) we have \(-1\le L_n\le1\) and \(F_n=L_n+L_{n-5f}+2\epsilon\). A positive \(\epsilon\) would force \(L_n=-1\) and \(F_n=1\). But then \(L_{n-f}=1\) would give \(G_{n-f}=1\), contradicting disjointness. Thus \(\epsilon=-1\) and \(L_n=L_{n-5f}=1\).
+
+The copy starting at \(n-5f\) already occupies \(n-4f,n-3f,n-2f,n-f\) in classes \(1,2,2,1\), respectively. Consequently \(L_{n-jf}=0\) for \(1\le j\le4\), since a one there would also place that label in class zero. It follows that
+\[
+ H_n=1,\qquad H_{n-f}=H_{n-2f}=H_{n-3f}=0,\qquad G_n=G_{n-f}=0 .
+\]
+Also \(G_{n+f}=0\) since \(P_2\) contains \(n+2f\). In the second line of \eqn{both} we have \(2T+y=2-y+2y^2\) and \(T^2+y^2=1-2y+4y^2-2y^3+y^4\). Thus
+\[
+                      F_{n+f}=2-H_{n+f}.
+\]
+This forces \(H_{n+f}=1\), hence \(G_{n+2f}=0\) by disjointness. The next step gives \(F_{n+2f}=-H_{n+2f}+2-4<0\).
+
+Again \(E=0\). The induction showing \(L_i\in\{0,1\}\) now runs to every degree. Since \(H=(1+y)L\) has finite support, so does \(L\). This gives the second pattern in \eqn{patterns} and completes the proof.

@@ -1,0 +1,78 @@
+\section{From label weights to a single generator}\label{sec:field}
+
+Assume throughout the proof that we have a counterexample under the hypotheses of Theorem~\ref{thm:field}. Translate the minimum label of each die to zero. Let \(A,B\) be the two polynomials whose coefficients at the labels are their weights, with zeros elsewhere. Write \(A_i=[x^i]A\) and similarly for other polynomials. By independence,
+\[
+                          C=AB
+\]
+has all coefficients in \(\{0,1\}\). We call such a polynomial \emph{binary}. This is the polynomial formulation of the problem~\cite[Conjectures 1.1 and 1.2]{ghidelli}. Each extreme total has only one representation. Hence both dice have weight one at both ends, so \(A,B\) are monic and have constant term one. Call a label of weight one a \emph{unit} and a label of smaller positive weight \emph{lighter}.
+
+All the weights are algebraic integers. Indeed the roots of the monic factors are roots of \(C\), and their elementary symmetric functions are algebraic integers. Formal division in \(B=C/A\) and \(A=C/B\) shows that the two lists of weights generate the same number field \(K\). On each die, dividing the weights by their sum over labels recovers the probabilities. Thus the field generated and the dimension of the rational span are unchanged on passing between probabilities and weights.
+
+Let \(f>0\) be the least lighter label on either die. In the coefficient of \(x^f\) in \(AB\), all terms except \(A_f\) and \(B_f\) are integers. Since a lighter term occurs, the coefficient must be one and the integer terms vanish. In particular
+\begin{equation}\label{eq:first}
+                 a=A_f,\qquad b=B_f=1-a,\qquad 0<a,b<1.
+\end{equation}
+Both dice are unfair. Also \(a,b\) are irrational, since a rational algebraic integer is an integer.
+
+\subsection{A nonreal embedding}
+
+We recall the argument of \cite[Theorems 1 and 3]{real} and \cite[\S2]{long}. Its exchange of second-die labels will be used again in Section~\ref{sec:crossing}. Let \(N=C(1)\) be the number of attainable sums and let \(d_h=\sum_{i-j=h}A_iB_j\) be the weight of difference \(h\). We have
+\begin{equation}\label{eq:squares}
+             \sum_h d_h=N,\qquad \sum_h d_h^2=\sum_s C_s^2=N .
+\end{equation}
+Indeed \(i+j=i'+j'\) if and only if \(i-j'=i'-j\), and exchanging \(j,j'\) preserves the product of the four weights.
+
+Suppose \(K\) were totally real. For every nonzero \(d_h\), the average of \(\sigma(d_h)^2\) over the embeddings \(\sigma\) of \(K\) would be at least one. The geometric mean is at least one because the norm of \(d_h\) is a nonzero integer. Applying the embeddings to \eqn{squares} and averaging would give at most \(N\) indices with \(d_h>0\). Cauchy--Schwarz in \eqn{squares} gives at least \(N\) such indices, with equality only if all their weights are one. This contradicts \(d_0\ge 1+ab\). Hence \(K\) has a nonreal embedding. Since \(K\subset\mathbb R\), we have \([K:\Q]\ge3\).
+
+\subsection{Why each die needs three independent weights}
+
+For a set of labels \(S\), its \emph{indicator polynomial} is \(\sum_{j\in S}x^j\). The product of two indicators counts pairs with a given sum. First consider pairs from two rolls of the \emph{same} die.
+
+\begin{lemma}\label{lem:six}
+If a die in our pair has three weight classes, the six unordered products of its three class indicators, including their squares, are linearly independent over \(\Q\).
+\end{lemma}
+
+\begin{proof}
+Let \(P_0,P_1,P_2\) be the class indicators in order of first occurrence. The support of \(P_0\) contains both endpoints \(0,m\). A dependence among the six products forces one of two patterns, proved in Appendix~\ref{sec:indicators}. Both put the last label of the second class at \(m-f\). But the other die has label \(f\) by \eqn{first}. The pair \((m,0)\) already fills total \(m\), leaving no room for \((m-f,f)\), with the dice ordered as here.
+\end{proof}
+
+The point of the lemma is that a small rational span on one die forces a dependence of just this kind on the other. We adapt the argument of our earlier paper~\cite[Theorem~4]{four}.
+
+Suppose the weights on the first die span only two dimensions. Dimension one was excluded by \eqn{first}. Write \(A=U+aV\) for rational polynomials \(U,V\) with \(U_0=1,V_0=0,V_f=1\). Then \(K=\Q(a)\). Following Long~\cite[\S3]{long}, the span of the coefficients of \(B\) is stable under multiplication by \(a\). Indeed
+\[
+                         aB=(C-UB)/V .
+\]
+In the formal Laurent expansion every coefficient on the right belongs to that span, since \(B_0=1\). The span contains one, so it is all of \(K\). There are at most three weights on the second die. Thus \(K\) is cubic and those three weights form a basis.
+
+Set \(\tau=U/V\), a nonconstant rational function, and write the minimal polynomial of \(a\) as \(m(X)=X^3+c_2X^2+c_1X+c_0\). The divided difference of \(m\) at \(a,-\tau\) gives
+\[
+ B=\frac{C/V}{a+\tau}
+   =H\big(a^2+(c_2-\tau)a+\tau^2-c_2\tau+c_1\big),
+ \qquad H=\frac{-C}{V m(-\tau)} .
+\]
+Thus the coordinate polynomials of \(B\) in the basis \(1,a,a^2\) span the same space as \(H,H\tau,H\tau^2\). Changing to the three weights of the second die as a basis gives its three class indicators. Their six products must lie in the span of the five functions \(H^2\tau^j\), \(0\le j\le4\), contradicting Lemma~\ref{lem:six}. This works in either order of the dice.
+
+\subsection{The first lighter weight generates the field}
+
+We can now write
+\begin{equation}\label{eq:classes}
+                  A=P_0+aP_1+uP_2,\qquad B=Q_0+bQ_1+vQ_2 ,
+\end{equation}
+where each family consists of the three disjoint class indicators in order of first occurrence. Both \(1,a,u\) and \(1,b,v\) are linearly independent over \(\Q\). Let \(p,q\) be the first labels of weights \(u,v\). Exchange the dice if needed so that \(f<p\le q\).
+
+\begin{lemma}\label{lem:generator}
+The field \(K\) is \(\Q(a)\).
+\end{lemma}
+\begin{proof}
+Put \(L=\Q(a)=\Q(b)\). If \(K\ne L\), both \(u\) and \(v\) lie outside \(L\), since each die generates \(K\). At total \(p\) the first \(u\) occurs once, paired with zero. Its only possible companion outside \(L\) is the first \(v\). Hence \(p=q\) and \(u+v=h\in L\).
+
+Write
+\[
+       R=\frac{P_0+aP_1}{P_2},\qquad S=\frac{Q_0+bQ_1}{Q_2}.
+\]
+Then \(C/(P_2Q_2)=(R+u)(S+h-u)\) is quadratic in \(u\) with leading coefficient \(-1\). Linear independence of constants over \(L\) persists over \(L(x)\), by clearing denominators and comparing coefficients. Thus \(u\) has degree two over \(L\) and \(S+h-R\) is its trace, a constant. In a rational basis of \(L\) beginning with \(1,a\), the coordinate of \(a\) in \(R-S\) is
+\[
+                         \frac{P_1}{P_2}+\frac{Q_1}{Q_2}.
+\]
+Both summands start with \(x^{f-p}\), so their sum has a pole at zero. This contradicts constancy.
+\end{proof}

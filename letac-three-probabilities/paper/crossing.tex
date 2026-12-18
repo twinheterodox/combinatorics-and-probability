@@ -1,0 +1,84 @@
+\Needspace{14\baselineskip}
+\section{Counting the same pairs twice}\label{sec:crossing}
+
+Suppose two dice have labels \(2,5\) and \(4,7\), respectively. The two ways to make \(9\) force two ways to make the difference \(-2\). Simply exchange the second-die labels.
+\begin{center}
+\includegraphics[width=.84\linewidth]{paper/crossing.pdf}
+\end{center}
+The operation reverses itself. In general,
+\begin{equation}\label{eq:cross}
+                  i+j=i'+j'\qquad\Longleftrightarrow\qquad i-j'=i'-j .
+\end{equation}
+Thus unordered pairs of distinct representations on sums correspond bijectively to unordered pairs on differences. We used this exchange to count ties in~\cite[\S5]{values} and to count pairs by cell in~\cite[\S\S5.3--5.4]{four}. In \eqn{squares} we counted each pair by the product of its weights. Here we keep track of the two cells it occupies in \eqn{grid}. We can then give some kinds of pairs more weight than others.
+
+\subsection{Ruling out the example from the introduction}\label{sec:hand}
+
+For this example only, name the cells by their weights, abbreviating \(ab,ub,av,uv\) to \(w,L,G,Z\), respectively. A list such as \((u,v)\) means two representations, one from each indicated cell. A single \(Z\) means one representation. The cells are arranged as follows.
+\[
+\begin{array}{c|ccc}
+ &1&b&v\\ \hline
+ 1&1&b&v\\
+ a&a&w&G\\
+ u&u&L&Z
+\end{array}
+\]
+For \(a^3+a^2+3a=1,\ u=(1+a^2)/2,\ v=(1-a)^2/2\), the coordinates of twice the cell weights are
+\[
+\begin{array}{c|rrrrrrrr}
+ &a&b&u&v&w&L&G&Z\\\hline
+ 1   &0& 2&1& 1& 0&0& 1&-1\\
+ a   &2&-2&0&-2& 2&2&-2& 4\\
+ a^2 &0& 0&1& 1&-2&2&-3& 1 .
+\end{array}
+\]
+Add at most four columns, allowing repetitions, to obtain \((2,0,0)\). This gives just the six nonunit rows below, including the four in \eqn{sample}. There are \(\binom{12}4-1=494\) nonempty multisets to test, as checked by \ck{checks/check\_example.py}.
+\begin{equation}\label{eq:scores}
+\begin{array}{c|cccccc}
+\text{Row}& (u,L,G)&(u,v,G,Z)&(u,v,w)&(a,v,L,G)&(a,v,v,w)&(a,b)\\\hline
+\text{Score}&1&2&1&0&0&0
+\end{array}
+\end{equation}
+
+To rule out the only row containing \(Z\), start on the difference side. On differences, \(Z\) can have at most one partner from the first column \(1,a,u\). Indeed, two representations from that column would cross back to two from the same column on a sum, even if they came from the same cell. No row permits this. Thus if we count the pairs
+\[
+                      (1,Z),\quad (a,Z),\quad (u,Z)
+\]
+on a difference and subtract the number of \(Z\)'s there, the result is nonpositive.
+
+Crossing these pairs back gives \((v,u),(G,u),(u,Z)\) on sums. Count these pairs and again subtract the number of \(Z\)'s. This gives the scores in \eqn{scores}. In particular the row containing \(Z\) earns three points and loses one. The unit row scores zero. The scores over all sums and over all differences have the same total by \eqn{cross}, since each \(Z\) is also subtracted once on each side. Every score must therefore be zero. This rules out the only row that could accommodate a \(Z\), although every label of weight \(u\) must pair with every label of weight \(v\).
+
+The limit of four matters even here. Since \(u=a+v\), the equality \(u+v+av+uv=1\) also gives
+\[
+                       a+2v+av+uv=1 .
+\]
+This five-term row contains one \(Z\) and no \(u\), so it scores \(-1\). The argument needs a nonnegative score on every allowed row, so it fails at five. A counterexample would still have to balance every other total with the same two dice.
+
+\subsection{Integer inequalities for all remaining tables}
+
+For a sum row record the nine counts of cells, then the 45 counts of unordered pairs of distinct representations by cell, including two from the same cell. Call this vector \(V_+\). For a difference row form \(V_-\) the same way, except that in the pair counts we first exchange the two second-die classes. The single counts agree in aggregate because both sides count each ordered pair of labels once. The pair counts agree by \eqn{cross}. Hence
+\[
+                \sum_{\text{sums}} V_+ = \sum_{\text{differences}} V_- .
+\]
+A certificate is an integer vector \(c\) such that \(c\cdot V_+\ge0\) on every remaining sum row and \(c\cdot V_-\le0\) on every possible difference row. As in the example, we may delete every sum row with positive score. Deleting the unit row ends the argument since the least total requires it. Otherwise we repeat the tests of Section~\ref{sec:tests} and, if needed, apply a second certificate.
+
+\paragraph{How to check all differences.}
+We have no bound on the number of representations of a difference. Its set of occupied cells is nevertheless one of the \(2^9-1\) nonempty subsets of the grid. Retain a subset only if each pair of different cells crosses to a pair in some remaining sum row. A cell can repeat only if some sum row admits it twice.
+
+For each step the certificate specifies a threshold \(h\). Try multiplicities from one to \(h\) for the cells allowed to repeat and one for the others. For such a vector of multiplicities \(n\), let \(I\) consist of the repeatable cells at \(h\). Check the following vectors for nonpositive scores.
+\begin{itemize}
+\item The vector \(V_-(n)\) itself.
+\item For \(i\in I\), the increment \(V_-(n+e_i)-V_-(n)\) from one further copy of cell \(i\).
+\item For each unordered pair \(i,j\in I\), allowing \(i=j\), the unit vector for the pair coordinate obtained by crossing \(i,j\).
+\end{itemize}
+Indeed, clip any larger multiplicities at \(h\), leaving \(d_i\) extra copies of cell \(i\). The one-copy increments, taken \(d_i\) times, count the new copies and their pairs with the old ones. Only pairs among new copies remain. They contribute the last vectors with coefficients \(d_id_j\) for \(i\ne j\) and \(\binom{d_i}{2}\) for \(i=j\). All these coefficients are nonnegative.
+
+\Needspace{6\baselineskip}
+The program \ck{checks/verify.py} checks the 41 inequalities in \ck{checks/certificates.json} by integer arithmetic. Thirty-three tables require one inequality each and four require two. We use \(h=1\) in 39 steps and \(h=2\) in two. Every table fails a necessary condition. Thus both dice must be fair, and the unique representation of the minimum forces every attainable sum to have one representation. This proves Theorem~\ref{thm:five}.
+
+\section{Verification}
+
+From the root of the extracted \path{letac-three-probabilities-checks-v1.zip} or the directory \path{letac-three-probabilities} in the \href{https://github.com/twinheterodox/combinatorics-and-probability}{project repository}, run \ck{python3 checks/run.py} with Python 3.10 or later, SymPy installed and assertions enabled. All paths start there.
+
+Section~\ref{sec:fiveeq} uses both factorization and integer interpolation. For Sections~\ref{sec:tables}--\ref{sec:crossing}, \ck{checks/replay.py} rebuilds the 518 tables separately, compares the rows and checks the certificates as quadratic inequalities. It needs fewer initial row tests. Only the search for certificates uses linear programming. The program \ck{checks/check\_example.py} checks both the grouping in Section~\ref{sec:tests} and the scores in Section~\ref{sec:hand}.
+
+An independent AI audit covered the mathematics and exposition of the preceding 16-page draft of December 17, 2026. The auditor reproduced the main calculations and verified all 41 certificates with separate code.

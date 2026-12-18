@@ -1,0 +1,37 @@
+-- check_patterns.py --
+Disjoint triples in [0,10]: {'all': 465751, '2f': 104080, (0, 0): 32, (0, 2): 5, 'endpoints': 7, (-1, 1): 2}
+-- check_series.py --
+Binary induction cases with integer deviation: 48
+Last block identity: {2: 680, 'nonzero': 1181, 3: 680}
+-- check_five.py --
+Number of pairs of equations by first occurrences: {'22': 486, '23': 486}
+Distinct irreducible factors of the common divisors: 16
+Degrees: {1: 8, 2: 6, 3: 2}
+x**3 + x**2 - 5*x - 1
+x**3 - 4*x**2 + 4
+-- check_by_interpolation.py --
+Second check, by interpolation. Pairs: 972
+GCD degrees before removing common factors: [(0, 297), (1, 189), (2, 287), (3, 98), (4, 81), (5, 4), (6, 16)]
+Remaining factors (constant first) and discriminants: [((-1, -5, 1, 1), 592), ((4, 0, -4, 1), 592)]
+-- check_late.py --
+Rows without the second die's last class through 3f. One cubic in (0,1) among 12 cases: [(0, 0, 1, x**3 - 2*x**2 + 3*x - 1)]
+Exact interval checks passed.
+-- check_example.py --
+Worked example: 494 multisets, 6 solutions. Scores [1, 2, 1, 0, 0, 0]
+Five-term row: weight 1, score -1
+Merged classes: 14 nonunit rows. The unique row at 2f in case I needs two a terms.
+-- verify.py --
+Distinct normalized cubic tables 518
+inequalities 41
+initial rows impossible 77
+missing cell 404
+tables needing 1 inequalities 33
+tables needing 2 inequalities 4
+threshold 1 39
+threshold 2 2
+using crossing 37
+All tables excluded by exact arithmetic.
+-- replay.py --
+Rebuilt all tables and timing cases by interpolation and norms 518
+All excluded with a separate, weaker selection of prefix tests
+All row lists agree. Direct quadratic certificate replays 37
