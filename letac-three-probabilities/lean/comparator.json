@@ -1,0 +1,14 @@
+{
+  "challenge_module": "DiceCrossingChallenge",
+  "solution_module": "DiceCrossingSolution",
+  "theorem_names": [
+    "DiceCrossing.local_identities",
+    "DiceCrossing.five_representations"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: Three probability values in Letac’s dice problem
+  description: Let a be the real root of a³ + a² + 3a = 1. Set b = 1 − a, u = (1 + a²)/2 and v = b²/2. For
+    dice with normalized weights {1, a, u} and {1, b, v}, a uniform sum requires some total to have at least
+    five representations. This proves the example in Sections 1.1 and 5.1.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.PR
+  msc2020:
+  - 60E05
+  - 11C08
+  - 11B13
+sources:
+- title: Three probability values in Letac’s dice problem
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.03877v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The four local identities in Section 1.1 and the global obstruction for that example in Section 5.1.
+- title: If two unfair dice give equally likely sums, one die must assign at least three different probabilities
+    to its numbers
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00755v1
+  type: paper
+  relationship: background
+  note: Section 5 counts ties by exchanging labels. The finite injection uses the same exchange.
+- title: When unfair dice need at least four ways to make one sum
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01146v1
+  type: paper
+  relationship: background
+  note: Sections 5.3 and 5.4 count pairs by cell. The proof here uses the two cells forced by a single product.
+status:
+  scope: Let a be the real root of a³ + a² + 3a = 1. Set b = 1 − a, u = (1 + a²)/2 and v = b²/2. For dice with
+    normalized weights {1, a, u} and {1, b, v}, a uniform sum requires some total to have at least five representations.
+    This proves the example in Sections 1.1 and 5.1. The general five-representation theorem, the cubic field
+    theorem, the classification and elimination of the other tables and other weight systems are outside this
+    formalization. Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: This work was carried out overwhelmingly by AI agents using OpenAI Codex with GPT-6.3-Astra
+      max, under the direction of the author. This includes the mathematical research, development of proofs,
+      computational verification and preparation of the manuscript. See https://hexagonmath.org/2612.03877v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: The example is proved as stated. The proof allows arbitrary gaps and multiplicities of each
+    weight. It only requires the unit classes and the u and v classes to occur. The labels of weights a and
+    b may even be absent. Uniformity is equality of sums of products on nonempty rows. Scaling each independent
+    die by its largest probability preserves that equality. The proof derives the common weight and uses exact
+    rational bounds, a kernel-checked finite test and a direct injection in place of the score calculation.
+    There is no external certificate hypothesis. The general five-representation theorem, the cubic field theorem,
+    the classification and elimination of the other tables and other weight systems are outside this formalization.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: DiceCrossing
+  statements:
+  - source: Section 1.1, displayed identities
+    lean: DiceCrossing.local_identities
+    module: DiceCrossingSolution
+    status: proved
+  - source: Section 5.1, cubic example of Theorem 2
+    lean: DiceCrossing.five_representations
+    module: DiceCrossingSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

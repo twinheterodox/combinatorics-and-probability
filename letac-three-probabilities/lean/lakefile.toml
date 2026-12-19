@@ -1,0 +1,24 @@
+name = "letac-three-probabilities"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["DiceCrossing"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "DiceCrossing"
+
+[[lean_lib]]
+name = "DiceCrossingSolution"
+
+[[lean_lib]]
+name = "DiceCrossingChallenge"
