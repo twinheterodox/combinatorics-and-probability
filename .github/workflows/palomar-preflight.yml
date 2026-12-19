@@ -1,0 +1,22 @@
+name: Palomar preflight for letac-one-lighter-label
+
+on:
+  push:
+    branches: [palomar-preflight-chain-df09989]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/combinatorics-and-probability
+      commit: df099896e5ea41884eba12b909e15c61e2e5ac60
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chaindf09989
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"letac-one-lighter-label/lean","comparator_config_path":"letac-one-lighter-label/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
