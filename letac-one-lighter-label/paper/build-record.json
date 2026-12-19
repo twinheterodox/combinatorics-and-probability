@@ -1,10 +1,10 @@
 {
   "source": "paper/letac-one-lighter-label.tex",
-  "source_sha256": "1faa5347b054bf5f329702b084bfae9ef9cbceeb6157381b20fd6c5843890790",
+  "source_sha256": "69bb93a74ee369f410dbb9c30e9f7f4a7493e2bce56dd6794ec5585ec42ec50a",
   "tex_inputs_sha256": {
     "paper/coefficients.tex": "dc502ab553ca03b8596818d71465e2f7a9d671ac2da04c589a3a659cf06d4ed2",
     "paper/end-gaps.tex": "c7398e2aee2e71259a2c3423077c1ae8fd62dbc30e2de260456f79900f045c90",
-    "paper/letac-one-lighter-label.tex": "1faa5347b054bf5f329702b084bfae9ef9cbceeb6157381b20fd6c5843890790",
+    "paper/letac-one-lighter-label.tex": "69bb93a74ee369f410dbb9c30e9f7f4a7493e2bce56dd6794ec5585ec42ec50a",
     "paper/mass.tex": "c746dba3aad1bb6b434782dd685449229951a68305d54c32f2d08d298c1e4591",
     "paper/positions.tex": "414e171a8b68a8bcb1fe4c5db53ab1742f762bba20c07184d117bdb4bfd49479",
     "paper/progression.tex": "80509302c91bad42273077e883d848ed01233b07efc13721511c263313631bae",
@@ -14,11 +14,12 @@
   },
   "figure_sha256": "eab9c5b2a3c3f6ceb8d98e45f109541572fe0dcaffbf803befc2e32184c9a917",
   "pdf": "output/pdf/letac-one-lighter-label.pdf",
-  "pdf_sha256": "1e984fc521f2a07a1e30218a374f664f539519ff168cf95f2dfafcd7d697c64c",
+  "pdf_sha256": "379910fccbd26ae3b39da2b8e7639d94d3ea81f19113b48458bce3db59266567",
   "verification_archive": "output/pdf/letac-one-lighter-label-checks-v1.zip",
   "verification_archive_sha256": "386a6e4d1b37238dd2760ad9129e1ff0846161cd6e01fe27c1ce747a80af01e3",
   "pages": 20,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,
-  "overfull_boxes": false
+  "overfull_boxes": false,
+  "lean": "https://github.com/twinheterodox/combinatorics-and-probability/blob/df099896e5ea41884eba12b909e15c61e2e5ac60/letac-one-lighter-label/lean/README.md"
 }

@@ -29,6 +29,12 @@ The degree of the lighter weight determines which count works best.
 
 The two extreme labels have maximum probability, bringing the total to at least 303. Section 7 separately counts the distinct probabilities. The [review record](review/README.md) describes the auditor’s contributions to the proof and independent reproduction of all 41 numerical checks.
 
+## Lean
+
+[Verified statements and proof sources](https://github.com/twinheterodox/combinatorics-and-probability/blob/df099896e5ea41884eba12b909e15c61e2e5ac60/letac-one-lighter-label/lean/README.md) · [Current project](lean/README.md)
+
+For dice with one lighter label on the first die, a symmetric set of most likely labels on that die and a uniform sum, the end gaps between most likely labels are minimal. No consecutive gap occurs as a nonconsecutive difference. The number of lighter labels on the second die is at least its total normalized weight, with a stronger count for labels that receive help from several units. Necessity of symmetry (Lemma 5), algebraic degree and norm estimates, exclusion of progressions and end gaps, the numerical bounds of 303 labels, 301 lighter labels and eleven probabilities, and the examples are outside this formalization.
+
 ## Reproduce the draft
 
 From this directory run
