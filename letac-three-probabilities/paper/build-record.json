@@ -1,22 +1,23 @@
 {
   "source": "paper/letac-three-probabilities.tex",
-  "source_sha256": "06bc024562f345e0b735cc58278ef1af6e3dfcc946a3acfe302cd2f6506a7a35",
+  "source_sha256": "5202fd5eb12082fc5a86237323a5ff27378c61c1a62ba3a8843934a953a6e20e",
   "tex_inputs_sha256": {
     "paper/crossing.tex": "33ace80c179fd0af79e07d82fd0e97cbc2da8fbcef98c79cfd9f7dd5b3c6b050",
     "paper/field.tex": "93803f9958a557ee1a6cdea2a7d1bd05bd24e6ba8b778e72042235ac5b80a775",
     "paper/indicators.tex": "a738d3f552dc90e9d9739442fce6d67f71b499f426dd953ba4c6742c3f8dcca8",
-    "paper/letac-three-probabilities.tex": "06bc024562f345e0b735cc58278ef1af6e3dfcc946a3acfe302cd2f6506a7a35",
+    "paper/letac-three-probabilities.tex": "5202fd5eb12082fc5a86237323a5ff27378c61c1a62ba3a8843934a953a6e20e",
     "paper/multiples.tex": "dd5540415fecbc3755f00d47f8d7342e5973ced285aef0b0c892f37e38d8f9a5",
     "paper/references.tex": "6f32e2ce989144d46e49e6fdcf7f1557c4d5fe0a868cd529e590a61dfde9ead5",
     "paper/tables.tex": "b2bac9ac584c39c69c7a374568001719431ab389153a6d6a99ffbd1a3df2cce6"
   },
   "figure_sha256": "7eb778e41599fac93b293192c3cc5fd5b85e28d8fdf466b96aeba007ad71760f",
   "pdf": "output/pdf/letac-three-probabilities.pdf",
-  "pdf_sha256": "a78c00a9f09df943f6569ac31d2971f2ab560bcfdb8419368edcd036cda80c14",
+  "pdf_sha256": "7628eff2871f97c813ce80d59130c10cd7bce3714bddb30be005a37a3977dc81",
   "verification_archive": "output/pdf/letac-three-probabilities-checks-v1.zip",
   "verification_archive_sha256": "b8ae3a88b47bd2c26d0a7cc18489dbb15c8062edde28a49177e59f3a79a537b3",
   "pages": 17,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,
-  "overfull_boxes": false
+  "overfull_boxes": false,
+  "lean": "https://github.com/twinheterodox/combinatorics-and-probability/blob/fdeaadd7dc42b779384282672b6249babeec215a/letac-three-probabilities/lean/README.md"
 }

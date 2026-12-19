@@ -18,6 +18,12 @@ The example in §1.1 gives two triples of weights that appear to work. Every kin
 
 Sections 2 and 3 prove the field result. Corollary 8 explains why labels between multiples of the first less likely label must play a role. Sections 4 and 5 reduce the bounded problem to 518 weight tables and exclude all of them.
 
+## Lean
+
+[Verified statements and proof sources](https://github.com/twinheterodox/combinatorics-and-probability/blob/fdeaadd7dc42b779384282672b6249babeec215a/letac-three-probabilities/lean/README.md) · [Current project](lean/README.md)
+
+Let a be the real root of a³ + a² + 3a = 1. Set b = 1 − a, u = (1 + a²)/2 and v = b²/2. For dice with normalized weights {1, a, u} and {1, b, v}, a uniform sum requires some total to have at least five representations. This proves the example in Sections 1.1 and 5.1. The general five-representation theorem, the cubic field theorem, the classification and elimination of the other tables and other weight systems are outside this formalization.
+
 ## Reproduction
 
 From this directory, run the following commands with assertions enabled.
