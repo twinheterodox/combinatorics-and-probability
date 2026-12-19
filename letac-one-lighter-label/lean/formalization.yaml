@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: One lighter label in Letac’s dice problem
+  description: For dice with one lighter label on the first die, a symmetric set of most likely labels on that
+    die and a uniform sum, the end gaps between most likely labels are minimal. No consecutive gap occurs as
+    a nonconsecutive difference. The number of lighter labels on the second die is at least its total normalized
+    weight, with a stronger count for labels that receive help from several units.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.PR
+  msc2020:
+  - 60E05
+  - 11C08
+  - 11B13
+sources:
+- title: One lighter label in Letac’s dice problem
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.03716v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The symmetric case of the forced chain and spacing in Lemma 6 and the combinatorial inequalities in
+    Lemma 14.
+status:
+  scope: For dice with one lighter label on the first die, a symmetric set of most likely labels on that die
+    and a uniform sum, the end gaps between most likely labels are minimal. No consecutive gap occurs as a
+    nonconsecutive difference. The number of lighter labels on the second die is at least its total normalized
+    weight, with a stronger count for labels that receive help from several units. Necessity of symmetry (Lemma
+    5), algebraic degree and norm estimates, exclusion of progressions and end gaps, the numerical bounds of
+    303 labels, 301 lighter labels and eleven probabilities, and the examples are outside this formalization.
+    Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: This work was carried out overwhelmingly by AI agents using OpenAI Codex with GPT-6.3-Astra
+      max, under the direction of the author. This includes the mathematical research, development of proofs,
+      computational verification and preparation of the manuscript. See https://hexagonmath.org/2612.03716v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: The statements are proved as stated for the symmetric class. The Dice structure spells out Section
+    2’s normalization. The least labels are zero, the second weight at zero is one, absent labels have weight
+    zero and the convolution takes only the values zero and one. Unit positions on the first die are closed
+    under reflection in the midpoint. This last condition explicitly restricts the scope to symmetric unit
+    sets. All weights are real and supports are finite with arbitrary gaps. There is no degree or size threshold.
+    Necessity of symmetry (Lemma 5), algebraic degree and norm estimates, exclusion of progressions and end
+    gaps, the numerical bounds of 303 labels, 301 lighter labels and eleven probabilities, and the examples
+    are outside this formalization.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: LightLabel
+  statements:
+  - source: Lemma 6, symmetric unit sets
+    lean: LightLabel.chain
+    module: LightLabelSolution
+    status: proved
+  - source: Lemma 6 and the spacing conclusions of Theorem 2, symmetric unit sets
+    lean: LightLabel.gap_bounds
+    module: LightLabelSolution
+    status: proved
+  - source: Lemma 14, combinatorial inequalities
+    lean: LightLabel.mass_bound
+    module: LightLabelSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LightLabelChallenge",
+  "solution_module": "LightLabelSolution",
+  "theorem_names": [
+    "LightLabel.chain",
+    "LightLabel.gap_bounds",
+    "LightLabel.mass_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
