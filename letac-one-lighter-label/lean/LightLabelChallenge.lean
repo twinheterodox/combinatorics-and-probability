@@ -5,8 +5,41 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Tactic.Linarith
 
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+
 @[expose] public section
 noncomputable section
+namespace Letac
+open Finset
+
+/-- The support is explicit. Values of the weight function off the support are ignored. -/
+structure Die where
+  labels : Finset ℤ
+  nonempty : labels.Nonempty
+  p : ℤ → ℝ
+  pos : ∀ x ∈ labels, 0 < p x
+  total : ∑ x ∈ labels, p x = 1
+
+def Die.fair (A : Die) : Prop := ∀ x ∈ A.labels, ∀ y ∈ A.labels, A.p x = A.p y
+
+def Die.light (A : Die) := A.labels.filter fun x ↦ ∃ y ∈ A.labels, A.p x < A.p y
+
+def pairs (A B : Die) (k : ℤ) :=
+  (A.labels ×ˢ B.labels).filter (fun t ↦ t.1+t.2 = k)
+
+def mass (A B : Die) (k : ℤ) :=
+  ∑ t ∈ pairs A B k, A.p t.1 * B.p t.2
+
+def uniform (A B : Die) : Prop :=
+  ∀ k l, (pairs A B k).Nonempty → (pairs A B l).Nonempty → mass A B k = mass A B l
+
+def Die.units (A : Die) := A.labels \ A.light
+
+def Die.weight (A : Die) (x : ℤ) := A.p x / A.p (A.labels.min' A.nonempty)
+
+end Letac
+
 namespace LightLabel
 open Finset
 
@@ -57,6 +90,49 @@ theorem mass_bound :
     (∀ i ∈ D.S, (helpers D i).Nonempty) ∧
     (∑ i ∈ D.S, D.b i) ≤ (∑ i ∈ D.S, ((helpers D i).card : ℝ) * D.b i) ∧
     (∑ i ∈ D.S, ((helpers D i).card : ℝ) * D.b i) ≤ ((lighter D).card : ℝ) := by
+  sorry
+
+end LightLabel
+
+namespace LightLabel
+open Finset Letac
+open scoped Classical
+
+def arithmetic (S : Finset ℤ) : Prop :=
+  ∃ a r : ℤ, 0 < r ∧ ∃ n : ℕ, S = (range n).image (fun k : ℕ => a+k*r)
+
+theorem no_progression (A B : Die) (x : ℤ) (hx : A.light = {x})
+    (h : arithmetic A.units) : ¬ uniform A B := by
+  sorry
+
+theorem reflection (A B : Die) (x : ℤ) (hx : A.light = {x}) (hu : uniform A B) :
+    ∀ i ∈ A.units, A.labels.min' A.nonempty + A.labels.max' A.nonempty - i ∈ A.units := by
+  sorry
+
+theorem end_units (A B : Die) (x : ℤ) (hx : A.light = {x}) (hu : uniform A B) :
+    2 ≤ (A.units.filter (· < x)).card ∧ 2 ≤ (A.units.filter (x < ·)).card := by
+  sorry
+
+def consecutive (S : Finset ℤ) (i j : ℤ) : Prop :=
+  i ∈ S ∧ j ∈ S ∧ i < j ∧ ∀ k ∈ S, i < k → j ≤ k
+
+theorem spacing (A B : Die) (x : ℤ) (hx : A.light = {x}) (hu : uniform A B) :
+    ∃ g : ℤ, 0 < g ∧
+      consecutive A.units (A.labels.min' A.nonempty) (A.labels.min' A.nonempty+g) ∧
+      consecutive A.units (A.labels.max' A.nonempty-g) (A.labels.max' A.nonempty) ∧
+      ∀ i j, consecutive A.units i j → g ≤ j-i ∧
+        ∀ v ∈ A.units, ∀ w ∈ A.units, v < w → ¬ consecutive A.units v w → j-i ≠ w-v := by
+  sorry
+
+theorem weight_polynomial (A B : Die) (x : ℤ) (hx : A.light = {x}) (hu : uniform A B) :
+    IsIntegral ℤ (A.weight x) ∧
+    let p := minpoly ℤ (A.weight x)
+    let d := p.natDegree
+    5 ≤ d ∧ p.coeff (d-1) = -1 ∧ p.coeff (d-2) = 1 ∧ p.coeff (d-3) = -1 := by
+  sorry
+
+theorem partner (A B : Die) (x : ℤ) (hx : A.light = {x}) (hu : uniform A B) :
+    303 ≤ B.labels.card ∧ 301 ≤ B.light.card ∧ 11 ≤ (B.light.image B.p).card := by
   sorry
 
 end LightLabel

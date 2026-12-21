@@ -1,24 +1,45 @@
-# Forced gaps and a count of lighter labels for symmetric unit sets
+# One lighter label in Letac’s dice problem
 
 [Paper on Hexagon](https://hexagonmath.org/2612.03716v1) · [Statements](LightLabelChallenge.lean) · [Proofs](LightLabel.lean) · [Scope and credits](formalization.yaml)
 
-For dice with one lighter label on the first die, a symmetric set of most likely labels on that die and a uniform sum, the end gaps between most likely labels are minimal. No consecutive gap occurs as a nonconsecutive difference. The number of lighter labels on the second die is at least its total normalized weight, with a stronger count for labels that receive help from several units.
+With one lighter label, Lean rules out every arithmetic progression of most likely labels. For a uniform sum it proves symmetry, spacing, the degree and leading coefficients of the minimal polynomial, and at least two most likely labels on each side. The partner needs at least 303 labels, including 301 lighter labels carrying at least eleven distinct probabilities.
 
-## Verified results
+## Results for probability dice
+
+The six statements below use finite sets of integer labels with positive probabilities summing to one on each die. The probability of an attainable total is the sum of products over pairs that give it. Gaps and repeated totals are allowed. All six results assume one lighter label on the first die. After Theorem 1 the sum is assumed uniform on its support.
+
+| Paper | Lean declaration | Conclusion |
+| --- | --- | --- |
+| Theorem 1 | `LightLabel.no_progression` | If exactly one label on the first die has less than maximum probability, an arithmetic progression of most likely labels rules out uniform sums for every partner, with arbitrary integer start, positive step and length. |
+| Theorem 2, symmetry | `LightLabel.reflection` | If the sum is uniform, reflection about the midpoint of the full range of the first die preserves its most likely labels. |
+| Theorem 3 | `LightLabel.end_units` | At least two most likely labels lie strictly on each side of the unique lighter label. |
+| Theorem 2, spacing | `LightLabel.spacing` | The first and last gaps between most likely labels are equal and minimal. No consecutive gap is a nonconsecutive difference. |
+| Theorem 2, algebraic weight | `LightLabel.weight_polynomial` | The lighter probability divided by the maximum is an algebraic integer of degree d ≥ 5. Its monic minimal polynomial starts with coefficients 1, −1, 1, −1. |
+| Corollary 4 | `LightLabel.partner` | The second die has at least 303 labels and at least 301 below its maximum probability. These lighter labels carry at least eleven distinct probabilities. |
+
+## How the proof works
+
+We translate the least label to zero and scale each die by its largest probability. Call a label of weight one a unit. A uniform sum gives a product of two polynomials with coefficients zero or one. Reversing an integer factor gives another such polynomial. Comparing the two products forces symmetry and determines the first gaps. [Progressions](LightLabel/Progressions.lean) and [Structure](LightLabel/Structure.lean) give the exclusions and the constraints on the lighter weight.
+
+The count of eleven probabilities comes from [distinct coefficient levels](LightLabel/Values.lean). For degree at least 52, [three bands of positions from each end](LightLabel/Positions.lean) give at least 6d − 11 lighter labels. Through degree 51, the proof bounds the total normalized weight using a finite coefficient recurrence and exact integer inequalities. [CountLabels](LightLabel/CountLabels.lean) combines the two estimates. [Partner](LightLabel/Partner.lean) transfers the bounds to the original dice. All estimates are checked in Lean.
+
+## Auxiliary results
+
+These three earlier statements in [Basic](LightLabel/Basic.lean) work in the normalized symmetric setting. The probability results above derive symmetry.
 
 - `LightLabel.chain` — For units x < y, the second weight at t + y − x equals a if x and y are consecutive and zero otherwise. Here t is the unique lighter position and a is its weight. Lemma 6, symmetric unit sets.
 - `LightLabel.gap_bounds` — The first and last gaps are equal and minimal. A difference between nonconsecutive units cannot equal a consecutive gap. Lemma 6 and the spacing conclusions of Theorem 2, symmetric unit sets.
 - `LightLabel.mass_bound` — Each positive second weight b(i) has at least one helper. If k(i) counts the units u with b(i + t − u) positive, then ∑ b(i) ≤ ∑ k(i)b(i) ≤ λ, where λ counts the second weights strictly between zero and one. Lemma 14, combinatorial inequalities.
 
-## Proof
+The illustrative examples are outside this selection.
 
-Normalize the largest weight on each die to one. Up to the lighter position, induction forces every earlier second weight to be zero or one. At t the weight must be 1 − a. At each later total t + y with y a unit, this leaves a to be supplied by earlier units. Once a gap has supplied a, the reflected total leaves no room for a further contribution from the same earlier unit. Induction in increasing order gives the consecutive pattern. A gap smaller than the first would require binary weights to complete a to one.
+## Credits
 
-For the count, pair each positive second label i with every unit u that helps at i + t. The corresponding label j = i + t − u must be lighter. Regroup by j and reflect u to m − u. The weights charged to j all occur at the single total j + m − t and therefore sum to at most one.
+The proof for two most likely labels uses Alessandro Baravelli’s [The unfair 0–1 polynomial conjecture for trinomial factors](https://hexagonmath.org/2611.00674v3). The 14 files in [Trinomial](LightLabel/Trinomial) are adapted from [Baravelli’s v3 sources](https://github.com/esonde/unfair-polynomials-conjecture/tree/eb51634eb8a76db0957e257427493915fb85d206/lean/v3/Trinomial) under the [Apache 2.0 license](LICENSE). We relocated the imports and ported the proof from Lean 4.35.0-rc2 to 4.36.0. In Projection we use AddMonoidAlgebra.coeffAddEquiv directly. [Interior](LightLabel/Interior.lean) applies the rechecked Trinomial.FractionalCase.impossible to the second die.
 
-## Scope
+The probability and coordinate lemmas in Letac and LetacValues come from our earlier [dice formalization](https://github.com/twinheterodox/combinatorics-and-probability/tree/fe0a0e5a91a046b98721328e2530f933e9b3e063/letac-unfair-dice/lean) and [probability values formalization](https://github.com/twinheterodox/combinatorics-and-probability/tree/fe0a0e5a91a046b98721328e2530f933e9b3e063/letac-probability-values/lean). We relocated imports under LightLabel, removed four trailing blank lines and checked these files with this package.
 
-The statements are proved as stated for the symmetric class. The Dice structure spells out Section 2’s normalization. The least labels are zero, the second weight at zero is one, absent labels have weight zero and the convolution takes only the values zero and one. Unit positions on the first die are closed under reflection in the midpoint. This last condition explicitly restricts the scope to symmetric unit sets. All weights are real and supports are finite with arbitrary gaps. There is no degree or size threshold. Necessity of symmetry (Lemma 5), algebraic degree and norm estimates, exclusion of progressions and end gaps, the numerical bounds of 303 labels, 301 lighter labels and eleven probabilities, and the examples are outside this formalization.
+See [source details](PROVENANCE.md).
 
 ## Reproduce the checks
 

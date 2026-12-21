@@ -4,7 +4,13 @@
   "theorem_names": [
     "LightLabel.chain",
     "LightLabel.gap_bounds",
-    "LightLabel.mass_bound"
+    "LightLabel.mass_bound",
+    "LightLabel.no_progression",
+    "LightLabel.reflection",
+    "LightLabel.end_units",
+    "LightLabel.spacing",
+    "LightLabel.weight_polynomial",
+    "LightLabel.partner"
   ],
   "definition_names": [],
   "permitted_axioms": [

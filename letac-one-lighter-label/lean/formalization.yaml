@@ -1,10 +1,10 @@
 version: v0.4
 project:
   name: One lighter label in Letac’s dice problem
-  description: For dice with one lighter label on the first die, a symmetric set of most likely labels on that
-    die and a uniform sum, the end gaps between most likely labels are minimal. No consecutive gap occurs as
-    a nonconsecutive difference. The number of lighter labels on the second die is at least its total normalized
-    weight, with a stronger count for labels that receive help from several units.
+  description: With one lighter label, Lean rules out every arithmetic progression of most likely labels. For
+    a uniform sum it proves symmetry, spacing, the degree and leading coefficients of the minimal polynomial,
+    and at least two most likely labels on each side. The partner needs at least 303 labels, including 301 lighter
+    labels carrying at least eleven distinct probabilities.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -27,16 +27,14 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: The symmetric case of the forced chain and spacing in Lemma 6 and the combinatorial inequalities in
-    Lemma 14.
+  note: Theorems 1–3 and Corollary 4, with the symmetric chain and spacing results of Lemma 6 and the mass inequalities
+    of Lemma 14.
 status:
-  scope: For dice with one lighter label on the first die, a symmetric set of most likely labels on that die
-    and a uniform sum, the end gaps between most likely labels are minimal. No consecutive gap occurs as a
-    nonconsecutive difference. The number of lighter labels on the second die is at least its total normalized
-    weight, with a stronger count for labels that receive help from several units. Necessity of symmetry (Lemma
-    5), algebraic degree and norm estimates, exclusion of progressions and end gaps, the numerical bounds of
-    303 labels, 301 lighter labels and eleven probabilities, and the examples are outside this formalization.
-    Only the separate Challenge contains statement placeholders.
+  scope: With one lighter label, Lean rules out every arithmetic progression of most likely labels. For a uniform
+    sum it proves symmetry, spacing, the degree and leading coefficients of the minimal polynomial, and at least
+    two most likely labels on each side. The partner needs at least 303 labels, including 301 lighter labels
+    carrying at least eleven distinct probabilities. The illustrative examples are outside this selection. Only
+    the separate Challenge contains statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -62,14 +60,9 @@ automation:
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
 fidelity:
-  divergences: The statements are proved as stated for the symmetric class. The Dice structure spells out Section
-    2’s normalization. The least labels are zero, the second weight at zero is one, absent labels have weight
-    zero and the convolution takes only the values zero and one. Unit positions on the first die are closed
-    under reflection in the midpoint. This last condition explicitly restricts the scope to symmetric unit
-    sets. All weights are real and supports are finite with arbitrary gaps. There is no degree or size threshold.
-    Necessity of symmetry (Lemma 5), algebraic degree and norm estimates, exclusion of progressions and end
-    gaps, the numerical bounds of 303 labels, 301 lighter labels and eleven probabilities, and the examples
-    are outside this formalization.
+  divergences: The six targets for Theorems 1–3 and Corollary 4 start from the original probability distributions.
+    The first three auxiliary targets retain the normalized symmetric setting. The proof derives this symmetry.
+    It includes the trinomial case and all finite estimates. The illustrative examples are outside this selection.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
@@ -89,4 +82,30 @@ alignment:
     lean: LightLabel.mass_bound
     module: LightLabelSolution
     status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib.
+  - source: Theorem 1
+    lean: LightLabel.no_progression
+    module: LightLabelSolution
+    status: proved
+  - source: Theorem 2, symmetry
+    lean: LightLabel.reflection
+    module: LightLabelSolution
+    status: proved
+  - source: Theorem 3
+    lean: LightLabel.end_units
+    module: LightLabelSolution
+    status: proved
+  - source: Theorem 2, spacing
+    lean: LightLabel.spacing
+    module: LightLabelSolution
+    status: proved
+  - source: Theorem 2, algebraic weight
+    lean: LightLabel.weight_polynomial
+    module: LightLabelSolution
+    status: proved
+  - source: Corollary 4
+    lean: LightLabel.partner
+    module: LightLabelSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. Includes our earlier work on Letac dice and a
+  port of Alessandro Baravelli’s proof of the trinomial theorem, Apache-2.0. See PROVENANCE.md for pins and
+  changes.
