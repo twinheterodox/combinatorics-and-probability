@@ -1,9 +1,10 @@
 version: v0.4
 project:
   name: Three probability values in Letac’s dice problem
-  description: Let a be the real root of a³ + a² + 3a = 1. Set b = 1 − a, u = (1 + a²)/2 and v = b²/2. For
-    dice with normalized weights {1, a, u} and {1, b, v}, a uniform sum requires some total to have at least
-    five representations. This proves the example in Sections 1.1 and 5.1.
+  description: For two finite integer dice with at most three probability values each, suppose the sum is uniform
+    on attainable totals. If either die is unfair, the probabilities on each die form a basis of the same cubic
+    field with one real embedding, and some total has at least five representations. If all totals have at most
+    four representations, both dice are fair and every attainable total is unique.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -26,7 +27,7 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: The four local identities in Section 1.1 and the global obstruction for that example in Section 5.1.
+  note: Theorems 1 and 2, including fairness and uniqueness, and the example in Sections 1.1 and 5.1.
 - title: If two unfair dice give equally likely sums, one die must assign at least three different probabilities
     to its numbers
   authors:
@@ -43,11 +44,12 @@ sources:
   relationship: background
   note: Sections 5.3 and 5.4 count pairs by cell. The proof here uses the two cells forced by a single product.
 status:
-  scope: Let a be the real root of a³ + a² + 3a = 1. Set b = 1 − a, u = (1 + a²)/2 and v = b²/2. For dice with
-    normalized weights {1, a, u} and {1, b, v}, a uniform sum requires some total to have at least five representations.
-    This proves the example in Sections 1.1 and 5.1. The general five-representation theorem, the cubic field
-    theorem, the classification and elimination of the other tables and other weight systems are outside this
-    formalization. Only the separate Challenge contains statement placeholders.
+  scope: For two finite integer dice with at most three probability values each, suppose the sum is uniform
+    on attainable totals. If either die is unfair, the probabilities on each die form a basis of the same cubic
+    field with one real embedding, and some total has at least five representations. If all totals have at most
+    four representations, both dice are fair and every attainable total is unique. The intermediate table counts
+    and individual auxiliary results are outside the comparison. Only the separate Challenge contains statement
+    placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -73,13 +75,10 @@ automation:
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
 fidelity:
-  divergences: The example is proved as stated. The proof allows arbitrary gaps and multiplicities of each
-    weight. It only requires the unit classes and the u and v classes to occur. The labels of weights a and
-    b may even be absent. Uniformity is equality of sums of products on nonempty rows. Scaling each independent
-    die by its largest probability preserves that equality. The proof derives the common weight and uses exact
-    rational bounds, a kernel-checked finite test and a direct injection in place of the score calculation.
-    There is no external certificate hypothesis. The general five-representation theorem, the cubic field theorem,
-    the classification and elimination of the other tables and other weight systems are outside this formalization.
+  divergences: The main statements start with probability distributions on arbitrary finite integer supports.
+    The proof uses a larger list of possible tables at one step and checks the integer certificates in Lean.
+    There is no extra hypothesis. The two earlier statements use normalized weights in the example. The intermediate
+    table counts and individual auxiliary results are outside the comparison.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
@@ -95,4 +94,17 @@ alignment:
     lean: DiceCrossing.five_representations
     module: DiceCrossingSolution
     status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib.
+  - source: Theorem 1
+    lean: DiceCrossing.field_of_probabilities
+    module: DiceCrossingSolution
+    status: proved
+  - source: Theorem 2
+    lean: DiceCrossing.five_for_unfair
+    module: DiceCrossingSolution
+    status: proved
+  - source: Theorem 2, equivalent formulation
+    lean: DiceCrossing.fair_and_unique
+    module: DiceCrossingSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. Includes our earlier proofs on Letac dice. See
+  PROVENANCE.md for sources and changes.
