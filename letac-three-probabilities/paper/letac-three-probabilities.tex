@@ -84,8 +84,7 @@ In degree three we lose the independent coefficient of \(a^3\). In fact, Corolla
 \input{paper/tables.tex}
 \input{paper/crossing.tex}
 \section{Lean}
-Lean verifies the four identities in \eqref{eq:sample} and the conclusion of Section~\ref{sec:hand} for arbitrary finite integer supports with these weights. Uniformity forces at least five representations of some total. The proof checks the short rows containing \(uv\) by exact bounds and uses an injection between labels of weight \(u\). The field theorem and the general five-representation theorem remain outside this proof.
-See the \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/fdeaadd7dc42b779384282672b6249babeec215a/letac-three-probabilities/lean/README.md}{verified statements and proof sources}.
+The \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/eb8a660e56dc5b308f9162d92927cbfe951e49ab/letac-three-probabilities/lean/README.md}{Lean formalization} proves Theorems~\ref{thm:field} and~\ref{thm:five} for finite integer dice with any number of labels. It derives the two probability bases and the unique real embedding, then rules out every counterexample with at most four representations per total. Lean checks the finite cases directly. The formalization also retains the identities in \eqref{eq:sample} and the argument for the example in Section~\ref{sec:hand}.
 
 \appendix
 \input{paper/indicators.tex}

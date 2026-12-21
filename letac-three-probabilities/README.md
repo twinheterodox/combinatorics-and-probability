@@ -20,9 +20,9 @@ Sections 2 and 3 prove the field result. Corollary 8 explains why labels between
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/combinatorics-and-probability/blob/fdeaadd7dc42b779384282672b6249babeec215a/letac-three-probabilities/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/combinatorics-and-probability/blob/eb8a660e56dc5b308f9162d92927cbfe951e49ab/letac-three-probabilities/lean/README.md) · [Current project](lean/README.md)
 
-Let a be the real root of a³ + a² + 3a = 1. Set b = 1 − a, u = (1 + a²)/2 and v = b²/2. For dice with normalized weights {1, a, u} and {1, b, v}, a uniform sum requires some total to have at least five representations. This proves the example in Sections 1.1 and 5.1. The general five-representation theorem, the cubic field theorem, the classification and elimination of the other tables and other weight systems are outside this formalization.
+For two finite integer dice with at most three probability values each, suppose the sum is uniform on attainable totals. If either die is unfair, the probabilities on each die form a basis of the same cubic field with one real embedding, and some total has at least five representations. If all totals have at most four representations, both dice are fair and every attainable total is unique. The intermediate table counts and individual auxiliary results are outside the comparison.
 
 ## Reproduction
 
