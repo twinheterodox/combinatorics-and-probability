@@ -88,8 +88,7 @@ The coefficients of the minimal polynomial cannot keep alternating between \(1\)
 \input{paper/end-gaps}
 \input{paper/values}
 \section{Lean}
-For symmetric unit sets, Lean verifies the chain in Lemma~\ref{lem:chain}, both minimal end gaps and the restriction on nonconsecutive differences. It also proves \(k_i\ge1\) and \(B(1)\le\sum_i k_i b_i\le\lambda\) from Lemma~\ref{lem:mass}. Symmetry is an explicit hypothesis. Its necessity, the algebraic estimates, the exclusions of progressions and end gaps and the numerical bounds in Corollary~\ref{cor:partner} remain outside this formalization.
-See the \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/df099896e5ea41884eba12b909e15c61e2e5ac60/letac-one-lighter-label/lean/README.md}{verified statements and proof sources}.
+The \href{https://github.com/twinheterodox/combinatorics-and-probability/blob/7520f4de1644b031ab164fe6f3b81a6daf8699f5/letac-one-lighter-label/lean/README.md}{Lean formalization} proves Theorems~\ref{thm:progression}--\ref{thm:end} and Corollary~\ref{cor:partner} for finite integer dice. It derives symmetry from uniformity and proves the bounds of 303 labels, 301 lighter labels and eleven distinct probabilities. It also verifies the chain and mass inequalities of Lemmas~\ref{lem:chain} and~\ref{lem:mass}.
 
 \input{paper/references}
 \end{document}
