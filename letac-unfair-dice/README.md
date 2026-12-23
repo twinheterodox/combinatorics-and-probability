@@ -19,7 +19,7 @@ collide, no positive assignment of probabilities can make the sums uniform.
 
 ## Lean formalization
 
-[Hexagon 2612.00708v1](https://hexagonmath.org/2612.00708v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/4e193f50d0dc339f79f1a407411ed3337f890a2b/letac-unfair-dice/lean/README.md) · [Thirteen statements](lean/LetacChallenge.lean)
+[Hexagon 2612.00708v1](https://hexagonmath.org/2612.00708v1) · [Pinned Lean proof](https://github.com/twinheterodox/combinatorics-and-probability/blob/e3f8a61f6e0ee4ab7889642beab45d9b01e09b44/letac-unfair-dice/lean/README.md) · [Thirteen statements](lean/LetacChallenge.lean)
 
 Lean proves both lighter-label bounds, the support criterion with uniqueness and the [coefficient-field results](lean/README.md#coefficient-fields). It checks the finite certificates and derives the relative and absolute degree bounds directly from the convolution.
 
