@@ -5,6 +5,16 @@ project:
   description: For two independent finite integer-valued dice with a uniform sum on its support,
     at most seven labels below their respective maximum probabilities force both dice to be fair.
     If one die has just one such label, the other has at least eight.
+    On prescribed supports with at most eleven labels in total, uniform attainable sums are
+    possible exactly when all pair sums are distinct. The unique solution has both dice fair.
+    With twelve labels, an unfair example must have sizes 4 and 8, 5 and 7, or 6 and 6, with
+    exactly two most likely labels on each die. If on each die the lighter labels all have the
+    same probability, both dice are fair. Dividing by the probability of the least label
+    on the same die (a maximum) gives algebraic integer weights. If the first die has exactly two lighter labels with normalized
+    weights a and c, these generate the field of all normalized weights on both dice. Write h for
+    the number of lighter labels on the other die. If c has degree D > 1 over ℚ(a), then h ≥ 2D,
+    also with a and c exchanged. Thus h = 6 bounds both relative degrees by three. If c is a
+    rational affine function of a, then the degree d of a over ℚ satisfies 2d ≤ h + 3.
   authors:
   - twinheterodox
   license: Apache-2.0
