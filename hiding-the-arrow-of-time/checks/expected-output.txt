@@ -1,0 +1,13 @@
+14-bit layer: 16384 subsets, minimum witness size 6, 49 of that size
+Six-site parity success (%): 94.2921190432
+Likelihood pairs: 6
+Two full frames, optimal success (%): 99.9478649721
+Two full frames, optimal error: 6364139143294202437980450379719019053/12207031250000000000000000000000000000000
+Four lights, three frames: asymmetric full law, 512 matching schedule/answer probabilities
+Unequal widths: 512 flip patterns, 1344 nearest residuals, 630 nonzero reassignments
+Schedules at heights 1 through 12: 8190
+33-bit tile: 131072 inputs, minimum distance 5, minimum witness size 5
+Volume and flip-tail constants verified, union bounds for sizes 17 through 256
+Private seeds: 33 sources, 16 responses, minimum source support 5
+49 lights, threshold test success (%): 99.4674046694
+Packing: thin rectangles 1656 wide rectangles 35208 wide rectangle/scale choices 140694

@@ -1,0 +1,878 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\definecolor{deep}{RGB}{29,59,99}
+\definecolor{warm}{RGB}{162,67,12}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={How much space does it take to hide the arrow of time?},
+ pdfsubject={A sharp width threshold for stationary movies with local updates and independent noise}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries How much space does it take to hide the arrow of time?\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+A stationary movie shows a rectangle of lights. Each light updates from nearby data and fresh randomness that neighbors may share, then flips independently with probability \(1/100\). Can two complete frames reveal the direction of play with vanishing error while a viewer inspecting a fixed positive fraction of each frame learns exactly nothing, even with adaptive choices and unlimited time?
+
+We prove that with bounded interaction range this is possible precisely when the width \(w\) is at least of order \(\log L\), where \(L\) is the length. In this regime the optimal order of \(-\log\eps\) is \(w\), where \(\eps\) is the least two-frame error. We also prove that one viewing fraction works for all screen shapes if the range \(r\) may vary. The least range needed for error at most \(1/4\) has order \(\max\{1,(\log L)/w\}\). Above a sufficiently large constant multiple of this scale the optimal order of \(-\log\eps\) is \(rw\). We show that keeping fresh randomness private raises the least range to order \(L\) at the same viewing fraction.
+\end{abstract}
+
+\section{Two ways to watch a movie}
+
+A clock goes round the three states \(0,1,2\), starting at a uniformly chosen state. Two successive readings tell us which way the clock is running. Suppose that instead of displaying the reading we spread it across a screen. At each tick choose a fresh uniform string of \(N\) ternary digits whose sum modulo three is the current reading. Anyone who sees the whole screen can add. Anyone who misses even one digit sees independent uniform digits. The missing position can change at every tick, even according to the digits already seen.
+
+This is an easy way to hide the direction of time. It is also fragile. Suppose each digit is independently replaced by a fresh uniform digit with probability \(p>0\). One replacement anywhere makes the whole frame uniform, whatever the reading. The probability that a frame escapes replacement is only \((1-p)^N\).
+
+Can we hide the direction just as completely from someone who sees a fixed fraction of every frame, yet make it increasingly easy to read from two \emph{noisy} frames? We also want the screen to run itself. Each light should use only nearby lights and nearby randomness. The noisy picture the viewer sees is the entire state available at the next tick.
+
+At bounded interaction range the shape of the screen decides the answer. A long line fails. A square works. Even a rectangle whose short side grows only logarithmically with its long side works. The viewer with restricted access can eventually visit every site, as often as desired, and still do no better than guess.
+
+For a small example, consider the 28 lights in \secref{sec:small}. Five lights per frame give no information for any duration. Six well-chosen lights per frame give a \(94.29\%\) chance of guessing correctly from just two frames. Two complete frames raise this to \(99.95\%\), to the nearest hundredth of a percent. The challenge on growing screens is to keep the cost of getting \emph{any} information proportional to the area.
+
+\subsection{The experiment}\label{sec:model}
+
+A frame consists of \(N=wL\) bits on a \(w\)-by-\(L\) grid with \(1\le w\le L\) and no wraparound. At each tick every site gets a fresh random seed. Seeds are independent across sites and ticks and independent of the past. A seed may contain several bits. Each site reads the old bits and fresh seeds within distance \(r\) in the maximum norm, for an integer \(1\le r\le L\). Neighbors may read the same seed. Each site computes its new bit, which then flips independently of everything else with probability \(p=1/100\). The functions and seed laws are fixed in time and known to the viewers. They may depend on position and on the rectangle. Every transition has positive probability, so there is a unique stationary law. We start in this law.
+
+A fair coin determines whether a stationary recording is played forwards or backwards. The first viewer can read up to \(k\) sites in each frame before advancing. Each choice may depend on all previous answers, including those in the current frame, and on private randomness. We call the movie \emph{blind at budget \(k\)} if the entire transcript, including the sites chosen, has the same law in both directions for every strategy and every finite duration. This gives equality of the laws on infinite records as well, by agreement on cylinder events.
+
+The second viewer sees just two consecutive complete frames, in playback order. Write \(\eps\) for the least probability of guessing the direction incorrectly, averaged over the fair coin. There is no restriction on the computation used to decide. We use natural logarithms unless a base is indicated.
+
+\subsection{Width and interaction range}
+
+A band of \(r\) columns contains \(rw\) lights. Doubling the distance a light can reach compensates, up to constants, for halving the width.
+
+\begin{theorem}[Width and range]\label{thm:width}
+Consider rectangles with \(L\to\infty\). There are movies with a fixed range bound and blindness at a fixed positive fraction of the sites for which \(\eps\to0\) if and only if \(w=\Omega(\log L)\).
+
+More precisely, allow \(1\le r\le L\) to vary and take \(k=\lfloor\alpha wL\rfloor\).
+\begin{enumerate}
+\item For each fixed \(0<\alpha<1\), every movie of range at most \(r\) blind at budget \(k\) satisfies \(\eps\ge e^{-C_\alpha rw}\) for all sufficiently large \(L\). For any fixed \(0<\theta<1\),
+\[
+             2rw\log 99\le\theta\log L
+                \quad\Longrightarrow\quad \eps\longrightarrow\tfrac12 .
+\]
+\item There are absolute constants \(0<\alpha_*<1\), \(c,C>0\) and an integer \(r_*\) such that, for all sufficiently large \(L\), whenever
+\[
+                        r\ge r_*,\qquad rw\ge C\log L ,
+\]
+there is a movie of range at most \(r\), blind at budget \(\lfloor\alpha_* wL\rfloor\), with \(\eps\le e^{-crw}\). Each frame is uniform on \(\{0,1\}^{wL}\).
+\end{enumerate}
+\end{theorem}
+
+To see the fixed-range conclusion, suppose \(w\ge\delta\log L\) eventually. Take \(r\) fixed at least \(\max\{r_*,C/\delta\}\) in part~2. The same fraction \(\alpha_*\) works for every \(\delta>0\). The two bounds give the optimal order \(w\) for \(-\log\eps\), hence \(\sqrt N\) on a square. If \(w/\log L\) has lower limit zero, part~1 forces error tending to \(1/2\) along a subsequence for every fixed range and positive fraction.
+
+For a given rectangle let \(r_{\min}\) be the least range giving \(\eps\le1/4\) at that fraction \(\alpha_*\). Part~1 with \(\theta=1/2\) and part~2 give, uniformly in \(w\),
+\[
+                  r_{\min}=\Theta\big(\max\{1,(\log L)/w\}\big).
+\]
+Thus even a line works with logarithmic range. If each light can read only its own fresh seed, the least range grows linearly with \(L\), even on a square (Proposition~\ref{prop:private}).
+
+For \(w\sim\delta\log L\) the necessary and sufficient order of the fixed range for vanishing error is \(1/\delta\) as \(\delta\downarrow0\). The fraction may be small and we do not determine the transition constant.
+
+\subsection{What makes the question difficult?}
+
+A single long parity can hide a bit from every small set of sites. Under independent flips the bias of a parity of length \(m\) is only \((1-2p)^m\). One might therefore try to use many short parities. But if even one short parity reveals the direction, a viewer can simply read it.
+
+We use two kinds of parity. Short ones have \emph{the same value in both directions}. They reveal where there may have been errors. Every parity whose value changes with the direction uses a positive fraction of the screen. The short checks let the full viewer correct errors before reading the long parities. \secref{sec:exchange} explains why repeatedly changing the observed sites gives no advantage.
+
+Why a logarithm? A noisy band has a chance exponentially small in \(rw\) of erasing dependence on what went before. There are order \(L/r\) opportunities for this to happen. We make this argument precise for arbitrary local rules by conditioning on the old frame and reading the new one from left to right. In the other direction we protect equations at many scales without spending a fixed fraction of the available space at every scale. We then use the available range twice, to reduce the error probability of each equation and to raise the number of readings needed to learn anything from it.
+
+\subsection{Related work}
+
+Lynn, Holmes, Bialek and Schwab~\cite[Fig.~1(d)]{lynn} give a noisy XOR example in which irreversibility appears at the level of triples and is missed by pairwise statistics. Gladden~\cite[Sec.~2]{gladden} studies a reversible binary record that forces dissipation in hidden continuous-time realizations. Our question concerns the order of the displayed frames themselves. All sites are observable. The restriction is on how many can be read per frame, and the equality required covers the entire adaptively selected record. We draw no conclusion about heat dissipated in producing the frames.
+
+We use polynomial evaluation and interpolation~\cite{reed,shamir} and a projection argument for nested linear codes~\cite{geil,nested}. Pattison, Krishna and Preskill~\cite{pattison} use a hierarchy to implement a quantum memory with local gates. Yoshida, Tamiya and Yamasaki~\cite{yoshida} study space costs of concatenated codes. Lin, Wills and Hsieh~\cite[Sec.~6]{lin} use subdivision to place classical codes on a grid. Here we must generate a random vector locally in one tick. A circuit taking many steps to encode a message would not meet that requirement. We will instead \emph{display the discrepancies} of a proposed computation whose internal values are independent random bits. The decoder can then reconstruct what the computation would have done. How to protect these discrepancies, including those along long connections, will occupy most of the proof.
+
+\section{Why a narrow screen fails}\label{sec:converse}
+
+It suffices here to consider the viewer who reads the same set of at most \(k\) sites in two successive frames. In particular, all the bounds in this section hold under this weaker requirement alone.
+
+\subsection{How local terms disappear}\label{sec:local}
+
+Let \(\pi\) be the stationary distribution, \(P(x,y)\) the transition probability and \(\mu(x,y)=\pi(x)P(x,y)\) the joint law of two successive frames \(X,Y\). Write \(\mu^*(x,y)=\mu(y,x)\). Their relative entropy is
+\begin{equation}\label{eq:entropy}
+ D=\sum_{x,y}\mu(x,y)\log\frac{\mu(x,y)}{\mu^*(x,y)}
+    =\E\big[\log P(X,Y)-\log P(Y,X)\big].
+\end{equation}
+Indeed the two expectations of \(\log\pi\) agree by stationarity. A function \(f(x,y)\) that uses a common set of at most \(k\) sites in the two frames satisfies
+\(\E f(X,Y)=\E f(Y,X)\) by blindness. Thus we may subtract any sum of such functions from \(\log P\) in~\eqref{eq:entropy}. The sets used by the different summands can overlap.
+
+With private seeds, only the old frame is shared. For fixed \(x\), \(P(x,y)\) factors over sites. Each log factor uses at most \((2r+1)\min\{w,2r+1\}\) sites, including the output site. Thus \(D=0\) if \(k\ge w(2r+1)\). At any fixed positive viewing fraction, sharing fresh randomness is essential if \(r=o(L)\).
+
+To turn bounds on \(D\) into bounds on error, put \(H=\sum_{x,y}\sqrt{\mu(x,y)\mu^*(x,y)}\). Jensen's inequality applied under \(\mu\) gives \(H\ge e^{-D/2}\). Factoring \(\mu-\mu^*\) as a difference of squares and using Cauchy--Schwarz gives
+\(\TV(\mu,\mu^*)=\tfrac12\sum|\mu-\mu^*|\le\sqrt{1-H^2}\).
+Choosing the more likely order at each pair therefore gives
+\begin{equation}\label{eq:testing}
+ \eps=\tfrac12(1-\TV(\mu,\mu^*))
+ \ \ge\ \tfrac12(1-\sqrt{1-e^{-D}})\ \ge\ \tfrac14 e^{-D}.
+\end{equation}
+In particular \(D\to0\) forces \(\eps\to1/2\).
+
+\subsection{Cutting the screen}
+
+Set \(k=\lfloor\alpha wL\rfloor\). Cut the length into slabs of \(\lfloor k/w\rfloor\) columns, with the last possibly shorter. There are \(O_\alpha(1)\) cuts. At each cut set aside the outputs within \(r\) columns on either side. The bands may overlap. Their union \(J\) has size \(O_\alpha(rw)\).
+
+Conditional on \(X=x\), the remaining outputs in distinct slabs are independent. Each slab uses seeds and inputs only from that slab. Thus the logarithm of the probability of all remaining outputs is a sum of terms which disappear from~\eqref{eq:entropy}. What remains is the log probability of the prescribed bits on \(J\), conditional on \(x\) and the other outputs. Even if all seeds were also given, this probability would be at least \(p^{|J|}\), by the independent final flips. The same bound holds on averaging over the conditional seed law. The remaining log probability lies in \([|J|\log p,0]\), so
+\[
+                         D\le |J|\log(1/p)=O_{\alpha}(rw).
+\]
+This proves the exponential lower bound on error. To force the error all the way up to \(1/2\) on thin screens we must also use the distance between the cuts.
+
+\subsection{How quickly a strip forgets}\label{sec:forget}
+
+For a fixed old frame, read the new one from left to right. How much can the first few columns still affect the predicted distribution near the right end? A block of \(2r\) columns shares seeds only with adjacent blocks. For any prescribed block the ratio of its smallest to its largest possible likelihood over the choices of seeds is at least \((p/(1-p))^{2rw}\). This supplies a little forgetting at each step.
+
+\begin{lemma}\label{lem:strip}
+Put \(m=\lceil L/(2r)\rceil\) and \(a=(p/(1-p))^{2rw}=99^{-2rw}\). For any integer \(s\ge0\) with \(2rw(s+2)\le k\),
+\[
+                              D\le 2m a^{-1}(1-a)^s .
+\]
+\end{lemma}
+
+\begin{proof}
+In addition to the \(m\) output blocks of \(2r\) columns, partition the seeds into blocks of the same size shifted \(r\) columns to the left. Allow empty positions beyond the ends. Write \(U_i\) for the independent seed blocks, with laws \(\nu_i\), \(1\le i\le m+1\). Given the old frame \(x\) and the seeds, the likelihoods of the prescribed output blocks \(y_i\) multiply. If block \(i\) has \(n_i\le 2rw\) sites, divide its likelihood by \((1-p)^{n_i}\) and call the resulting function \(K_i(U_i,U_{i+1})\). Then \(a\le K_i\le1\), including for a short final block. The scaling cancels in conditional seed laws and in differences of predicted log likelihoods for the same block.
+
+Write \(\log P(x,y)\) as the sum of the logarithms of the conditional probabilities of \(y_i\) given \(x,y_1,\ldots,y_{i-1}\). In each summand retain only the last \(s\) output blocks of the conditioning history, or all if fewer. The shortened summand uses only the current and retained blocks and an input margin of \(r\) columns on either end. Indeed the joint likelihood of these blocks is obtained by integrating their kernels against independent seed laws. It uses at most \(2rw(s+2)\) sites, so the shortened summand disappears from~\eqref{eq:entropy}.
+
+For \(i>s\) put \(j=i-s\). We compare two predictions that see the same \(y_j,\ldots,y_{i-1}\) and differ in the information to the left of \(j\). Start with the two \emph{posterior} laws of \(U_j\), each already conditioned on that common segment. We use only that their total variation distance is at most one. Given \(U_j\), earlier observations no longer enter the transitions through the segment. For \(j\le\ell<i\) both predictions use the same transition from \(U_\ell=u\) to \(U_{\ell+1}\), namely
+\begin{equation}\label{eq:kernel}
+       \frac{K_\ell(u,v) h_{\ell+1}(v)\,\nu_{\ell+1}(dv)}{h_\ell(u)},
+ \qquad
+ h_\ell(u)=\int K_\ell(u,v) h_{\ell+1}(v)\,\nu_{\ell+1}(dv),
+ \quad h_i=1 .
+\end{equation}
+The factor \(h_{\ell+1}\) is the scaled likelihood of the part of the segment still to come. Integrating the product from the right proves the formula, a spatial use of the forward smoothing kernel of Douc, Moulines and Ritov~\cite[Definition~2]{douc}.
+
+Since \(h_\ell(u)\le\int h_{\ell+1}\,d\nu_{\ell+1}\) and \(K_\ell\ge a\), the law in~\eqref{eq:kernel} dominates \(a\) times the probability measure obtained by normalizing \(h_{\ell+1}\nu_{\ell+1}\). Removing this common part leaves mass \(1-a\). Thus the new total variation distance is at most \(1-a\) times the old one. The two conditional laws of \(U_i\) are therefore within \((1-a)^s\). Integrate \(K_i\) over the fresh \(U_{i+1}\) and then over these two laws. The two scaled predictions differ by at most \((1-a)^s\), and both are at least \(a\). Their logarithms differ by at most \(a^{-1}(1-a)^s\). Summing in both orders proves the bound.
+\end{proof}
+
+Under the hypothesis \(2rw\log99\le\theta\log L\) in Theorem~\ref{thm:width}(1), we have \(r=O(\log L)\) and \(a\ge L^{-\theta}\). Take \(s=\lfloor\alpha L/(4r)\rfloor\), admissible for all large \(L\). Then \(as\) is at least a positive constant times \(L^{1-\theta}/\log L\). Consequently \((1-a)^s\le e^{-as}\) beats the polynomial factor \(2m/a\). The bound~\eqref{eq:testing} and Lemma~\ref{lem:strip} prove the remaining converse.
+
+The same estimate even limits what a viewer of many complete frames can learn. For \(T\) consecutive frames the relative entropy between the two orders is \((T-1)D\). Indeed the stationary endpoint terms again cancel in expectation, leaving one copy of~\eqref{eq:entropy} per transition. For \(rw=o(\log L)\) we may choose \(\theta\) arbitrarily small. For every fixed \(0<\eta<1\), choosing \(\theta<\eta\) gives \((T-1)D\to0\) even for \(T\le\exp(L^{1-\eta})\). The full viewer's success probability still tends to \(1/2\).
+
+\section{From one hidden bit to an entire movie}\label{sec:exchange}
+
+We now build examples. All sums of bits are taken modulo two. Think of a label \(b\in\F\) that we want to read from a long, noisy vector, even though every small selection of its coordinates has the same law for both labels. We begin with a single vector. The time dependence will then require just an exchange of two layers.
+
+\subsection{Which observations can reveal a label?}
+
+For a binary matrix \(A\), a vector \(a\), and a vector \(u\) of independent fair bits, let
+\[
+                     Z_b=Au+ab,\qquad C=\operatorname{im} A .
+\]
+The clean vector is uniform on the translate \(C+ab\). A \emph{witness} is a set of coordinates whose sum is \(b\) identically in \(u,b\). Thus the chosen rows of \(A\) sum to zero and the chosen entries of \(a\) to one.
+
+\begin{lemma}\label{lem:wit}
+On a set \(I\) the two clean laws agree if and only if \(I\) contains no witness. In that case there exists a vector of \(C+a\) vanishing on \(I\).
+\end{lemma}
+\begin{proof}
+Project onto \(I\). The two uniform laws agree exactly when the projected offset belongs to the projected subspace. This gives the vector vanishing on \(I\). If the offset lies outside, a linear functional vanishing on the projected subspace takes value one on the offset. Its support is a witness.
+\end{proof}
+
+For \(a\notin C\), this is the one-bit privacy criterion for \(C\subset C+\langle a\rangle\) in Geil et al.~\cite[Theorem~3]{geil} and Galindo et al.~\cite[Theorem~2]{nested}. A check whose sum is always \emph{zero} can be short.
+
+\clearpage
+\subsection{The exchange}\label{sec:swap}
+
+Pair corresponding sites of two layers locally. Let \(P\) now denote the layer swap. With independent fresh samples in each layer, use the update
+\begin{equation}\label{eq:movie}
+             Y=PX+Z,\qquad Z=(Z_1,Z_0)+E ,
+\end{equation}
+where \(E\) consists of the independent final flips. The labels \(1,0\) are fixed parts of the rule. No shared random choice of direction is supplied to the lights.
+
+For uniform \(X\), the new frame \(Y\) is uniform even conditional on \(Z\). In stationarity the increment \(Z\) is independent of either endpoint separately. The viewer given the ordered pair \(X,Y\) can form \(Y+PX\). With the order reversed this calculation gives
+\[
+                             X+PY=PZ .
+\]
+Thus reversal simply exchanges the two label laws in the increment. The reverse process is Markov with the same exchange and independent increments of this exchanged law, by the uniform stationary distribution.
+
+\begin{proposition}\label{prop:translation}
+For \(0<p<1/2\), the movie~\eqref{eq:movie} is blind at budget \(k\) if and only if every witness has size greater than \(k\). A decoder of one noisy vector with error at most \(\eta\) under either label gives two-frame error at most \(\eta\).
+\end{proposition}
+\begin{proof}
+The full viewer decodes the first layer of the increment. Suppose first that all witnesses have size greater than \(k\). For the adaptive viewer, fix the strategy's random tape and a proposed finite transcript. This fixes all the queried sites.
+
+Leave even frames unchanged. In each layer of each odd frame add a vector from \(C+a\) vanishing on its queried sites, by Lemma~\ref{lem:wit}. On every path with this transcript all answers are unchanged, so by induction all the adaptive choices are unchanged too.
+
+Each transition has exactly one translated endpoint. Its increment changes by a pair of vectors in \(C+a\), possibly swapped. This exchanges the two clean cosets, with the flip law unchanged. The starting law is uniform. Thus translation pairs every forward path giving the transcript with a reverse path of equal probability giving the very same transcript. Adding the vectors again inverts the pairing. Sum over paths and then average over the random tape.
+
+Conversely, if \(I\) is a witness of size \(t\le k\), read \(I\) in layer 2 of the first frame and layer 1 of the second. Adding the \(2t\) answers cancels the old frame and gives the direction bit up to \(t\) independent flips, so the success probability is
+\[
+                  \tfrac12\big(1+(1-2p)^t\big)>\tfrac12 .
+\]
+On a fixed screen, disjoint successive pairs give independent tests conditional on direction. A majority vote therefore has error tending to zero as the recording grows.
+\end{proof}
+
+Only the proof uses the completed transcript to choose translations. The pairing leaves extra sites filled afresh with fair independent bits untouched.
+
+\clearpage
+\section{An example with 28 lights}\label{sec:small}
+
+Use two layers of 14 lights. Each layer consists of two groups of seven. Index the positions of a group by the nonzero triples \(j\in\F^3\). To encode a bit \(y\), take a fresh uniform triple \(x\) and form the seven bits
+\[
+                         c(y,x)_j=y+x\cdot j .
+\]
+Two distinct nonzero triples are linearly independent, so any two entries are independent fair bits for either value of \(y\). Three entries can give an exact reading. For example, the sum at \(100,010,110\) is \(y\), since each random bit occurs an even number of times.
+
+For label \(b\), choose a fresh fair bit \(s\) and independently sample the triples \(x,x'\). Use
+\[
+                       Z_b=(c(s+b,x),c(s,x')) .
+\]
+Any five positions include at most two in one of the groups. Those positions are fair even conditional on \(s,b\) and the other group. Averaging over \(s\) makes the other group's law independent of \(b\) as well. Three positions of the indicated kind in each group give \(b\) by addition. The smallest witness thus has size six.
+
+\begin{center}
+\begin{tikzpicture}[x=0.54cm,y=0.62cm,font=\small]
+  \foreach \y/\word in {2.4/{First frame},0/{Second frame}}{
+   \node[anchor=east] at (-.8,\y) {\word};
+   \foreach \start in {0,9}{
+     \foreach \i in {0,...,6}{
+       \draw[fill=black!5,draw=black!45] (\start+\i,\y) circle (0.125);
+       \draw[fill=black!5,draw=black!45] (\start+\i+0.34,\y) circle (0.125);
+     }
+   }
+  }
+  \foreach \start in {0,9}{
+    \foreach \i in {0,1,2}{
+      \draw[deep,line width=.7pt,-{Stealth[length=4pt]}] (\start+\i+.34,2.19)--(\start+\i,.21);
+      \fill[warm] (\start+\i+.34,2.4) circle (.14);
+      \fill[deep] (\start+\i,0) circle (.14);
+    }
+  }
+  \node at (3.17,3.25) {Group 1};
+  \node at (12.17,3.25) {Group 2};
+  \node[anchor=west,text=warm] at (16.1,2.4) {layer 2};
+  \node[anchor=west,text=deep] at (16.1,0) {layer 1};
+\end{tikzpicture}
+\par\medskip
+\parbox{.92\linewidth}{\small Horizontal pairs show the two layers. The arrows join readings to add at \(100,010,110\) in each group. Sum the six resulting bits to estimate the direction.}
+\end{center}
+
+Apply the exchange in~\eqref{eq:movie}. Five lights per frame give no information for any duration. The illustrated test with six lights per frame succeeds when an even number of the six increment bits flipped. Its success probability is
+\[
+                         \tfrac12(1+0.98^6)=0.942921190432 .
+\]
+Only the six new flips enter. All previous noise is already in the first frame and cancels in the increment.
+
+Seeing more than six lights helps. The sum of two different clean readings of \(y\) in the same group must be zero. Disagreement signals an error without disclosing \(y\). To calculate the best possible use of all such information, let \(\mathcal C_b\) be the 128 clean words of a layer with label \(b\). They are distinct since a triple of entries recovers each group bit and the unit indices then give the random triple. For a noisy word \(z\) of length 14 the likelihood is
+\[
+                f_b(z)=\frac{\sum_{c\in\mathcal C_b}99^{14-\wt(z+c)}}
+                                  {128\cdot 100^{14}},
+\]
+where \(\wt\) counts ones. The observed increment is independent of the uniform first frame. Hence the optimal success probability on two complete frames is
+\begin{equation}\label{eq:small}
+        \frac12\sum_{u,v\in\F^{14}}
+              \max\{ f_1(u)f_0(v),f_0(u)f_1(v)\}
+                 = 0.999478649721\ldots .
+\end{equation}
+From the extracted verification archive, \texttt{python3 checks/check.py} evaluates this sum by grouping words with identical likelihood pairs.
+
+The example fits on a fixed small grid with a range covering the grid. Simply repeating it on a large screen leaves six sites per frame sufficient. The next task is to make the smallest witness grow with the \emph{area} while the range stays fixed.
+
+\section{The design of a large screen}\label{sec:plan}
+
+We build the clean increment in two stages. First arrange \(q\) square blocks in a row. Each has a size parameter \(S\), comparable with its side. All \(q\) blocks must contribute to a witness, so it pays for their combined area. A decoder, however, can fail if just one block goes wrong. We need an error bound that decreases exponentially with the side of a block.
+
+In the second stage we replace each observation by a small rectangle of lights, called a tile. A tile will let us use additional interaction range to make the error rate of each observation very small. It must also force the restricted viewer to read many lights to get any information from that observation.
+
+\begin{lemma}[First stage]\label{lem:static}
+There are absolute constants \(A_0,r_0\ge1\), \(c_0,C_0,\rho_0>0\) and a set \(\mathcal S\) of positive integers meeting every interval \([x/2,x]\) for all sufficiently large \(x\), with the following property.
+
+For \(S\in\mathcal S\) and any integer \(q\ge1\), two layers for the exchange~\eqref{eq:movie} fit in a rectangle of width at most \(A_0 S\) and length at most \(A_0 qS\), with sampling and swap of range at most \(r_0\). In either layer every witness has size at least \(c_0 qS^2\).
+
+Suppose that for every fixed set of \(j\) observation positions the probability that all \(j\) are wrong is at most \(\rho^j\), where \(0<\rho\le\rho_0\). Then a decoder recovers the label of a layer with error at most
+\begin{equation}\label{eq:firststage}
+                              C_0 q\,\rho^{S/4}
+\end{equation}
+under either label, provided the error hypothesis holds under that label.
+\end{lemma}
+
+Here a wrong observation means that its bit has changed from the clean increment. The bound allows the first stage to receive estimates from a decoder for the tiles. We will use \(\rho=\exp(-\lambda M)\) on tiles of \(M\) lights, giving an exponent proportional to \(MS\). The gain in witness size must also be proportional to \(M\).
+
+\subsection{What the viewer does}
+
+The full viewer first adds the swapped old frame to the new one. This exposes the noisy increment. The viewer decodes the tiles to obtain estimates of the observations in Lemma~\ref{lem:static}. These are binary equations, organized into a tree in each block. Short parity checks help correct the estimates. The viewer then decodes each tree from the leaves up and finally adds the corrected equations connecting the roots. We describe these equations first, prove the lemma in \secref{sec:count}, and return to the tiles in \secref{sec:tiles}.
+
+\subsection{Three costs to balance}
+
+To understand the first stage, imagine trying to protect a single bit by recursively splitting it among a square array of \(B^2\) children. We want almost all the children to be necessary to obtain any information, but we must be able to correct some wrong children. We will give up about \(4B\) children in the first requirement to correct nearly \(2B\) errors in the second.
+
+There is a third cost. Even an excellent rule for combining the children is useless if one noisy bit at the parent can spoil the result. We must protect the equations at the parent. We give each equation a \emph{width}, the number of parallel versions of it in the drawing. A wide equation will require a correspondingly large cluster of errors to spoil it. Width uses space. Spending a fixed proportion of the side length of every square on its own equations would multiply the side length by an extra factor at every generation.
+
+Here is how we allocate space. Let \(H\ge1\) be the height of one tree. Count heights upwards from \(0\) at the leaves to \(H\) at the root. Define
+\begin{equation}\label{eq:schedule}
+ \begin{aligned}
+  d_h&=\min\{h,H-h\},  & B_h&=\lambda_h(6+d_h)^2\quad(1\le h\le H),\\
+  S_0&=1, & S_h&=B_h S_{h-1}\quad(1\le h\le H),\\
+  S&=S_H, & t_h&=\lceil 2^{-d_h}S_h\rceil\quad(0\le h\le H),
+ \end{aligned}
+\end{equation}
+where each \(\lambda_h\) is 1 or 2. A node of height \(h>0\) has \(B_h^2\) children. A subtree at height \(h\) has exactly \(S_h^2\) leaves. Its own equations have width \(t_h\).
+
+The fraction \(t_h/S_h\) starts at one, shrinks towards the middle of the tree, then grows back to one. This last increase is the reason for correcting nearly \(2B_h\) errors instead of just \(B_h\). The cost of failure at the parent may be twice \(B_h\) times the cost at a child. In detail,
+\begin{equation}\label{eq:cost}
+ t_0=1,\quad t_H=S,\quad t_h\ge18^h,\qquad
+                    t_{h-1}\le t_h\le 2B_h t_{h-1}\quad(h\ge1).
+\end{equation}
+These follow from \(B_h\ge36\), \(|d_h-d_{h-1}|\le1\), and rounding up. Two uniform bounds will be useful. For each fixed polynomial \(Q\) with nonnegative coefficients,
+\begin{equation}\label{eq:sums}
+ \sum_{h=0}^H Q(1+d_h)\frac{t_h}{S_h}=O_Q(1),\qquad
+ \sum_{h=0}^H\frac{Q(1+h)}{t_h}=O_Q(1).
+\end{equation}
+Indeed \(t_h/S_h\le 2\cdot2^{-d_h}\) and each distance \(d_h\) occurs at most twice. The second bound follows from \(t_h\ge18^h\). The first pays for the drawing. The second pays for counting possible failures.
+
+Take \(\mathcal S\) to be the set of all \(S_H\) in~\eqref{eq:schedule}. For a given \(H\), let \(U_H\) denote the choice with every \(\lambda_h=1\). The possible sizes are \(2^j U_H\) for \(0\le j\le H\). In the list of distances \(d_1,\ldots,d_H\), increasing \(H\) by one inserts just \(\lfloor(H+1)/2\rfloor\). Hence
+\[
+               U_{H+1}/U_H=(6+\lfloor(H+1)/2\rfloor)^2\le 2^H
+\]
+for large \(H\). Taking \(U_H\le x<U_{H+1}\) and rounding down to an available multiple proves the interval assertion of the lemma.
+
+\section{A computation the screen can display in one tick}\label{sec:circuit}
+
+We first specify an abstract system of binary equations. The geometry and the protection of each equation will come later. Each equation gives one observed bit, which we call a row. Every variable in the equations is a fresh independent fair bit. The only other input is the fixed label \(b\).
+
+\subsection{What a parent would like to send}
+
+Give a node at height \(h\) a vector of
+\[
+                         K_h=4\lceil\log_2(2(7+d_h))\rceil
+\]
+input bits. A leaf displays its input bits directly. For height \(h\ge1\) write
+\[
+                B=B_h,\qquad M=B^2,\qquad D_h=M-4B+2 .
+\]
+We describe an ideal linear map from the input and some fresh random bits to the \(M\) child inputs.
+
+Use a field \(F\) of \(2^{K_{h-1}}\) elements, fixing a binary basis. This field has at least \(M\) elements since \(7+d_{h-1}\ge 6+d_h\) and \(\lambda_h\le2\). Also \(K_h\le2K_{h-1}\) since \(d_h\le d_{h-1}+1\). Pad the input with zeros to obtain two field elements \(u,v\), injectively and linearly. Choose independent uniform field elements \(m_i\) and form
+\begin{equation}\label{eq:poly}
+       f(z)=\sum_{i=0}^{D_h-3}m_i z^i+u z^{D_h-2}+v z^{D_h-1}.
+\end{equation}
+Give each child the \(K_{h-1}\) bits of one evaluation at a distinct field point. These are Reed--Solomon evaluations~\cite[p.~300]{reed}, with two data coefficients and the remaining coefficients masking them by the interpolation principle of Shamir~\cite[pp.~612--613]{shamir}. Two elementary facts account for the choice of degree.
+\begin{enumerate}
+\item For each fixed input, any \(D_h-2\) evaluations are independent uniform field elements. The matrix of their lower coefficients is invertible by interpolation. Thus a sum of binary linear forms of the evaluations that eliminates all the masks \(m_i\) and yields a nonzero linear form on the input must use at least \(D_h-1\) children.
+\item Distinct polynomials differ at \(M-(D_h-1)=4B-1\) or more evaluation points, by the bound on the number of roots. Hence at most one polynomial lies within \(2B-1\) symbol errors of any received vector.
+\end{enumerate}
+Indeed, two polynomials within that radius would differ at most \(4B-2\) times. For example, at \(B=36\) there are \(1296\) children. Any \(1152\) reveal nothing about the input, while \(71\) wrong children can be corrected.
+
+\subsection{Replacing gates by observations}\label{sec:gates}
+
+An actual evaluation of~\eqref{eq:poly} could require data from far away. Consider first a calculation with just two gates. We intend to compute \(c=x+y\), then \(d=c+z\). Give \(c,d\) independent fair values of their own and display
+\[
+                    e_1=c+x+y,\qquad e_2=d+c+z .
+\]
+The decoder knows the error in the intended result exactly, since \(d=x+y+z+e_1+e_2\). The device displaying \(e_2\) needs no knowledge of \(x,y\) or \(e_1\). If we know \(d\) and both discrepancies, we can recover \(x+y+z\).
+
+Implement the binary linear map~\eqref{eq:poly} by an acyclic network of two-input sums and copies. Bound the number of uses of each value by two by inserting copy trees. Give every child input a dedicated final copy gate. A zero output can be produced by the empty sum. The number of gates, variables and incidences before spatial subdivision is bounded by a fixed polynomial in \(1+d_h\). For instance, each output bit can use its own tree of additions of the appropriate input and mask bits, supplied by copy trees. Both matrix dimensions are at most \(M K_{h-1}\).
+
+Now give \emph{every} gate output, including each child input, a fresh independent fair value. Display one row per gate, the sum of its assigned output and its prescribed inputs. The child input is the same variable in the final gate and in the child. These rows, called discrepancies, have two properties.
+\begin{itemize}
+\item Given the discrepancies, the actual child inputs are the ideal evaluation vector plus a known offset. To calculate it, set the inputs and masks to zero and propagate the discrepancies through the gates in order. Linearity proves this rule for every assignment.
+\item In a proposed identity among rows we may substitute the ideal gate values. This makes the discrepancies vanish. Any identity that was valid for all independent assignments must remain valid under this substitution.
+\end{itemize}
+
+A long incidence can be subdivided by inserting new variables and displaying the discrepancy between each copy and its source. For a wire entering a gate this just copies the source along the wire. On the output side, give the gate a new output variable and copy it along the wire to the original output. A wire ending at a direct observation is treated as an input wire. Both properties survive. Charge all these new rows to the node that made the connection, including a connection down to a child. A row owned by a node of height \(h\) has width \(t_h\). Each row contains at most three variables, and each variable occurs in at most three rows, allowing one incoming definition and two uses.
+
+\clearpage
+\subsection{Decoding and the cost of a witness}\label{sec:tree}
+
+Estimate the inputs of each node from its subtree, starting at the leaves. At a parent, use its displayed discrepancies to subtract the offsets from the child estimates. Seek a polynomial of degree less than \(D_h\) within \(2B_h-1\) wrong symbols and read the two leading coefficients. Use any fixed fallback if decoding fails or the padding is invalid. We need the following implication for \emph{every} assignment of variables, even if the assignment has been changed after looking at the errors.
+
+\begin{lemma}\label{lem:tree}
+If a node's input estimate is wrong, some row owned by the node is wrong or at least \(2B_h\) child estimates are wrong. For a leaf only the first alternative is possible.
+
+Also, any sum of rows of a height-\(h\) subtree equal identically to a nonzero linear form on its inputs alone uses at least
+\[
+                           \prod_{i=1}^h(D_i-1)
+\]
+leaf observations.
+\end{lemma}
+\begin{proof}
+If all the node's own observations are right, the offsets are correct. The error correction property of~\eqref{eq:poly} gives the first assertion. At a leaf, correct copy discrepancies and direct observations recover every bit.
+
+For the second assertion the empty product at a leaf is one. Setting its copies equal to their sources shows that a nonzero form requires a direct observation. At a parent, all internal variables of any one child occur only within that child's subtree. They must cancel there. The selected rows in each child therefore sum to a form on its input, possibly the zero form.
+
+Substitute the ideal gate values at the parent, including all copies along its wires. All its discrepancy rows disappear. The remaining sum of child forms on evaluations gives the prescribed nonzero form and is independent of all the parent's masks. The first property of~\eqref{eq:poly} forces at least \(D_h-1\) nonzero child forms. Applying induction separately in these children proves the product bound.
+\end{proof}
+
+At the root this product is at least a constant fraction of the number of leaves. Indeed,
+\begin{equation}\label{eq:product}
+ \prod_{h=1}^H(D_h-1)=S^2\prod_{h=1}^H(1-4/B_h+1/B_h^2)\ge c_0 S^2 .
+\end{equation}
+Here \(4/B_h\le1/9\) and \(\sum_h1/B_h\le 2\sum_{d\ge0}(6+d)^{-2}\), so the sum of the logarithmic losses is bounded absolutely.
+
+\subsection{Making every block necessary}\label{sec:chain}
+
+If each block separately contained the label, the viewer could concentrate on one block. Instead, let \(x_j\) be the first root input of block \(j\), and introduce independent fair interface bits \(s_1,\ldots,s_{q-1}\), with \(s_0=s_q=0\). Display the \(q\) connecting rows
+\begin{equation}\label{eq:chain}
+                   x_j+s_{j-1}+s_j+\mathbf 1_{\{j=1\}}b ,
+                       \qquad 1\le j\le q .
+\end{equation}
+Use copy chains along their incidences, assigning width \(S\) to all connecting rows and their copy discrepancies. Each \(x_j\) has at most two uses inside the block and this one outside use.
+
+In a witness, first set all the connecting copies equal to their sources. The first connecting row is required because it alone contains \(b\). Now \(s_1\) requires the second, \(s_2\) the third, and so on. Thus each block must supply \(x_j\) from its own rows. By~\eqref{eq:product} the cost is at least \(c_0qS^2\).
+
+For decoding, subtract the copy offsets and estimated root bits from~\eqref{eq:chain} and add all \(q\) results. Each interface bit cancels. Correct root estimates and connecting observations suffice. In particular we never have to estimate an interface bit individually.
+
+\section{Protecting a row without revealing the label}\label{sec:protect}
+
+We have made the witnesses large. But a single error in the first connecting row can still change the answer. Using many identical copies along the wire would require the same random bit at widely separated sites. We use different independent bits at neighboring positions and record how they differ.
+
+\subsection{Parallel rows and comparisons}
+
+After all wire subdivisions, write an abstract row as
+\(y_e=\sum_{v\in I_e}x_v+a_e b\), with width \(t_e\). Its incident variables form \(I_e\). Give variable \(v\) as many independent copies as its widest incident row requires, namely \(t(v)=\max_{e:v\in I_e}t_e\). Ignore unused variables. With all \(x_{v,j}\) independent and fair, the actual observations are
+\begin{equation}\label{eq:parallel}
+ \begin{aligned}
+      Y_{e,j}&=\sum_{v\in I_e} x_{v,j}+a_e b &&(1\le j\le t_e),\\
+      V_{v,j}&=x_{v,j}+x_{v,j+1}          &&(1\le j<t(v)).
+ \end{aligned}
+\end{equation}
+For the moment take one observation per position. If a sum is identically \(b\), set all copies of each variable equal. Every \(V\) vanishes and each original row remains with its multiplicity modulo two. This projects the witness to an abstract witness of no larger size.
+
+To compare successive versions of an equation we can use the short checks
+\begin{equation}\label{eq:check}
+        Y_{e,j}+Y_{e,j+1}+\sum_{v\in I_e}V_{v,j}=0
+                                   \qquad(1\le j<t_e).
+\end{equation}
+These hold for both labels. For example, if a row contains only \(x_v+b\), each \(V_{v,j}\) tells us exactly how the two successive readings differ. We can transport any reading back to the first level by adding the intervening comparisons. An error in a comparison can spoil this transport, which is why we correct the readings and comparisons together.
+
+\subsection{What a small connected error can do}
+
+Join two observation positions if they occur together in a check~\eqref{eq:check}. Call this graph \(J\). Each check has at most five terms and each observation belongs to at most three checks. Thus the degree is at most 12. Write \(T\) for the bipartite incidence graph of the abstract rows and variables. Project \(Y_{e,j}\) to \(e\) and \(V_{v,j}\) to \(v\). Adjacent positions in \(J\) project at distance at most two in \(T\).
+
+Given a noisy vector, choose a nearest vector in Hamming distance satisfying just~\eqref{eq:check}, with fixed tie breaking. Use the whole chain of blocks at once. The decoder passes the corrected \(Y_{e,1}\) for each row to the procedure in \secref{sec:tree} and \secref{sec:chain}. For analysis, subtract the true clean vector from the corrected vector. The nonzero positions of this residual split into connected components in \(J\).
+
+\begin{lemma}\label{lem:components}
+At least half the positions of each residual component suffered actual errors. There exists an assignment of the abstract variables with the original label \(b\) such that the following holds. Whenever the corrected \(Y_{e,1}\) disagrees with row \(e\) evaluated on this assignment, some residual component of size at least \(t_e\) contains a position projecting to \(e\) or a variable in \(I_e\).
+\end{lemma}
+
+\begin{proof}
+The residual satisfies the homogeneous checks. All nonzero terms of any check lie in a single component, so each component separately satisfies the checks. Toggling a component in the corrected vector gives another allowable correction. On that component the new vector agrees with the truth. If fewer than half the positions had suffered errors, this would strictly improve the correction. This is the minimum-weight comparison used in topological decoding~\cite[Sec.~V]{dennis}.
+
+For the second assertion, recall that the decoder only needs the label. We can change the assignment against which we judge its data. This is important because a small component can change the first reading of an arbitrarily wide row.
+
+For example, suppose we have just the rows \(x+b\) of width three and \(x\) of width one. A residual that flips the first reading of \(x+b\) and the first comparison of \(x\) passes both short checks. It looks like a component of size two has spoiled the width-three row. Compare the first readings instead with the assignment \(x_{1}+1\), where \(x_1\) is the original first copy. The wide row is now correct and only the width-one row is wrong. The following argument makes this choice consistently across all rows.
+
+Let \(W\) denote the indicator of a residual component of size \(\ell\). Some index \(i\) between \(1\) and \(\ell+1\) has no \(Y_{e,i}\) in this component, since each of its positions can exclude at most one index. For this component change the value of variable \(v\) by
+\[
+ z_v(W)=
+ \begin{cases}
+  \displaystyle\sum_{j=1}^{i-1}W(V_{v,j}) &\text{if }t(v)\ge i,\\
+  0&\text{otherwise}.
+ \end{cases}
+\]
+For every row \(e\) with \(t_e>\ell\), all these comparisons exist for its variables. Summing~\eqref{eq:check} on \(W\) from \(1\) through \(i-1\) gives
+\begin{equation}\label{eq:transport}
+ W(Y_{e,1})+\sum_{v\in I_e} z_v(W)=W(Y_{e,i})=0 .
+\end{equation}
+Thus for every such wide row the component's entire effect agrees with changing the variables. On the remaining rows an effect is possible only if \(W\) touches the row itself or an incident variable.
+
+Use the single assignment \(x_{v,1}+\sum_W z_v(W)\) in the abstract system. Equation~\eqref{eq:transport} shows that a row which is still incorrect must have a component of the stated kind. This change is made only in the analysis and never changes \(b\).
+\end{proof}
+
+The common assignment matters at block boundaries. A reassigned \(s_j\) still occurs twice in the sum of~\eqref{eq:chain}. Also the new assignment can depend on the noise. This causes no difficulty because Lemma~\ref{lem:tree} is deterministic for every assignment.
+
+\section{Fitting the equations on the grid}\label{sec:geometry}
+
+This section verifies two different distance requirements. Neighboring vertices in the incidence graph \(T\) must be close on the screen, so that sampling is local. Rows belonging to disjoint subtrees must be far apart \emph{in \(T\)}, so that one small error component cannot damage both. Two wires may cross in the drawing without sharing any variable. Such a crossing gives no shortcut in \(T\).
+
+Call a position in~\eqref{eq:parallel} an \emph{anchor} for a row if it projects to that row or to one of its variables, as in Lemma~\ref{lem:components}. Two nodes of a tree are incomparable if neither is an ancestor of the other.
+
+\begin{lemma}[Placement]\label{lem:geometry}
+The system~\eqref{eq:parallel} for \(q\) blocks, including the connections, fits in \(O(S)\) rows and \(O(qS)\) columns with absolute bounded range. The following bounds hold uniformly.
+\begin{enumerate}
+\item A height-\(h\) node has at most \(Q(1+d_h)S_h^2\) possible anchors for its own rows, for a fixed polynomial \(Q\). The connecting rows together have \(O(qS^2)\) possible anchors.
+\item For two incomparable nodes of heights \(h,i\) in a block, any two anchors for their respective rows have distance at least \(t_h+t_i\) in \(J\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give coordinates to keep track of the space taken up by successive levels. Start with a rectilinear drawing of the abstract incidence graph. Subdivide each long incidence into a path with private copy discrepancies as in \secref{sec:gates}. This use of subdivision is related to the geometric placement of classical codes in Lin, Wills and Hsieh~\cite[Sec.~6.1]{lin}. We must also make room for the parallel rows and for the comparisons at changes of width.
+
+\smallskip
+\noindent\textbf{Space per level.}
+Let \(P_h\ge10\) bound the number of the node's own vertices, its incident wires to be drawn and the total number of input ports of its children, before subdivision. By \secref{sec:gates} we can take \(P_h\) to be a fixed integer polynomial in \(1+d_h\). The node's input variables are its top ports. Each child port receives exactly one incidence from the parent.
+
+Put \(t_{H+1}=S\), and choose the pitch \(p_h\), margin \(g_h\) and square side \(\ell_h\) by
+\begin{equation}\label{eq:sides}
+ p_h=1000t_{h+1},\qquad g_h=(4P_h+10)p_h,\qquad
+ \ell_h=B_h\ell_{h-1}+(B_h+4)g_h ,
+\end{equation}
+where \(\ell_0=4g_0\) replaces the recurrence at a leaf. The pitch anticipates a wire arriving from the next level up. By~\eqref{eq:cost}, \(p_h/t_h\) is bounded by a polynomial in \(1+d_h\), including at the root. Dividing the recurrence by \(S_h\) and summing, the first bound of~\eqref{eq:sums} gives
+\[
+           \frac{\ell_h}{S_h}
+            =4g_0+\sum_{a=1}^h(B_a+4)\frac{g_a}{S_a}=O(1).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-.96cm,font=\small,>=Stealth]
+\draw[deep!60] (0,0) rectangle (6.6,4.65);
+\foreach \x in {1.55,3.12,4.69}{
+ \foreach \y in {1.82,3.28}{
+  \draw[deep!55,fill=deep!5] (\x,\y) rectangle ++(1.12,1.10);
+  \foreach \i in {0.35,0.59,0.83}{\fill[deep] (\x+\i,\y) circle(.036);}
+ }}
+\fill[deep] (2,0) circle(.045);
+\draw[deep,thick] (2,0)--(2,.64);
+\draw[deep,fill=white] (1.9,.54) rectangle (2.1,.74);
+\draw[warm,line width=1.05pt,->] (2,.75)--(2,1.12)--(.53,1.12)--(.53,2.97)--(3.71,2.97)--(3.71,3.26);
+\node[anchor=west] at (2.34,.61) {parent gate};
+\node[anchor=west] at (2.34,1.1) {private lane};
+\node[rotate=90] at (.9,2.05) {trunk};
+\node[deep,align=left,anchor=west] at (7.0,.78) {One wire descends in\\the left margin.};
+\node[deep,align=left,anchor=west] at (7.0,2.24) {It crosses the corridor\\above its child's row.};
+\node[deep,align=left,anchor=west] at (7.0,3.8) {Its last run ends at a\\dedicated input port.};
+\end{tikzpicture}
+\par\vspace{8pt}
+\parbox{.94\linewidth}{\small A cutaway view of one parent square. Only a few children, ports and wires are shown. The corridor between rows belongs to the parent. The same layout starts again inside each child.}
+\end{center}
+
+\smallskip
+\noindent\textbf{Routes.}
+Use coordinates increasing to the right and down from the upper left corner. Number the node's own vertices \(v=1,\ldots,V\le P_h\), inputs first. Place vertex \(v\) in column \(g_h+v p_h\), at height coordinate zero for an input and \(g_h\) otherwise. Number the wires \(e=1,\ldots,E\le P_h\). A wire between two own vertices runs vertically from each endpoint to the lane \(y=g_h+e p_h\) and horizontally along that lane.
+
+At a nonleaf place the child in row \(i\), column \(j\), \(0\le i,j<B_h\), with upper left corner
+\[
+      x_j=2g_h+j(\ell_{h-1}+g_h),\qquad
+      y_i=3g_h+i(\ell_{h-1}+g_h).
+\]
+The last boxes leave at least \(g_h\) to spare on the right and below. To reach a child, wire \(e\) follows its own lane left to column \(e p_h\), descends there to \(y_i-e p_h\), runs right to the designated input column of the child, then goes straight down to its port. Since \(P_h p_h<g_h/4\), the horizontal run lies in the corridor above the child row. The final vertical run has length at least \(p_h\).
+
+Walk each route in unit steps. A path between a row and a variable needs odd length to alternate between the two types. If necessary use one interior point twice, with a step of length zero between the two distinct vertices. Every new interior row is a copy discrepancy. Interior vertices on different wires always have distinct identities.
+
+\smallskip
+\noindent\textbf{Joining the roots.}
+Abut the root squares along a common top edge line \(y=0\). Put each connecting row above its first input at \(y=-6S\), and put the interface variables at the intervening square boundaries on that line \(y=-6S\). Run horizontally to the interfaces and vertically to the input, with the same subdivision convention. A band of height \(12S\) suffices, including the translations below.
+
+\smallskip
+\noindent\textbf{Parallel copies.}
+For index \(j\), translate a point of the drawing by
+\[
+                                (j-1,1-j).
+\]
+Place \(x_{v,j}\) and the observation \(V_{v,j}\), when present, at the translated variable point. Place \(Y_{e,j}\) at the translated row point. Thus a row reads the same translate of each incident variable. A comparison reads two neighboring diagonal translates. At a child input the parent can require more copies than the child does. Place the whole stack of these variables and comparisons with the incoming parent wire. The child uses the initial part of that same stack.
+
+We check that boundedly many entries land at any one point. On a straight horizontal or vertical segment the transverse coordinate determines \(j\), so a segment contributes at most twice at a point, including the parity adjustment. Within one node all horizontal lanes are separated by at least \(p_h\), including the lanes above successive child rows. The left trunks and own vertex columns are separated by at least \(p_h\), and at most three wires share an own vertex column. The last vertical runs are farther right. In a given child row their columns are separated by at least \(p_{h-1}=1000t_h\), even for two ports on one child. Runs to different child rows have disjoint vertical ranges with slack greater than \(t_h\). These separations exceed the shifts of the node's wires. The bounded vertex degree covers bends and endpoints.
+
+Across levels, the only part of a child's own drawing that can extend above its square consists of the tops of its input wires, by less than its own width \(t_{h-1}\). Its input stacks are already counted with the parent. A parent's drawing stays outside the interiors of the child squares because the translations go up and right, the trunks are in the left margin and the horizontal runs are above the squares. Sibling squares including their upper extensions are disjoint. A grandchild with its extension lies strictly inside the child square. Thus the drawings of levels two or more apart cannot pile up. The root band satisfies the same bound directly, with one vertical connection per root and at most two horizontal wires meeting at any interface.
+
+Replace each lattice point by a fixed square of sites, with separate slots for observations and fresh independent seeds. The bounded multiplicity just proved gives an absolute bound on the side, including both layers. Neighboring points still communicate within bounded range. The area bounds follow from \(\ell_h=O(S_h)\) and the root band.
+
+\smallskip
+\noindent\textbf{Anchors and separation.}
+A node has \(O(P_h\ell_h)\) abstract rows after subdivision. Each row has at most three incident variables. Their widths are at most \(t_{h+1}\), since only a top port can be used by the level above. This proves the asserted polynomial times \(S_h^2\) anchor bound by~\eqref{eq:cost}. The connecting wires have total length \(O(qS)\) and width \(S\), giving \(O(qS^2)\) anchors.
+
+Finally, any incidence path out of a nonroot subtree must pass through a port and its private incoming chain. The last straight run entering a height-\(h\) subtree has length at least the parent pitch \(p_{h+1}\ge1000t_h\). Two incomparable subtrees have disjoint such runs. A path between their own rows must traverse one from each, even if their drawings cross. Moving to the projections of anchors costs at most one step at either end, and each step of \(J\) projects to at most two steps of \(T\). Thus the distance \(d_J\) between the anchors satisfies
+\[
+              2d_J\ge p_{h+1}+p_{i+1}-2\ge1000(t_h+t_i)-2,
+\]
+which proves the claim.
+\end{proof}
+
+\section{Counting the errors that can change the answer}\label{sec:count}
+
+Assume the error bound of Lemma~\ref{lem:static} for fixed sets of positions in~\eqref{eq:parallel}. Correct all the short checks jointly and use the common assignment from Lemma~\ref{lem:components}. From now on call an abstract row \emph{bad} if its first corrected version is wrong for this assignment. A child estimate is compared with its input under the same assignment.
+
+\subsection{How much damage does a wrong root require?}
+
+Fix a block. If its root estimate is wrong, trace the failure downwards using Lemma~\ref{lem:tree}. At a node with a bad row of its own, stop. Otherwise choose \(2B_h\) children with wrong estimates and continue through them. At a leaf with a wrong estimate we necessarily stop. Call the resulting ordered subtree a failure tree. Its stops are pairwise incomparable.
+
+Give each stop at height \(h\) weight \(t_h\) and denote the sum of these weights by \(v\). Replacing a node by \(2B_h\) children does not decrease weight, by~\eqref{eq:cost}. Consequently
+\begin{equation}\label{eq:weight}
+       v\ge t_H=S,\qquad
+       \#\{\text{visited nodes at height }h\}\le v/t_h .
+\end{equation}
+For the second inequality, each such node has at least \(t_h\) weight in the stops below it, counting the node itself if it is a stop. These sets of stops are disjoint.
+
+At each stop choose a bad row and a component supplied by Lemma~\ref{lem:components}, with one of its positions as anchor for that row. It is tempting to add the component sizes. The same component might have been chosen many times. We claim that the sum \(\ell\) of the sizes of the \emph{distinct} chosen components still satisfies
+\begin{equation}\label{eq:charge}
+                                  \ell\ge v .
+\end{equation}
+A component chosen only once has the required size already. Inside a component chosen several times, take the ball of radius \(t_h-1\) about each of its anchors from height \(h\), with distances measured inside the component. These balls are disjoint by Lemma~\ref{lem:geometry}. Each contains at least \(t_h\) positions, by following a path to another anchor. Adding within each component and then over distinct components gives~\eqref{eq:charge}.
+
+\subsection{How many ways can this happen?}
+
+First fix \(v\). There are at most \(\exp(C_1 v)\) failure trees with a choice of anchor at every stop, for an absolute \(C_1\). Here are the details of the count. Each internal vertex has at least two children and each stop has weight at least one, so there are at most \(2v\) vertices. An ordered rooted tree on \(n\) vertices has at most \(4^n\) possible shapes, by recording the downward and upward steps of a traversal. For an internal node at height \(h\), specify which \(2B_h\) of its \(B_h^2\) children occur, in their natural order. At a stop specify one of at most \(Q(1+d_h)S_h^2\) anchor positions.
+
+Both extra choices cost at most a polynomial in \(1+h\) in the logarithm. Indeed \(B_h\le2(6+h)^2\) and \(\log S_h=O(h\log(h+6))\). By~\eqref{eq:weight} their total logarithmic cost is at most
+\[
+                  v\sum_{h=0}^H \frac{Q_1(1+h)}{t_h}=O(v)
+\]
+by the second bound of~\eqref{eq:sums}. This proves the count. In particular the number of sites in other blocks never enters it.
+
+For each distinct chosen component retain one representative anchor. Choosing a subset of the stops costs at most \(2^v\). In a fixed order of representatives, the positive sizes adding to \(\ell\) can be specified in at most \(2^\ell\) ways. A connected set of \(j\) positions through a given anchor has at most \(12^{2(j-1)}\) possibilities, by walking around a spanning tree in the graph of degree at most 12. We count only collections of disjoint sets. We may forget how the other stops were assigned to them, since~\eqref{eq:charge} already gives the size constraint.
+
+For a fixed such collection, at least half of its \(\ell\) positions must have suffered genuine flips, by Lemma~\ref{lem:components}. The probability is at most \(2^\ell\rho^{\ell/2}\) by summing over subsets. The components themselves were chosen after seeing the errors. We apply the error bound only to fixed subsets of positions. The probability of a wrong estimate at this root is therefore at most
+\begin{equation}\label{eq:count}
+          \sum_{v\ge S} e^{C_1v}2^v
+                       \sum_{\ell\ge v}(576\sqrt{\rho})^\ell .
+\end{equation}
+
+A bad connecting row, including any of its copy discrepancies, requires a component of size at least \(S\) through one of \(O(qS^2)\) possible anchors. The same walk and flip estimates bound its probability, summed over the connections, by
+\begin{equation}\label{eq:connect}
+                          C_2 qS^2\sum_{\ell\ge S}(288\sqrt{\rho})^\ell .
+\end{equation}
+If no root fails and no connecting row is bad, the sum in \secref{sec:chain} recovers \(b\) exactly. To finish Lemma~\ref{lem:static}, choose \(0<\rho_0<1\) so small that
+\[
+                         1152 e^{C_1}\rho_0^{1/4}\le e^{-2}.
+\]
+For \(0<\rho\le\rho_0\), summing the inner series of~\eqref{eq:count} leaves a geometric series with ratio \(1152 e^{C_1}\sqrt\rho\le e^{-2}\rho^{1/4}\). The ratio in~\eqref{eq:connect} is smaller still. The geometric denominators stay bounded away from zero. Summing over all \(q\) roots and including the connections gives a bound of the form
+\[
+                 C_3 q(1+S^2)e^{-2S}\rho^{S/4}
+                         \le C_0 q\,\rho^{S/4}.
+\]
+Together with the witness bound in \secref{sec:chain}, its preservation in \secref{sec:protect} and the placement in Lemma~\ref{lem:geometry}, this proves Lemma~\ref{lem:static} with constants independent of \(\rho\).
+
+\section{Using the available interaction range}\label{sec:tiles}
+
+Suppose we have room for \(M\) lights in place of each clean increment bit. Making \(M\) identical copies and taking a majority would give a small error probability. But a witness could use just one copy from each tile. Enlarging \(M\) would then reduce the guaranteed fraction of the screen needed for a witness. We want the cost of using a tile to grow with its area.
+
+\subsection{One bit in a tile}\label{sec:tile-code}
+
+For a clean observation \(y\), take \(d=\lfloor M/2\rfloor\) fresh independent fair bits \(u\in\F^d\) private to this tile and form
+\begin{equation}\label{eq:code}
+                                  Gu+hy\in\F^M .
+\end{equation}
+Here \(G\) is an \(M\)-by-\(d\) binary matrix and \(h\) is a column. The larger code \(\operatorname{im}[G\ h]\) should separate different words by a large distance, to protect the full viewer. The smaller code \(\operatorname{im}G\) should have a dual of large distance, to make it costly to cancel the private bits. This is the pair of classical distance conditions familiar from Calderbank and Shor~\cite{calderbank}. For related counting arguments see their Lemma~3 and Matsumoto~\cite[Sec.~2]{matsumoto}. We give the short binary argument with the constants we need.
+
+\begin{lemma}\label{lem:tile}
+For each \(M>16\) there is a choice of \(G,h\) for which every nonzero input to \([G\ h]\) gives a word of weight greater than \(M/16\), and every nonzero \(v\in\F^M\) with \(G^{\mathsf T}v=0\) has weight greater than \(M/16\).
+\end{lemma}
+\begin{proof}
+The number \(V\) of words of weight at most \(M/16\) satisfies
+\[
+     V\le 16^{M/16}\sum_{j=0}^M\binom Mj16^{-j}
+       =16^{M/16}(17/16)^M<2^{3M/8},
+\]
+since \((17/16)^8<2\). Choose the entries of \([G\ h]\) by independent fair bits. Each fixed nonzero input gives a uniform word. For each fixed nonzero \(v\), the vector \(G^{\mathsf T}v\) is uniform on \(\F^d\). The probability that either condition fails is at most
+\[
+                    2^{d+1}V2^{-M}+V2^{-d}
+                         \le 2^{2-M/8}<1 .
+\]
+Fix a successful choice. The choice of the matrix is part of the wiring.
+\end{proof}
+
+For a small example, the program in \secref{sec:verify} gives a tile of \(33\) lights with minimum distance five. It corrects any two flips. Number the lights from 1 to 33. Before the flips, the sum at positions \(1,10,14,24,28\) is \(y\), while the sum at \(2,9,25,26,32\) is always zero. The first set reads the bit and the second checks for errors. No four readings give any information about \(y\).
+
+\clearpage
+\noindent\textbf{Cost of reading.}
+Use independent private bits on distinct tiles. Let \(v_y\) select the sites of a witness in the tile for \(y\). Its private bits cancel only if \(G^{\mathsf T}v_y=0\), leaving \((h^{\mathsf T}v_y)y\). Thus the observations with coefficient one form an original witness. Each costs more than \(M/16\) sites, so after replacing the observations of Lemma~\ref{lem:static} by tiles, every witness has size at least
+\begin{equation}\label{eq:tile-cost}
+                              c_0 MqS^2/16 .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Cost of an error.}
+The full viewer subtracts the swapped frame before decoding. A nearest word in \(\operatorname{im}[G\ h]\) recovers \(y\) whenever fewer than \(M/32\) of the tile's final bits flipped. If \(F\) counts those flips, then
+\[
+ \Pr(F\ge M/32)\le 2^{-M/32}\E 2^F
+       =e^{-\lambda M},\qquad
+ \lambda=\frac{\log 2}{32}-\log(1.01)>0 .
+\]
+For any fixed \(j\) tiles, errors on all of them require at least this many flips in each tile. Those events are independent, even given the clean words. This proves the hypothesis of Lemma~\ref{lem:static} with \(\rho=e^{-\lambda M}\), regardless of ties in decoding. Choose an integer \(M_0>16\) so that \(e^{-\lambda M_0}\le\rho_0\). For \(M\ge M_0\) the resulting label error is at most
+\begin{equation}\label{eq:tile-error}
+                               C_0q e^{-\lambda MS/4}.
+\end{equation}
+
+\subsection{Fitting the tiles}\label{sec:fit}
+
+For blindness in~\eqref{eq:tile-cost} we want \(MqS^2\) comparable to the screen area. For accuracy in~\eqref{eq:tile-error} we want \(MS\) comparable to \(rw\). Give a tile length \(n\) proportional to \(r\) and choose its width \(a\) so that \(aS\) is comparable to \(w\). Then \(MS=naS\) has the desired order, provided we can fit at least one block.
+
+Let \(x_0\ge1\) be a threshold for the interval property of \(\mathcal S\) in Lemma~\ref{lem:static}. Fix an integer \(K\ge\max\{4,r_0+1,2A_0x_0\}\) and set \(n=\lfloor r/K\rfloor\).
+Choose \(r_*\) so large that \(r\ge r_*\) ensures \(n\ge\max\{M_0,2A_0x_0\}\) and \(n\ge r/(2K)\). Since \(r\le L\), we have \(L/n\ge K\). Fill any unused sites with fresh independent fair bits.
+
+\smallskip
+\noindent\textbf{Screens wider than \(n\).}
+For \(w>n\), take \(a=\lceil nw/L\rceil\) and \(M=an\). Thus \(a\) is the smallest integer tile width for which \(w/a\le L/n\). The reduced screen still has its long side along the length. We have \(1\le a\le n\). Since \(\lceil z\rceil\le 2\max\{1,z\}\) for \(z>0\),
+\[
+                 w/a\ge\tfrac12\min\{w,L/n\}\ge A_0 x_0 .
+\]
+Put \(x=w/(A_0a)\), take \(S\in\mathcal S\cap[x/2,x]\) and put \(q=\lfloor L/(A_0nS)\rfloor\). The argument of the floor is at least one, by \(S\le x\le L/(A_0 n)\). Enlarging each site in Lemma~\ref{lem:static} to an \(a\)-by-\(n\) rectangle fits both dimensions, since \(A_0aS\le w\) and \(A_0nqS\le L\).
+
+Put the old site's seeds at a fixed position of its tile, together with the fresh tile randomness. Each light evaluates its coordinate of~\eqref{eq:code} directly from these and neighboring seeds. For the swap it reads the same relative position in the partner tile. All required distances are at most \((r_0+1)n\le r\). In particular there is no intermediate noiseless frame.
+
+Using \(\lfloor z\rfloor\ge z/2\) for \(z\ge1\) gives
+\[
+ MqS^2\ge\frac{aLS}{2A_0}\ge\frac{wL}{4A_0^2},
+ \qquad MS\ge\frac{nw}{2A_0}.
+\]
+By~\eqref{eq:tile-cost} and~\eqref{eq:tile-error}, every witness costs at least \(c_0wL/(64A_0^2)\) and the error is at most \(C_0 L e^{-\lambda nw/(8A_0)}\).
+
+\clearpage
+\noindent\textbf{Screens of width at most \(n\).}
+Here a single tile can span the full width. We need only a chain. Use \(q=\lfloor L/(2n)\rfloor\) consecutive pairs of \(w\)-by-\(n\) tiles, one tile per layer in each pair. In each layer choose fresh independent fair interface bits \(s_1,\ldots,s_{q-1}\), set \(s_0=s_q=0\), and encode the \(q\) bits
+\[
+                    y_j=s_{j-1}+s_j+\mathbf 1_{\{j=1\}}b
+                       \qquad(1\le j\le q)
+\]
+by~\eqref{eq:code} with \(M=wn\). The layers use independent seeds. Place each \(s_j\) at the last column of pair \(j\), where both neighboring pairs can read it within distance \(2n\). Each swap moves by \(n\). Thus the whole update has range at most \(r\).
+
+The sum of the \(y_j\) is \(b\), and cancellation of the interface bits forces a witness to use every \(y_j\). The witness cost is at least \(qwn/16\ge wL/64\). Decode each tile and add the answers. The error is at most \(q e^{-\lambda wn}\le L e^{-\lambda wn}\).
+
+\smallskip
+\noindent\textbf{Conclusion.}
+In both cases take a single
+\[
+                      0<\alpha_*<\min\{1/64,c_0/(64A_0^2)\}.
+\]
+Proposition~\ref{prop:translation} gives blindness. Since \(n\ge r/(2K)\), the error in both cases is at most \(C_4 L e^{-c_4rw}\) for absolute constants \(C_4,c_4>0\). For \(rw\ge C\log L\) with \(C\) large enough, this is at most \(e^{-c_4rw/2}\) for all sufficiently large \(L\). This proves Theorem~\ref{thm:width}(2).
+
+\subsection{Other noise levels}
+
+The same orders hold for each fixed \(0<p<1/2\), allowing constants to depend on \(p\). In part~1 replace \(99\) by \((1-p)/p\). Inside a tile of \(M\) lights take \(m=\lfloor M/R\rfloor\) coded bits, repeating each \(R\) times for a fixed odd \(R\). For any particular pattern with at least \(R/2\) flips its probability is at most \([p(1-p)]^{R/2}\). Choose \(R\) so that the majority error is at most \((2\sqrt{p(1-p)})^R\le 1/100\). The majority errors are independent on distinct groups. With \(M\) sufficiently large we have \(m\ge M/(2R)\) and \(m>16\), so the tile error is at most \(e^{-\lambda m}\). Collapsing repeated positions modulo two shows that using a tile in a witness still costs more than \(m/16\) sites. Fill spare positions with fresh fair bits. These constant losses leave the orders unchanged. At \(p=1/2\) all frames are independent and uniform.
+
+\clearpage
+\section{What if each light has its own private seed?}\label{sec:private}
+
+The old frame itself can supply shared randomness. A light that draws a private fair bit still displays a fair bit after the flip. At the next tick many lights can use that displayed bit.
+
+\begin{proposition}[Private seeds]\label{prop:private}
+Suppose each light can read only its own fresh seed, but can still read the old frame within range \(r\). At the viewing fraction \(\alpha_*\) of Theorem~\ref{thm:width}, the least range giving blindness and \(\eps\le1/4\) is \(\Theta(L)\), uniformly in \(w\). In fact, any advantage requires \(2r+1>\alpha_*L\) under this blindness condition, and range \(L\) permits \(\eps\le e^{-cN}\) for an absolute \(c>0\) and all sufficiently large \(N=wL\).
+\end{proposition}
+\begin{proof}
+If \(2r+1\le\alpha_*L\), then \(w(2r+1)\le\lfloor\alpha_*N\rfloor\), so \(D=0\) by \secref{sec:local} and \(\eps=1/2\).
+
+For the construction take \(M=\lfloor N/2\rfloor\), \(d=\lfloor M/2\rfloor\) and the \(M\)-by-\(d\) matrix \(G\) of Lemma~\ref{lem:tile}. Write \(U_t\) for \(M\) source bits and \(V_t\) for \(d\) response bits. Refresh the sources and spare lights with private fair bits at each tick. They stay uniform after the flips. At range \(L\) each response light can compute the parity of the old sources specified by its column of \(G\), giving
+\[
+                           V_{t+1}=G^{\mathsf T}U_t+E_{t+1}.
+\]
+Here \(E_{t+1}\) records the response flips. The stationary pairs \((U_t,V_{t+1})\) are independent across \(t\), using disjoint sets of sources and flips. Each frame is uniform since \(G\) has full column rank and \(V_t\) uses the previous sources.
+
+Why can the restricted viewer learn nothing? Every nonzero \(z\in\F^d\) gives \(\wt(Gz)>M/16\) by Lemma~\ref{lem:tile} applied to \((z,0)\). Deleting at most \(M/16\) rows of \(G\) therefore leaves full column rank. Even after fixing that many source bits, the remaining fair bits make the \emph{entire} next response uniform. This covers the budget since \(\alpha_*<1/64\).
+
+For any fixed schedule, the distinct observations in each pair thus have the fair product law. So do all distinct observations together, in either order of play, including the independent spare bits. A repeated query returns the same bit. Fixing a strategy's random tape and a proposed transcript fixes just such a schedule, which proves adaptive blindness.
+
+The full viewer forms \(V_{\rm second}+G^{\mathsf T}U_{\rm first}\). In forward order this is the flip vector. In reverse order the terms come from different independent pairs, so the result is uniform. Guess forward when its weight \(W\) is less than \(d/4\). Applying Markov's inequality to \(2^W\) and \(2^{-W}\), respectively, gives
+\[
+ \Pr\nolimits_{\rm forward}(W\ge d/4)\le (1.01\,2^{-1/4})^d,\qquad
+ \Pr\nolimits_{\rm reverse}(W<d/4)\le (3\cdot 2^{1/4}/4)^d .
+\]
+Both bases are below one and \(d\) grows linearly with \(N\).
+\end{proof}
+
+Take \(G\) from \secref{sec:tile-code} with \(33\) sources and \(16\) responses. Every nonzero \(Gz\) has weight at least five. Four readings per frame give no information, while the test above on two full frames succeeds about \(99.47\%\) of the time (\secref{sec:verify}).
+
+\section{What remains open}
+
+Theorem~\ref{thm:width} lets us design the wiring separately for each screen. A light at a leaf, one on a long wire and one next to a root have different jobs.
+
+Can one fixed spatially homogeneous rule of bounded range, with the same seed law at every site and a fixed boundary convention, achieve blindness at a positive fraction and vanishing two-frame error on arbitrarily large squares? Storing a description of the wiring in the frame would expose it to the same independent flips as the data.
+
+\clearpage
+\section{Verification}\label{sec:verify}
+
+The accompanying archive \texttt{hiding-the-arrow-of-time-checks.zip} contains a standard Python program. From the extracted directory run
+\begin{center}
+\texttt{python3 checks/check.py}
+\end{center}
+The program enumerates all \(16\,384\) subsets of a 14-bit layer. It finds 49 witnesses of minimum size six. The same program calculates~\eqref{eq:small} with integer likelihoods. For a four-light version with two-bit layers \((u,u+b)\), it sums path probabilities in both orders for all 64 schedules reading one site in each of three frames and all eight possible answer strings.
+
+For Lemma~\ref{lem:components} the test uses rows \(x+b,x+y,y\) of widths \(3,2,1\). It checks all 512 flip patterns and all 1,344 nearest residuals, counting ties separately for each pattern. It also checks the parameter inequalities for all \(8\,190\) schedules of heights one through twelve.
+
+For \secref{sec:tiles} the program checks the 33-light example, the numerical bounds in the tile argument and the rounding inequalities for \(36\,864\) choices of dimensions and parameters. For \secref{sec:private} it enumerates the nonzero \(Gz\) and evaluates the two binomial tails for the 49-light example. The proofs of the asymptotic bounds are analytic.
+
+An independent AI reviewer checked the mathematics and exposition of the 17-page draft of 24 December 2026. The same reviewer checked the revised 20-page draft that day, including the variable-range argument the reviewer had proposed, and found no proof gaps. Proposition~\ref{prop:private} was added after that review.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\raggedright
+
+\bibitem{calderbank}
+A.~R.~Calderbank and P.~W.~Shor.
+\emph{Good quantum error-correcting codes exist}.
+\arx{quant-ph/9512032v2} (1996).
+
+\bibitem{dennis}
+E.~Dennis, A.~Kitaev, A.~Landahl and J.~Preskill.
+\emph{Topological quantum memory}.
+Journal of Mathematical Physics \textbf{43} (2002), 4452--4505.
+\arx{quant-ph/0110143v1}.
+
+\bibitem{douc}
+R.~Douc, E.~Moulines and Y.~Ritov.
+\emph{Forgetting of the initial condition for the filter in general state-space hidden Markov chain: a coupling approach}.
+\arx{0712.0285v1} (2007).
+
+\bibitem{nested}
+C.~Galindo, O.~Geil, F.~Hernando and D.~Ruano.
+\emph{Improved constructions of nested code pairs}.
+\arx{1610.06363v3} (2017).
+
+\bibitem{geil}
+O.~Geil, S.~Martin, R.~Matsumoto, D.~Ruano and Y.~Luo.
+\emph{Relative generalized Hamming weights of one-point algebraic geometric codes}.
+\arx{1403.7985v3} (2014).
+
+\bibitem{gladden}
+M.~Gladden.
+\emph{The dissipation cost of approximating a reversible binary movie}.
+\href{https://hexagonmath.org/pdf/2612.03983v1}{Hexagon 2612.03983v1} (2026).
+
+\bibitem{lin}
+T.-C.~Lin, A.~Wills and M.-H.~Hsieh.
+\emph{Optimal geometrically local quantum and classical codes from subdivision}.
+\arx{2309.16104v2} (2024).
+
+\bibitem{lynn}
+C.~W.~Lynn, C.~M.~Holmes, W.~Bialek and D.~J.~Schwab.
+\emph{Decomposing the local arrow of time in interacting systems}.
+\arx{2112.14721v2} (2022).
+
+\bibitem{matsumoto}
+R.~Matsumoto.
+\emph{Two Gilbert--Varshamov type existential bounds for asymmetric quantum error-correcting codes}.
+\arx{1705.04087v2} (2017).
+
+\bibitem{pattison}
+C.~A.~Pattison, A.~Krishna and J.~Preskill.
+\emph{Hierarchical memories: Simulating quantum LDPC codes with local gates}.
+\arx{2303.04798v2} (2025).
+
+\bibitem{reed}
+I.~S.~Reed and G.~Solomon.
+\emph{Polynomial codes over certain finite fields}.
+Journal of the Society for Industrial and Applied Mathematics \textbf{8} (1960), 300--304.
+\href{https://www.jstor.org/stable/2098968}{JSTOR 2098968}.
+
+\bibitem{shamir}
+A.~Shamir.
+\emph{How to share a secret}.
+Communications of the ACM \textbf{22} (1979), 612--613.
+\href{https://doi.org/10.1145/359168.359176}{doi:10.1145/359168.359176}.
+
+\bibitem{yoshida}
+S.~Yoshida, S.~Tamiya and H.~Yamasaki.
+\emph{Concatenate codes, save qubits}.
+\arx{2402.09606v2} (2025).
+\end{thebibliography}
+\endgroup
+\end{document}
