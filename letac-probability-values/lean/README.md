@@ -21,7 +21,7 @@ A die has a finite, nonempty set of integer labels and positive probabilities su
 | Proposition 7 | [thin_weights](LetacValues/ThinWeights.lean) | With two lighter weights and at most two representations per sum, the first and last lighter labels have equal weight. The proof gives the formula for the other weight and the bounds on the second die. |
 | Lemma 4 | [directed_cycle](LetacValues/Cycle.lean) | In a set closed under two incoming steps, a predecessor at every position guarantees that every position lies on a directed cycle. |
 | Lemma 5 | [predecessor_sums](LetacValues/Double.lean) | The two predecessor sums with complementary lighter weights force the golden ratio. |
-| Section 5 | [triple_count](LetacValues/Exact.lean) | Each difference has at most three representations. The excess of differences over sums counts the differences with exactly three. |
+| Section 5 | [triple_count](LetacValues/Exact.lean) | Suppose all attainable sums are equally likely and each sum comes from at most two ordered label pairs. Then each difference has at most three representations, and the number of distinct differences minus the number of distinct sums equals the number of differences with exactly three representations. |
 
 Theorem 2 gives a necessary condition. [Corollary 2 of the subsequent paper](https://hexagonmath.org/2612.00827v1) ruled out the golden-ratio case. That stronger result is separate from the ten targets here.
 
