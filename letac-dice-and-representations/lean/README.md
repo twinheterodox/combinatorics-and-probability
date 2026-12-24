@@ -6,6 +6,8 @@
 
 Take two independent dice with finite integer supports. Suppose their attainable sums are equally likely. If the dice use at most two and four distinct probabilities respectively, then either both are fair or some sum has at least four representations. The size of each support is arbitrary.
 
+Lean also classifies [159 admissible cubic tables](#how-the-list-is-derived) up to exchange. It rules out 123 of them even when sums and differences may have arbitrarily many representations.
+
 ## Statements
 
 The eleven targets in the [Comparator configuration](comparator.json) are in the namespace `Letac.Rolls`.

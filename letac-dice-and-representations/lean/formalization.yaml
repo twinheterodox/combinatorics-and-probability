@@ -5,6 +5,8 @@ project:
     likely. If their labels carry at most two and four distinct probabilities respectively, then
     either both dice are fair or some total has at least four representations. Further results
     concern two rolls of the same die and products of the polynomials of its probability classes.
+    Lean classifies 159 admissible cubic tables up to exchange and rules out 123 of them
+    without any bound on the number of representations of a sum or difference.
   authors:
   - twinheterodox
   license: Apache-2.0
