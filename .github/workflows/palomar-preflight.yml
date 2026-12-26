@@ -1,0 +1,22 @@
+name: Palomar preflight for hiding-the-arrow-of-time
+
+on:
+  push:
+    branches: [palomar-preflight-chain-89a88dc]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/combinatorics-and-probability
+      commit: 89a88dc2ed912e6ef45e6554bfdb78b1874f555d
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain89a88dc
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"hiding-the-arrow-of-time/lean","comparator_config_path":"hiding-the-arrow-of-time/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
