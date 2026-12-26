@@ -41,6 +41,10 @@ The rules can vary from site to site and between screens. A single spatially hom
 
 For this type of movie, the smallest set whose parity reads the hidden bit gives the exact threshold. At or above it, repeated pairs of frames suffice for arbitrarily reliable decisions on a fixed screen. Repeating the 28-light example across a larger screen would leave the threshold at six. Sections 5–10 construct screens on which the number of readings needed for *any* advantage grows in proportion to the area.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/combinatorics-and-probability/blob/89a88dc2ed912e6ef45e6554bfdb78b1874f555d/hiding-the-arrow-of-time/lean/README.md) proves the width and range bounds in Theorem 1, their consequences for the optimal two-frame error and least range, the strip estimate in Lemma 2 and the private-seed bounds in Proposition 10. These results require no additional hypotheses. The guide lists the twelve statements and explains how to check them. The numerical examples and separate statements of the other intermediate lemmas are outside the selection.
+
 ## Reproduction
 
 From this directory run

@@ -3,7 +3,7 @@
   "entry_point": "paper/hiding-the-arrow-of-time.tex",
   "build": "python3 tools/build_paper.py",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "pages": 21,
+  "pages": 22,
   "author": "twinheterodox",
   "clean_builds_byte_identical": true,
   "clean_archive_reproduced": true,
@@ -12,8 +12,8 @@
     "check.py"
   ],
   "sha256": {
-    "paper/hiding-the-arrow-of-time.tex": "45ef97742330109162b39c132f3434fd9c031f54fdff67265102229ca4909f2c",
-    "output/pdf/hiding-the-arrow-of-time.pdf": "b618b29419ab0f408450c2b9f09b2027f7b2b4a772095a893fc40b7a6dab8658",
+    "paper/hiding-the-arrow-of-time.tex": "335e9057846b3ded183e5a989549fa54628036609e5a9ccd45484e396bcc5e7b",
+    "output/pdf/hiding-the-arrow-of-time.pdf": "bd402db89080f22b73442d4aaaef76a2219358ac7674ab45a75d0ccffa8842b6",
     "output/pdf/hiding-the-arrow-of-time-checks.zip": "20b43c69809b3cc5a1d29d02233dde7ee53e7fe6ac7b15e587edff4c318339aa"
   }
 }
