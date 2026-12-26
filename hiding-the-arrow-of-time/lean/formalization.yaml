@@ -1,0 +1,244 @@
+version: v0.4
+project:
+  name: How much space does it take to hide the arrow of time?
+  description: Theorem 1 and its consequences for the width, range and two-frame error of stationary binary movies,
+    Lemma 2 on strips and Proposition 10 on private seeds.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.PR
+  - math.IT
+  msc2020:
+  - 60J10
+  - 60K35
+  - 94A17
+  - 94B05
+sources:
+- title: How much space does it take to hide the arrow of time?
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.07315v1
+  note: Theorem 1 and its consequences for the width, range and two-frame error of stationary binary movies, Lemma
+    2 on strips and Proposition 10 on private seeds. Source TeX SHA-256 45ef97742330109162b39c132f3434fd9c031f54fdff67265102229ca4909f2c.
+- title: Good quantum error-correcting codes exist
+  authors:
+  - Calderbank
+  - Shor
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/quant-ph/9512032v2
+  note: The classical code and dual distance conditions and the counting argument in Lemma 3. We use the two distances
+    to protect a label and bound the cost of observing it.
+- title: Topological quantum memory
+  authors:
+  - Dennis
+  - Kitaev
+  - Landahl
+  - Preskill
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/quant-ph/0110143v1
+  note: Section V, especially the comparison on a path in Figure 12 and the subsequent counting bound. Here the
+    comparison is on a connected component of binary checks.
+- title: 'Forgetting of the initial condition for the filter in general state-space hidden Markov chain: a coupling
+    approach'
+  authors:
+  - Douc
+  - Moulines
+  - Ritov
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/0712.0285v1
+  note: Definition 2 and the forward smoothing construction. Our kernels run along the space coordinate, conditional
+    on the old frame.
+- title: Improved constructions of nested code pairs
+  authors:
+  - Galindo
+  - Geil
+  - Hernando
+  - Ruano
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/1610.06363v3
+  note: Section 1 and Theorem 2 describe relative dual distance and privacy for nested codes.
+- title: Relative generalized Hamming weights of one-point algebraic geometric codes
+  authors:
+  - Geil
+  - Martin
+  - Matsumoto
+  - Ruano
+  - Luo
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/1403.7985v3
+  note: Section 2, Theorem 3 and the adjacent projection formula. We give a direct proof for one binary label.
+- title: The dissipation cost of approximating a reversible binary movie
+  authors:
+  - Gladden
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/pdf/2612.03983v1
+  note: Abstract and Sections 1–2. This concerns the cost of hidden continuous-time realizations of a reversible
+    record.
+- title: Optimal geometrically local quantum and classical codes from subdivision
+  authors:
+  - Lin
+  - Wills
+  - Hsieh
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2309.16104v2
+  note: Theorem 1.4 and Section 6.1, including Figure 17. The classical subdivision comparison uses this preprint
+    version.
+- title: Decomposing the local arrow of time in interacting systems
+  authors:
+  - Lynn
+  - Holmes
+  - Bialek
+  - Schwab
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2112.14721v2
+  note: Figure 1(d) and the noisy XOR discussion. Pairwise reversibility motivates the stronger adaptive transcript
+    question.
+- title: Two Gilbert–Varshamov type existential bounds for asymmetric quantum error-correcting codes
+  authors:
+  - Matsumoto
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/1705.04087v2
+  note: Section 2, Lemma 1 and Theorem 2. Counting nested pairs with prescribed relative distances for the codes
+    and their duals.
+- title: 'Hierarchical memories: Simulating quantum LDPC codes with local gates'
+  authors:
+  - Pattison
+  - Krishna
+  - Preskill
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2303.04798v2
+  note: Abstract and introductory comparison of concatenation and local operations.
+- title: Polynomial codes over certain finite fields
+  authors:
+  - Reed
+  - Solomon
+  type: paper
+  relationship: background
+  id: https://www.jstor.org/stable/2098968
+  note: Journal page 300 in the printed article scan. Evaluation, conversion to binary coordinates and symbol correction.
+- title: How to share a secret
+  authors:
+  - Shamir
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1145/359168.359176
+  note: Pages 612–613 in the article scan. Random polynomial interpolation. We use the two top coefficients for
+    the data.
+- title: Concatenate codes, save qubits
+  authors:
+  - Yoshida
+  - Tamiya
+  - Yamasaki
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2402.09606v2
+  note: Abstract and introductory discussion of space overhead in concatenated constructions.
+related_formalizations: []
+status:
+  scope: Theorem 1 and its consequences for the width, range and two-frame error of stationary binary movies, Lemma
+    2 on strips and Proposition 10 on private seeds. All selected results are proved without extra hypotheses. The
+    selection excludes the individual numerical examples, their Python checks and separate versions of intermediate
+    lemmas.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The preparation account at https://hexagonmath.org/2612.07315v1 credits AI agents with most of the
+      research, proof development, computation and writing. The human contributor chose the problem and guided strategy
+      and exposition. An independent AI reviewer examined two earlier drafts before Proposition 10 was added.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the Lean proofs and reviewed their correspondence to the manuscript. Scripts assembled
+      the independent statements, audited axioms and ran Comparator and kernel replay.
+  spend_usd: not tracked
+  notes: The twelve statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: The converse allows independent seeds on arbitrary measurable probability spaces. Exact finite quadrature
+    preserves the transition kernel, including for private seeds. Existence and least ranges use finite alphabets.
+    Blindness is equality for every finite adaptive transcript. Randomized viewing follows by mixing over an independent
+    tape. Optimal orders pair universal bounds with explicit witnesses. The constructions use their own absolute
+    constants and one common positive fraction.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: ArrowTime
+  statements:
+  - source: Lemma 2
+    lean: ArrowTime.strip_estimate
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1(1)
+    lean: ArrowTime.lower_bound
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1(1), chance limit
+    lean: ArrowTime.chance
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1(2)
+    lean: ArrowTime.construction_bound
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1, variable range
+    lean: ArrowTime.optimal_exponent
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1, least range
+    lean: ArrowTime.least_shared_range
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1, bounded range
+    lean: ArrowTime.bounded_range
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1, subsequence
+    lean: ArrowTime.thin_family
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1, fixed range
+    lean: ArrowTime.width_exponent
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1, squares
+    lean: ArrowTime.square_order
+    module: ArrowTime.Results
+    status: proved
+  - source: Theorem 1, logarithmic width
+    lean: ArrowTime.logarithmic_order
+    module: ArrowTime.Results
+    status: proved
+  - source: Proposition 10
+    lean: ArrowTime.private_seeds
+    module: ArrowTime.Results
+    status: proved
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The source guide identifies the earlier mathematical
+  methods and comparisons.

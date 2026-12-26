@@ -1,0 +1,24 @@
+{
+  "challenge_module": "ArrowTimeChallenge",
+  "solution_module": "ArrowTimeSolution",
+  "theorem_names": [
+    "ArrowTime.strip_estimate",
+    "ArrowTime.lower_bound",
+    "ArrowTime.chance",
+    "ArrowTime.construction_bound",
+    "ArrowTime.optimal_exponent",
+    "ArrowTime.least_shared_range",
+    "ArrowTime.bounded_range",
+    "ArrowTime.thin_family",
+    "ArrowTime.width_exponent",
+    "ArrowTime.square_order",
+    "ArrowTime.logarithmic_order",
+    "ArrowTime.private_seeds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
